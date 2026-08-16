@@ -326,7 +326,8 @@
                             <p class="totals__value">{{$total_withdrawals+101689885}}<sub>USD</sub>
                             </p>
                           </li>
-                        </ul><img src="temp/custom/assets/images/company/certt.png" alt="">
+                        </ul>
+                        {{-- <img src="temp/custom/assets/images/company/certt.png" alt=""> --}}
                       </div>
                       <div class="company-info"> 
                         <table> 
