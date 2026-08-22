@@ -307,8 +307,10 @@
                     <div class="company__col"> 
                       <div class="certificate"> 
                        <div class="total-invested"> 
-                          <p class="total-invested__title">Days in Work                          </p>
-                          <p class="total-invested__value"><?php echo date('z')+2000?>                         </p>
+                          <p class="total-invested__title">Years in Work                          </p>
+                          <p class="total-invested__value"> 6
+                            {{-- <?php echo date('z')+2000?> --}}
+                          </p>
                         </div>
                         <div class="participants">
                           <p class="participants__title">Total Members:
@@ -444,12 +446,12 @@
                       </li>
                     </ul>
                   </div>
-                  <div class="investment__col"> <a class="notebook-video" href="" data-fancybox="data-fancybox"> <span class="notebook-video__content"><span class="notebook-video__title">VIDEO PRESENTATION</span><span class="notebook-video__icon"> 
+                  <!-- div class="investment__col"> <a class="notebook-video" href="" data-fancybox="data-fancybox"> <span class="notebook-video__content"><span class="notebook-video__title">VIDEO PRESENTATION</span><span class="notebook-video__icon"> 
                     <svg class="svg-icon">
                       <use href="temp/custom/assets/icons/sprite.svg#icon-play"></use>
                     </svg></span></span><img src="temp/custom/assets/images/investment/notebook.png" alt=""></a>
                   </div>
-                </div>
+                </div -->
                 <div class="investment__slider swiper-container swiper-no-swiping js-swiper-advantages">
                   <div class="swiper-wrapper">
                     <div class="swiper-slide">

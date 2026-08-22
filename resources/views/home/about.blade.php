@@ -36,7 +36,7 @@
                <div class="page-intro__text"> 
                <h1 class="page-intro__title" id="class"style="color: #fff;">{{$settings->site_name}}- PROFESSIONAL TEAM<br>CRYPTO INDUSTRY DEVELOPERS</h1>
                  <div class="typography"> 
-                 <p> Our company has been developing stable cryptocurrency income for 6 years. Today {{$settings->site_name}} employees are leaders in the field of IT technologies. They have created a unique robot that generates daily profit and guesses the steps of the Bitcoin value. That is why the {{$settings->site_name}}robot is able to benefit at any stage of the market: both growth and decline. This development is unique in that it is the first in the world. Today, not many people know about this. That is why they are given the chance to receive a stable income for the rest of their lives. Many people will try to fake it in fraudulent ways after the platform is known around the world. But we assure that only our company {{$settings->site_name}}is unique. </p>
+                 <p> Our company has been developing stable cryptocurrency income for 6 years. Today {{$settings->site_name}} employees are leaders in the field of IT technologies. They have created a unique robot that generates daily profit and guesses the steps of the Bitcoin value. That is why the {{$settings->site_name}}robot is able to benefit at any stage of the market: both growth and decline. This development is unique in that it is the first in the world. Today, not many people know about this. That is why they are given the chance to receive a stable income for the rest of their lives. Many people will try to fake it in fraudulent ways after the platform is known around the world. But we assure that only our company {{$settings->site_name}} is unique. </p>
                  
                  <p><p>  {{$content->getContent('rCTDQh','description')}}</p></p>
                  </div>
@@ -49,7 +49,7 @@
                <div class="company__block"> 
                  <div class="company__row"> 
                    <div class="company__col"> 
-                     <div class="certificate"> <img src="temp/custom/assets/images/company/certt.png" alt="">
+                     {{-- <div class="certificate"> <img src="temp/custom/assets/images/company/certt.png" alt=""> --}}
                      </div>
                      <div class="company-info"> 
                        <table> 
@@ -113,9 +113,11 @@
                            <use href="temp/custom/assets/icons/sprite.svg#icon-002-pie-chart"></use>
                          </svg>
                        </div>
-                       <p class="count-item__value"style="width: 100%;text-align: center;"><?php echo date('z')+2000?>                      </p>
+                       <p class="count-item__value"style="width: 100%;text-align: center;"> 6
+                        {{-- <?php echo date('z')+2000?>   --}}                   
+                      </p> 
                        <div class="count-item__description"style="max-width: 100%;text-align: center;">
-                         <p>Days in Work</p>
+                         <p>Years in Work</p>
                        </div>
                      </div>
                    </div>
@@ -187,12 +189,12 @@
                      </li>
                    </ul>
                  </div>
-                 <div class="investment__col"> 
+                 {{-- <div class="investment__col"> 
                    <svg class="svg-icon">
                      <use href="temp/custom/assets/icons/sprite.svg#icon-play"></use>
                    </svg></span></span><img src="temp/custom/assets/images/investment/notebook.png" alt=""></a>
-                 </div>
-               </div>
+                 </div> --}}
+               </div> 
                <div class="investment__slider swiper-container swiper-no-swiping js-swiper-advantages">
                  <div class="swiper-wrapper">
                    <div class="swiper-slide">
@@ -260,7 +262,7 @@
                          <div class="section-intro"> 
                            <h3 class="title">PAYMENT SYSTEMS                            </h3>
                            <div class="section-intro__description"> 
-                             <p>{{$settings->site_name}}supports a big number of payment systems</p>
+                             <p>{{$settings->site_name}} supports a big number of payment systems</p>
                            </div>
                          </div>
                          <div class="typography"> 

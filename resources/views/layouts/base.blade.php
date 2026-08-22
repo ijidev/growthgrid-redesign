@@ -139,7 +139,7 @@
                     </div>
                     
                     <div class="footer__bottom"> 
-                       <p>© Copyright, <span >2018</span> {{$settings->site_name}}. All Rights Reserved</p>
+                       <p>© Copyright, <span >{{ date('Y') }}</span> {{$settings->site_name}}. All Rights Reserved</p>
                       <ul>
                         <li><a href="terms">Privacy Policy</a></li>
                     </div>
