@@ -49,8 +49,9 @@
                <div class="company__block"> 
                  <div class="company__row"> 
                    <div class="company__col"> 
-                     {{-- <div class="certificate"> <img src="temp/custom/assets/images/company/certt.png" alt=""> --}}
-                     </div>
+                     {{-- <div class="certificate"> 
+                      <img src="temp/custom/assets/images/company/certt.png" alt="">
+                     </div> --}}
                      <div class="company-info"> 
                        <table> 
                          <tbody> 
