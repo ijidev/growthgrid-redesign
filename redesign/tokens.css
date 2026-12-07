@@ -1,0 +1,72 @@
+/* Hallmark · v2.0.0 */
+/* shape: Bento Grid (hard-edge variant) · theme: Formwork (adapted, anchor: safety orange) · hero: Hanging poster type over a black allocation board · nav: edge-aligned wordmark and one action · footer: mast wordmark over links */
+/* waived: 73 no render lint (node/puppeteer unavailable in environment); 87b evidence pack partial (static checks only) */
+/* stamp: genre modern-minimal · job: sign up (open an account) · deal: manual (node unavailable) · sections: 7 · signature: the allocation board, six sectors as ruled rows on black */
+
+:root {
+  /* Formwork: warm concrete paper, near-black ink, one safety-orange signal */
+  --color-paper: oklch(95.5% 0.004 45);
+  --color-paper-2: oklch(92% 0.006 45);
+  --color-paper-3: oklch(88% 0.008 45);
+  --color-ink: oklch(19% 0.005 40);
+  --color-ink-2: oklch(32% 0.006 42);
+  --color-muted: oklch(48% 0.008 45);
+  --color-rule: oklch(78% 0.007 45);
+  --color-rule-2: oklch(66% 0.008 45);
+  --color-signal: oklch(70% 0.2 45);
+  --color-signal-2: oklch(60% 0.21 43);
+  --color-signal-ink: oklch(18% 0.005 40);
+  --color-focus: oklch(62% 0.2 45);
+  --color-board: oklch(18% 0.004 40);
+  --color-board-2: oklch(24% 0.005 40);
+  --color-board-type: oklch(96% 0.003 60);
+  --color-board-muted: oklch(72% 0.006 50);
+  --color-error: oklch(52% 0.2 25);
+
+  --tex-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='300' height='300' fill='%23f2efe9'/%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+  --tex-board: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.06'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='300' height='300' fill='%232b2b2b'/%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  --font-display: "Oswald", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-outlier: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --rule-heavy: 3px;
+  --rule-hair: 1px;
+  --cast-hard: 7px 7px 0 var(--color-ink);
+  --cast-hard-sm: 4px 4px 0 var(--color-ink);
+  --cast-hard-signal: 7px 7px 0 var(--color-signal-2);
+  --radius: 0px;
+  --tracking-display: -0.01em;
+  --display-weight: 600;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.125rem;
+  --text-3xl: 3rem;
+  --text-poster: clamp(2.75rem, 8vw, 6.5rem);
+  --text-display: clamp(2.5rem, 6.2vw, 4.75rem);
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+  --space-3xl: 5rem;
+  --space-4xl: 7rem;
+
+  --gutter: clamp(1rem, 4vw, 2.75rem);
+  --container: 1240px;
+  --gap-columns: clamp(1rem, 2.5vw, 2rem);
+
+  --dur-micro: 100ms;
+  --dur-short: 160ms;
+  --dur-long: 380ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --z-nav: 20;
+  --z-toast: 50;
+}
