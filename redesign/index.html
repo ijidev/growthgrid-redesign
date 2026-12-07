@@ -7,106 +7,139 @@
   <meta name="description" content="Open an account, fund it, and invest across oil and gas, real estate, farming, mining, crypto and NFTs from one dashboard.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="container nav" id="nav">
+    <div class="guest-top">
       <a class="brand" href="index.html" aria-label="GrowthGrid home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">GrowthGrid</span>
+        <span class="mark" aria-hidden="true">G</span>
+        <span class="brand-copy">
+          <strong>GrowthGrid</strong>
+          <small>Invest across real businesses</small>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
+
+      <nav class="guest-nav" aria-label="Primary">
         <a href="#sectors">Sectors</a>
         <a href="#how">How it works</a>
         <a href="#referral">Referral</a>
         <a href="#questions">Questions</a>
+        <a class="btn" href="#start">Open an account</a>
       </nav>
-      <div class="nav-actions">
-        <a class="nav-link-btn" href="login.html">Log in</a>
-        <a class="btn btn--signal nav-cta" href="login.html">Open an account</a>
-        <button class="btn btn--outline nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
-      </div>
+
+      <details class="guest-mobile-menu">
+        <summary aria-label="Open menu">Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="#sectors">Sectors</a>
+          <a href="#how">How it works</a>
+          <a href="#referral">Referral</a>
+          <a href="#questions">Questions</a>
+          <a class="btn" href="#start">Open an account</a>
+        </nav>
+      </details>
     </div>
   </header>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Oil &amp; gas</span><span>Real estate</span><span>Agro farming</span><span>Mining</span><span>Crypto trading</span><span>NFT</span>
-      <span>Oil &amp; gas</span><span>Real estate</span><span>Agro farming</span><span>Mining</span><span>Crypto trading</span><span>NFT</span>
-    </div>
-  </div>
-
   <main id="main">
 
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1>Put your money to work <em>across six industries</em></h1>
-          <p class="lead">One account, one dashboard, a portfolio spread across six industries.</p>
-          <div class="hero-actions">
-            <a class="btn btn--signal" href="login.html">Open an account</a>
-            <a class="btn btn--outline" href="login.html">Log in</a>
-          </div>
-          <p class="hero-note">Plans and returns are set by the platform and shown inside your account. Nothing on this page is a promise of profit.</p>
+    <section class="hero container">
+      <div class="hero-content">
+        <p class="eyebrow">Invest across real businesses</p>
+        <h1>Put your money to work across six industries</h1>
+        <p class="lead">One account, one dashboard, a portfolio spread across oil and gas, real estate, farming, mining, crypto and NFTs.</p>
+        <div class="hero-actions">
+          <a class="btn large" href="#start">Open an account</a>
+          <a class="btn large ghost" href="#start">Sign in</a>
         </div>
+        <div class="trust-row">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Multi-sector allocation</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Transparent records</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Withdraw from your dashboard</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No paperwork</span>
+        </div>
+      </div>
 
-        <div class="board" role="group" aria-label="Where capital is allocated">
-          <div class="board-head">
-            <h2>Allocation board</h2>
-            <span>sample</span>
-          </div>
-          <dl>
-            <div class="board-row"><dt>Oil &amp; gas</dt><dd>transport + industry</dd></div>
-            <div class="board-row"><dt>Real estate</dt><dd>property + land</dd></div>
-            <div class="board-row"><dt>Agro farming</dt><dd>food production</dd></div>
-            <div class="board-row"><dt>Mining</dt><dd>gemstones + metals</dd></div>
-            <div class="board-row"><dt>Crypto trading</dt><dd>digital assets</dd></div>
-            <div class="board-row"><dt>NFT</dt><dd>tokenised assets</dd></div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <p class="hero-panel-label">Allocation board · sample</p>
+          <dl class="allocation">
+            <div class="allocation-row"><dt>Oil &amp; gas</dt><dd>transport + industry</dd></div>
+            <div class="allocation-row"><dt>Real estate</dt><dd>property + land</dd></div>
+            <div class="allocation-row"><dt>Agro farming</dt><dd>food production</dd></div>
+            <div class="allocation-row"><dt>Mining</dt><dd>gemstones + metals</dd></div>
+            <div class="allocation-row"><dt>Crypto trading</dt><dd>digital assets</dd></div>
+            <div class="allocation-row"><dt>NFT</dt><dd>tokenised assets</dd></div>
           </dl>
-          <p class="board-foot">Illustrative only. Your allocation depends on the plan you choose.</p>
+          <div class="hero-stat-grid">
+            <div class="hero-stat"><strong>6</strong><span>Sectors in one account</span></div>
+            <div class="hero-stat"><strong>4</strong><span>Referral levels</span></div>
+          </div>
+          <p class="hero-note">Illustrative only. Your allocation depends on the plan you choose.</p>
         </div>
       </div>
     </section>
 
+    <div class="sector-strip" aria-label="Sectors available">
+      <div class="container sector-strip-inner">
+        <span class="sector-strip-label">Sectors</span>
+        <span class="sector-chip">Oil &amp; gas</span>
+        <span class="sector-chip">Real estate</span>
+        <span class="sector-chip">Agro farming</span>
+        <span class="sector-chip">Mining</span>
+        <span class="sector-chip">Crypto trading</span>
+        <span class="sector-chip">NFT</span>
+      </div>
+    </div>
+
     <section class="section" id="sectors">
       <div class="container">
         <div class="section-head">
-          <h2>Six sectors, one portfolio</h2>
+          <div>
+            <p class="eyebrow">Six sectors</p>
+            <h2>One portfolio, spread across real industries</h2>
+          </div>
           <p>Each sector is managed by the platform. You choose a plan; the allocation is handled for you.</p>
         </div>
-        <div class="bento">
-          <article class="bento-item">
+
+        <div class="grid three">
+          <article class="card feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg></span>
             <span class="fig">01</span>
             <h3>Oil &amp; gas</h3>
             <p>Vital for meeting global energy demands, powering transport and industry.</p>
           </article>
-          <article class="bento-item">
+          <article class="card feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></span>
             <span class="fig">02</span>
             <h3>Real estate</h3>
             <p>A tangible path to wealth, with property serving as both home and asset.</p>
           </article>
-          <article class="bento-item">
+          <article class="card feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20c4-3 7-6 7-10a7 7 0 0 0-14 0c0 4 3 7 7 10Z"/><path d="M12 8v8"/><path d="m9 11 3-3 3 3"/></svg></span>
             <span class="fig">03</span>
             <h3>Agro farming</h3>
             <p>Supports food production and supplies fresh produce to communities.</p>
           </article>
-          <article class="bento-item">
+          <article class="card feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 7 5-3 12H8L5 8l7-5Z"/><path d="M5 8h14"/><path d="m12 3 3 5-3 12-3-12 3-5Z"/></svg></span>
             <span class="fig">04</span>
             <h3>Mining</h3>
             <p>Demand for gemstones is rising as the world moves toward net-zero emissions.</p>
           </article>
-          <article class="bento-item">
+          <article class="card feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg></span>
             <span class="fig">05</span>
             <h3>Crypto trading</h3>
             <p>A digital currency exchange for trading crypto against other assets.</p>
           </article>
-          <article class="bento-item">
+          <article class="card feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
             <span class="fig">06</span>
             <h3>NFT</h3>
             <p>A financial security of digital data stored on a blockchain ledger.</p>
@@ -118,56 +151,72 @@
     <section class="section section--tint" id="how">
       <div class="container">
         <div class="section-head">
-          <h2>Three steps to start</h2>
-          <p>No paperwork and no phone calls. The whole flow runs in the account.</p>
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2>Three steps to start</h2>
+          </div>
+          <p>No paperwork and no phone calls. The whole flow runs inside the account.</p>
         </div>
-        <div class="steps">
-          <div class="step">
+        <div class="grid three">
+          <article class="card step-card">
+            <span class="step-number" aria-hidden="true">1</span>
             <h3>Register</h3>
-            <p>Fill in your details in the secure online form.</p>
-          </div>
-          <div class="step">
+            <p>Fill in your details in the secure online form and confirm your email.</p>
+          </article>
+          <article class="card step-card">
+            <span class="step-number" aria-hidden="true">2</span>
             <h3>Deposit</h3>
-            <p>Sign in and fund the account by cryptocurrency.</p>
-          </div>
-          <div class="step">
-            <h3>Invest and earn</h3>
-            <p>Choose a plan and track returns in the dashboard.</p>
-          </div>
+            <p>Sign in and fund the account using the deposit method shown in your dashboard.</p>
+          </article>
+          <article class="card step-card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Choose a plan</h3>
+            <p>Pick a plan and follow your balance, active investments and history from one place.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="section" id="referral">
-      <div class="container split">
-        <div>
-          <h2>Referral programme</h2>
+      <div class="container referral-grid">
+        <div class="referral-copy">
+          <p class="eyebrow">Referral programme</p>
+          <h2>Invite someone. Share the upside.</h2>
           <p>Every account gets a referral link on day one. When someone you invite starts investing, the commission is credited to your balance.</p>
-          <a class="btn btn--outline" href="login.html">Get your link</a>
+          <div class="hero-actions">
+            <a class="btn" href="#start">Get your link</a>
+          </div>
         </div>
-        <dl class="levels">
-          <div><dt>Level one</dt><dd>7%</dd></div>
-          <div><dt>Level two</dt><dd>3%</dd></div>
-          <div><dt>Level three</dt><dd>2%</dd></div>
-          <div><dt>Level four</dt><dd>1%</dd></div>
-        </dl>
+        <div class="card levels-card">
+          <h3>Commission levels</h3>
+          <dl class="levels">
+            <div class="level-row"><dt>Level one</dt><dd>7%</dd></div>
+            <div class="level-row"><dt>Level two</dt><dd>3%</dd></div>
+            <div class="level-row"><dt>Level three</dt><dd>2%</dd></div>
+            <div class="level-row"><dt>Level four</dt><dd>1%</dd></div>
+          </dl>
+          <p class="levels-note">Rates are set by the platform and shown in your account.</p>
+        </div>
       </div>
     </section>
 
-    <section class="section section--ink" id="questions">
+    <section class="section section--tint" id="questions">
       <div class="container">
         <div class="section-head">
-          <h2>Questions</h2>
-          <p>Straight answers to what people ask before they open an account.</p>
+          <div>
+            <p class="eyebrow">Questions</p>
+            <h2>Straight answers before you start</h2>
+          </div>
+          <p>What people ask most before opening an account.</p>
         </div>
-        <div class="qa">
-          <details>
+        <div class="faq">
+          <details open>
             <summary>What is GrowthGrid?</summary>
             <p>A platform that pools investor funds and allocates them across oil and gas, real estate, agro farming, mining, crypto trading and NFTs. Returns depend on the plan you pick.</p>
           </details>
           <details>
             <summary>How do I start?</summary>
-            <p>Register, deposit by cryptocurrency, then choose a plan. The dashboard shows your balance, active investments and transaction history.</p>
+            <p>Register, fund the account using the method shown in your dashboard, then choose a plan. The dashboard shows your balance, active investments and transaction history.</p>
           </details>
           <details>
             <summary>How are returns paid?</summary>
@@ -179,71 +228,64 @@
           </details>
           <details>
             <summary>How do I reset my password?</summary>
-            <p>Use the reset link in the login section, enter your username and email, and follow the instructions sent to you.</p>
+            <p>Use the reset link on the sign-in page, enter your username and email, and follow the instructions sent to you.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="band">
+    <section class="section" id="start">
       <div class="container">
-        <div class="band-inner">
-          <div>
-            <h2>Ready when you are</h2>
-            <p>Open an account and the dashboard takes it from there.</p>
+        <div class="cta-band">
+          <p class="eyebrow">Get started</p>
+          <h2>Open your GrowthGrid account</h2>
+          <p>Bring your portfolio, referrals and records into one clear view — and keep every movement in the same place.</p>
+          <div class="hero-actions">
+            <a class="btn large" href="#start">Open an account</a>
+            <a class="btn large ghost" href="#start">Sign in</a>
           </div>
-          <a class="btn btn--ink" href="login.html">Open an account</a>
+          <p class="small" style="color:rgba(255,255,255,.7);margin:0">Investing carries risk. Returns are not guaranteed.</p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p class="footer-mast">GrowthGrid</p>
-      <div class="footer-grid">
-        <div>
-          <h3>Platform</h3>
-          <p>Funds are allocated across six sectors and managed from one account.</p>
-        </div>
-        <div>
-          <h3>Pages</h3>
-          <ul>
-            <li><a href="#sectors">Sectors</a></li>
-            <li><a href="#how">How it works</a></li>
-            <li><a href="#questions">Questions</a></li>
-            <li><a href="login.html">Open an account</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <ul>
-            <li><a href="mailto:support@example.com">support@example.com</a></li>
-            <li><span class="small">Registered address</span></li>
-          </ul>
-        </div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="mark" aria-hidden="true">G</span>
+          <span class="brand-copy">
+            <strong>GrowthGrid</strong>
+            <small>Invest across real businesses</small>
+          </span>
+        </a>
+        <p>Funds are allocated across six sectors and managed from one account, with a clear record of every movement.</p>
       </div>
-      <div class="footer-legal">
-        <span>&copy; <span id="year">2026</span> GrowthGrid. All rights reserved.</span>
-        <span>Investing carries risk. Returns are not guaranteed.</span>
+      <div class="footer-column">
+        <strong>Platform</strong>
+        <a href="#sectors">Sectors</a>
+        <a href="#how">How it works</a>
+        <a href="#referral">Referral</a>
+        <a href="#questions">Questions</a>
+      </div>
+      <div class="footer-column">
+        <strong>Account</strong>
+        <a href="#start">Open an account</a>
+        <a href="#start">Sign in</a>
+        <a href="#start">Reset password</a>
+      </div>
+      <div class="footer-column">
+        <strong>Contact</strong>
+        <a href="mailto:support@example.com">support@example.com</a>
+        <span>Registered address</span>
       </div>
     </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 GrowthGrid. All rights reserved.</span>
+      <span>Investing carries risk. Returns are not guaranteed.</span>
+    </div>
   </footer>
-
-  <script>
-    (function () {
-      var nav = document.getElementById('nav');
-      var toggle = document.getElementById('navToggle');
-      if (nav && toggle) {
-        toggle.addEventListener('click', function () {
-          var open = nav.classList.toggle('is-open');
-          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-      }
-      var y = document.getElementById('year');
-      if (y) y.textContent = String(new Date().getFullYear());
-    })();
-  </script>
 </body>
 </html>

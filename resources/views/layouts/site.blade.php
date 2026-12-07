@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="{{ asset('temp/custom/site/tokens.css') }}">
   <link rel="stylesheet" href="{{ asset('temp/custom/site/base.css') }}">
@@ -23,80 +23,102 @@
   @show
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="container nav" id="nav">
+    <div class="guest-top">
       <a class="brand" href="{{ route('home') }}" aria-label="{{ $settings->site_name }} home">
         @if ($settings->logo)
           <img class="brand-logo" src="{{ asset('storage/app/public/' . $settings->logo) }}" alt="">
         @else
-          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="mark" aria-hidden="true">{{ mb_substr($settings->site_name ?? 'G', 0, 1) }}</span>
         @endif
-        <span class="brand-name">{{ $settings->site_name }}</span>
+        <span class="brand-copy">
+          <strong>{{ $settings->site_name }}</strong>
+          <small>Invest across real businesses</small>
+        </span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
+      <nav class="guest-nav" aria-label="Primary">
         <a href="{{ route('home') }}#sectors">Sectors</a>
         <a href="{{ route('home') }}#how">How it works</a>
         <a href="{{ route('home') }}#referral">Referral</a>
         <a href="{{ route('faq') }}">Questions</a>
+        @auth
+          <a class="btn" href="{{ url('/dashboard') }}">Dashboard</a>
+        @else
+          <a href="{{ route('login') }}">Sign in</a>
+          <a class="btn" href="{{ route('register') }}">Open an account</a>
+        @endauth
       </nav>
 
-      <div class="nav-actions">
-        @auth
-          <a class="btn btn--signal nav-cta" href="{{ url('/dashboard') }}">Dashboard</a>
-        @else
-          <a class="nav-link-btn" href="{{ route('login') }}">Log in</a>
-          <a class="btn btn--signal nav-cta" href="{{ route('register') }}">Open an account</a>
-        @endauth
-        <button class="btn btn--outline nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
-      </div>
+      <details class="guest-mobile-menu">
+        <summary aria-label="Open menu">Menu</summary>
+        <nav aria-label="Mobile">
+          <a href="{{ route('home') }}#sectors">Sectors</a>
+          <a href="{{ route('home') }}#how">How it works</a>
+          <a href="{{ route('home') }}#referral">Referral</a>
+          <a href="{{ route('faq') }}">Questions</a>
+          @auth
+            <a class="btn" href="{{ url('/dashboard') }}">Dashboard</a>
+          @else
+            <a href="{{ route('login') }}">Sign in</a>
+            <a class="btn" href="{{ route('register') }}">Open an account</a>
+          @endauth
+        </nav>
+      </details>
     </div>
   </header>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Oil &amp; gas</span><span>Real estate</span><span>Agro farming</span><span>Mining</span><span>Crypto trading</span><span>NFT</span>
-      <span>Oil &amp; gas</span><span>Real estate</span><span>Agro farming</span><span>Mining</span><span>Crypto trading</span><span>NFT</span>
-    </div>
-  </div>
 
   <main id="main">
     @yield('content')
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p class="footer-mast">{{ $settings->site_name }}</p>
-      <div class="footer-grid">
-        <div>
-          <h3>Platform</h3>
-          <p>Funds are allocated across six sectors and managed from one account.</p>
-        </div>
-        <div>
-          <h3>Pages</h3>
-          <ul>
-            <li><a href="{{ route('about') }}">About</a></li>
-            <li><a href="{{ route('investment') }}">Sectors</a></li>
-            <li><a href="{{ route('faq') }}">Questions</a></li>
-            <li><a href="{{ route('contact') }}">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <ul>
-            <li><a href="mailto:{{ $settings->contact_email }}">{{ $settings->contact_email }}</a></li>
-            @if ($settings->address_o)
-              <li><span class="small muted">{{ $settings->address_o }}</span></li>
-            @endif
-          </ul>
-        </div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="{{ route('home') }}">
+          @if ($settings->logo)
+            <img class="brand-logo" src="{{ asset('storage/app/public/' . $settings->logo) }}" alt="">
+          @else
+            <span class="mark" aria-hidden="true">{{ mb_substr($settings->site_name ?? 'G', 0, 1) }}</span>
+          @endif
+          <span class="brand-copy">
+            <strong>{{ $settings->site_name }}</strong>
+            <small>Invest across real businesses</small>
+          </span>
+        </a>
+        <p>Funds are allocated across six sectors and managed from one account, with a clear record of every movement.</p>
       </div>
-      <div class="footer-legal">
-        <span>&copy; {{ date('Y') }} {{ $settings->site_name }}. All rights reserved.</span>
-        <span>Investing carries risk. Returns are not guaranteed.</span>
+      <div class="footer-column">
+        <strong>Platform</strong>
+        <a href="{{ route('about') }}">About</a>
+        <a href="{{ route('investment') }}">Sectors</a>
+        <a href="{{ route('faq') }}">Questions</a>
+        <a href="{{ route('contact') }}">Contact</a>
       </div>
+      <div class="footer-column">
+        <strong>Account</strong>
+        @auth
+          <a href="{{ url('/dashboard') }}">Dashboard</a>
+        @else
+          <a href="{{ route('register') }}">Open an account</a>
+          <a href="{{ route('login') }}">Sign in</a>
+        @endauth
+        <a href="{{ route('terms') }}">Terms</a>
+        <a href="{{ route('privacy') }}">Privacy</a>
+      </div>
+      <div class="footer-column">
+        <strong>Contact</strong>
+        <a href="mailto:{{ $settings->contact_email }}">{{ $settings->contact_email }}</a>
+        @if ($settings->address_o)
+          <span>{{ $settings->address_o }}</span>
+        @endif
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {{ date('Y') }} {{ $settings->site_name }}. All rights reserved.</span>
+      <span>Investing carries risk. Returns are not guaranteed.</span>
     </div>
   </footer>
 
@@ -105,17 +127,6 @@
   @endif
 
   @section('scripts')
-    <script>
-      (function () {
-        var nav = document.getElementById('nav');
-        var toggle = document.getElementById('navToggle');
-        if (!nav || !toggle) return;
-        toggle.addEventListener('click', function () {
-          var open = nav.classList.toggle('is-open');
-          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-      })();
-    </script>
   @show
 </body>
 </html>
