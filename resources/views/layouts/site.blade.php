@@ -7,6 +7,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="color-scheme" content="light dark">
   <title>{{ $settings->site_name }}@yield('title')</title>
   <meta name="description" content="{{ $settings->description }}">
   <link rel="icon" href="{{ asset('storage/app/public/' . $settings->favicon) }}" type="image/png">
@@ -21,6 +22,20 @@
 
   @section('styles')
   @show
+
+  <script>
+    // Apply the stored theme before paint so there is no flash on load.
+    (function () {
+      try {
+        var saved = localStorage.getItem('gg-theme');
+        var param = new URLSearchParams(location.search).get('theme');
+        var theme = param === 'dark' || param === 'light'
+          ? param
+          : (saved || document.documentElement.dataset.theme || 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -50,6 +65,10 @@
           <a href="{{ route('login') }}">Sign in</a>
           <a class="btn" href="{{ route('register') }}">Open an account</a>
         @endauth
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <span data-theme-label>Dark mode</span>
+        </button>
       </nav>
 
       <details class="guest-mobile-menu">
@@ -65,6 +84,10 @@
             <a href="{{ route('login') }}">Sign in</a>
             <a class="btn" href="{{ route('register') }}">Open an account</a>
           @endauth
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <span data-theme-label>Dark mode</span>
+          </button>
         </nav>
       </details>
     </div>
@@ -127,6 +150,29 @@
   @endif
 
   @section('scripts')
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll('[data-theme-toggle]');
+        function sync() {
+          var dark = root.dataset.theme === 'dark';
+          buttons.forEach(function (b) {
+            b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+            var label = b.querySelector('[data-theme-label]');
+            if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+          });
+        }
+        buttons.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            root.dataset.theme = next;
+            try { localStorage.setItem('gg-theme', next); } catch (e) {}
+            sync();
+          });
+        });
+        sync();
+      })();
+    </script>
   @show
 </body>
 </html>

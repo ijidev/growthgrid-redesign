@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,16 @@
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gg-theme');
+        var param = new URLSearchParams(location.search).get('theme');
+        var theme = param === 'dark' || param === 'light' ? param : (saved || 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,6 +41,10 @@
         <a href="#referral">Referral</a>
         <a href="#questions">Questions</a>
         <a class="btn" href="#start">Open an account</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <span data-theme-label>Dark mode</span>
+        </button>
       </nav>
 
       <details class="guest-mobile-menu">
@@ -41,6 +55,10 @@
           <a href="#referral">Referral</a>
           <a href="#questions">Questions</a>
           <a class="btn" href="#start">Open an account</a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <span data-theme-label>Dark mode</span>
+          </button>
         </nav>
       </details>
     </div>
@@ -287,5 +305,28 @@
       <span>Investing carries risk. Returns are not guaranteed.</span>
     </div>
   </footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('[data-theme-toggle]');
+    function sync() {
+      var dark = root.dataset.theme === 'dark';
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        var label = b.querySelector('[data-theme-label]');
+        if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+      });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('gg-theme', next); } catch (e) {}
+        sync();
+      });
+    });
+    sync();
+  })();
+</script>
 </body>
 </html>

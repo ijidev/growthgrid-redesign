@@ -75,6 +75,33 @@
 .guest-nav .btn {
   color: #fff;
 }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.theme-toggle:hover {
+  border-color: var(--brand-line);
+  color: var(--brand);
+  text-decoration: none;
+}
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
 .guest-mobile-menu {
   display: none;
 }
@@ -667,6 +694,10 @@
   }
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+  .guest-mobile-menu .theme-toggle {
+    margin-top: 0.35rem;
+    align-self: flex-start;
   }
 }
 @media (max-width: 640px) {
