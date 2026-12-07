@@ -13,3 +13,7 @@ npm-debug.log
 yarn-error.log
 /.idea
 /.vscode
+node_modules
+/vendor
+storage/framework/views/*.php
+serve_local.php

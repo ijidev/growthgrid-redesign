@@ -1,132 +1,114 @@
-@extends('layouts.guest')
+@extends('layouts.auth')
 
-@section('title', 'Account Login')
+@section('title', 'Sign in')
+
 @section('content')
-    <section style="height: 100vh;" class="d-flex align-items-center justify-content-center">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="card rounded bg-black border">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-7 d-none d-md-flex align-items-center justify-content-center">
-                                    <div>
-                                        <h2 class="mb-0">Welcome Back!</h2>
-                                        <p class="">To keep you connected, please login with your personal info.</p>
-                                        <img src="{{ asset('dash2/img/wave.gif') }}" alt="" class="w-100">
-                                    </div>
-                                </div>
-                                <div class="col-md-5 pt-md-4">
-                                    <div>
-                                        <div class="text-center">
-                                            <a href="/">
-                                                <img src="{{ asset('storage/app/public/' . $settings->logo) }}"
-                                                    alt="Logo" class="w-50">
-                                            </a>
-                                        </div>
-                                        @if (Session::has('status'))
-                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                                                {{ session('status') }}
-                                                <button type="button" class="close" data-dismiss="alert"
-                                                    aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
-                                            </div>
-                                        @endif
-                                        @if ($errors->any())
-                                            <div class="alert alert-danger">
-                                                <button type="button" class="text-white close" data-dismiss="alert"
-                                                    aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
-                                                <ul>
-                                                    @foreach ($errors->all() as $error)
-                                                        <li>{{ $error }}</li>
-                                                    @endforeach
-                                                </ul>
-                                            </div>
-                                        @endif
-                                    </div>
-                                    <h4 class="text-center card-title d-md-none d-block"> Log In</h4>
-                                    <form method="POST" action="{{ route('login') }}" class="mt-4">
-                                        @csrf
-                                        <div class="form-group">
-                                            <label>Your Email <span class="text-danger">*</span></label>
-                                            <div class="position-relative">
-                                                <i data-feather="mail" class="fea icon-sm icons"></i>
-                                                <input type="email" class="pl-5 form-control" name="email"
-                                                    value="{{ old('email') }}" id="email"
-                                                    placeholder="name@example.com" required>
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Password <span class="text-danger">*</span></label>
-                                            <div class="position-relative">
-                                                <i data-feather="key" class="fea icon-sm icons"></i>
-                                                <input type="password" class="pl-5 form-control" name="password"
-                                                    id="password" placeholder="Enter Password" required>
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <div class="d-flex justify-content-between">
-                                                <div class="custom-control custom-checkbox">
-                                                    <input type="checkbox" class="custom-control-input" id="customCheck1"
-                                                        name="remember">
-                                                    <label class="custom-control-label" for="customCheck1">Remember
-                                                        me</label>
-                                                </div>
-                                                <a href="{{ route('password.request') }}"
-                                                    class="text-white font-weight-bold">
-                                                    <small>Forgot password ?</small>
-                                                    
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <button class="btn btn-primary btn-block pad" type="submit">Sign in</button>
-                                        </div>
-                                        @if ($settings->enable_social_login == 'yes')
-                                        <div class="my-2 text-center col-lg-12">
-                                           
-                                                <small>Or</small>
-                                                <div class="row">
-                                                    <!--end col-->
-                                                    <div class="col-12 my-3">
-                                                        <a href="{{ route('social.redirect', ['social' => 'google']) }}" class="login-with-google-btn">
-                                                            <i
-                                                            class="mdi mdi-google text-danger"></i> Sign in with Google</a>
-                                                    </div>
-                                                    <!--end col-->
-                                                </div>
-                                        </div>
-                                        @endif
-                                        <div class="text-center form-group">
-                                            <p class="mt-3 mb-0">
-                                                <small class="mr-2 text-white">Don't have an account?</small>
-                                                <a href="verify" class="text-white font-weight-bold">Sign
-                                                    Up</a>
-                                            </p>
-                                        </div>
-                                    </form>
-                                    <div class="text-center">
-                                        <small class="text-white" style="font-size: 11px">
-                                            &copy; Copyright {{ date('Y') }} &nbsp; {{ $settings->site_name }}
-                                            &nbsp;
-                                            All Rights Reserved.
-                                        </small>
-                                    </div>
-                                </div>
-                            </div>
+<div class="auth-page">
 
-                        </div>
-                    </div>
-                    <!---->
-                </div>
-                <!--end col-->
-            </div>
-            <!--end row-->
+  <aside class="auth-panel">
+    <a class="brand" href="{{ route('home') }}" aria-label="{{ $settings->site_name }} home">
+      @if ($settings->logo)
+        <img class="brand-logo" src="{{ asset('storage/app/public/' . $settings->logo) }}" alt="">
+      @else
+        <span class="mark" aria-hidden="true">{{ mb_substr($settings->site_name ?? 'G', 0, 1) }}</span>
+      @endif
+      <span>{{ $settings->site_name }}</span>
+    </a>
+
+    <div class="auth-panel-copy">
+      <h2>Welcome back</h2>
+      <p>Sign in to follow your balance, your active investments and every movement across your portfolio.</p>
+      <ul class="auth-points">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          One account across six sectors
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          A clear record of every movement
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Withdraw from the same dashboard
+        </li>
+      </ul>
+    </div>
+
+    <p class="auth-panel-foot">Investing carries risk. Returns are not guaranteed.</p>
+  </aside>
+
+  <main class="auth-side">
+    <div class="auth-toolbar">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <span data-theme-label>Dark mode</span>
+      </button>
+    </div>
+
+    <div class="auth-card">
+      @if ($settings->logo)
+        <img class="brand-logo" src="{{ asset('storage/app/public/' . $settings->logo) }}" alt="">
+      @endif
+
+      <h1>Sign in</h1>
+      <p class="sub">Use the details you registered with.</p>
+
+      @if (Session::has('status'))
+        <div class="alert alert-danger" role="alert">{{ session('status') }}</div>
+      @endif
+      @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+          <ul>
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
         </div>
-        <!--end container-->
-    </section>
+      @endif
 
+      <form method="POST" action="{{ route('login') }}">
+        @csrf
+
+        <div class="field">
+          <label for="email">Email address <span class="req">*</span></label>
+          <div class="wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="name@example.com" required autofocus>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password <span class="req">*</span></label>
+          <div class="wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8"/><path d="m17 4 3 3"/></svg>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          </div>
+        </div>
+
+        <div class="form-row-between">
+          <label class="check" for="remember">
+            <input type="checkbox" id="remember" name="remember">
+            Remember me
+          </label>
+          <a class="link-strong" href="{{ route('password.request') }}">Forgot password?</a>
+        </div>
+
+        <button class="btn" type="submit">Sign in</button>
+
+        @if ($settings->enable_social_login == 'yes')
+          <div class="or">Or</div>
+          <a class="btn btn-google" href="{{ route('social.redirect', ['social' => 'google']) }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9Z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.4a12 12 0 0 0 0 10.6l4-2.9Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8Z"/></svg>
+            Sign in with Google
+          </a>
+        @endif
+
+        <p class="auth-switch">Don't have an account? <a class="link-strong" href="{{ route('register') }}">Create one</a></p>
+      </form>
+    </div>
+
+    <p class="auth-foot">&copy; {{ date('Y') }} {{ $settings->site_name }}. All rights reserved.</p>
+  </main>
+
+</div>
 @endsection
