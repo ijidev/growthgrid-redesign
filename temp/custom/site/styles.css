@@ -255,7 +255,6 @@ body {
   gap: 0.5rem;
 }
 .guest-mobile-auth .btn {
-  width: 100%;
   min-width: 0;
   padding: 0.6rem 0.35rem;
   font-size: 0.8rem;
@@ -265,6 +264,11 @@ body {
   border-radius: 10px;
   color: #fff;
   margin: 0;
+  /* Each button takes one grid column */
+  grid-column: 1 / 2;
+}
+.guest-mobile-auth .btn:last-child {
+  grid-column: 2 / 3;
 }
 .guest-mobile-auth .btn.ghost {
   color: var(--brand);
