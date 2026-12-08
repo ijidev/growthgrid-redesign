@@ -1,7 +1,7 @@
 @inject('content', 'App\Http\Controllers\FrontController')
 
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}" data-theme="dark">
+<html lang="{{ app()->getLocale() }}" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -31,7 +31,7 @@
         var param = new URLSearchParams(location.search).get('theme');
         var theme = param === 'dark' || param === 'light'
           ? param
-          : (saved || document.documentElement.dataset.theme || 'dark');
+          : (saved || document.documentElement.dataset.theme || 'light');
         document.documentElement.dataset.theme = theme;
       } catch (e) {}
     })();

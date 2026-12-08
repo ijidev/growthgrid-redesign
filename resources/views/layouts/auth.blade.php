@@ -1,7 +1,7 @@
 @php
     // Auth pages read the theme from the URL (?theme=dark) and remember the
     // choice in localStorage. No server-side session write is needed.
-    $initialTheme = request('theme') === 'light' ? 'light' : 'dark';
+    $initialTheme = request('theme') === 'dark' ? 'dark' : 'light';
 @endphp
 
 <!DOCTYPE html>
@@ -28,7 +28,7 @@
             try {
                 var saved = localStorage.getItem('gg-theme');
                 var param = new URLSearchParams(location.search).get('theme');
-                var theme = param === 'dark' || param === 'light' ? param : (saved || document.documentElement.dataset.theme || 'dark');
+                var theme = param === 'dark' || param === 'light' ? param : (saved || document.documentElement.dataset.theme || 'light');
                 document.documentElement.dataset.theme = theme;
             } catch (e) {}
         })();

@@ -23,230 +23,539 @@
 
 @section('content')
 
-  <section class="hero container">
-    <div class="hero-content">
-      <p class="eyebrow">Invest across real businesses</p>
-      <h1>Put your money to work across six industries</h1>
-      <p class="lead">One account, one dashboard, a portfolio spread across oil and gas, real estate, farming, mining, crypto and NFTs.</p>
-      <div class="hero-actions">
-        @auth
-          <a class="btn large" href="{{ url('/dashboard') }}">Go to dashboard</a>
-        @else
-          <a class="btn large" href="{{ route('register') }}">Open an account</a>
-          <a class="btn large ghost" href="{{ route('login') }}">Sign in</a>
-        @endauth
-      </div>
-      <div class="trust-row">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Multi-sector allocation</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Transparent records</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Withdraw from your dashboard</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No paperwork</span>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="hero-card">
-        <div class="hero-features">
-          <div class="hero-feature">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Secure</span>
-          </div>
-          <div class="hero-feature">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-            <span>Always on</span>
-          </div>
-          <div class="hero-feature">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2Z"/><path d="M12 6v6l4 2"/></svg>
-            <span>Real-time</span>
-          </div>
-        </div>
-        <p class="hero-note">Your portfolio lives across six real sectors — no complex setup, just pick a plan.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="sector-strip" aria-label="Sectors available">
-    <div class="container sector-strip-inner">
-      <span class="sector-strip-label">Sectors</span>
-      <span class="sector-chip">Oil &amp; gas</span>
-      <span class="sector-chip">Real estate</span>
-      <span class="sector-chip">Agro farming</span>
-      <span class="sector-chip">Mining</span>
-      <span class="sector-chip">Crypto trading</span>
-      <span class="sector-chip">NFT</span>
-    </div>
-  </div>
-
-  <section class="section" id="sectors">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Six sectors</p>
-          <h2>One portfolio, spread across real industries</h2>
-        </div>
-        <p>Each sector is managed by the platform. You choose a plan; the allocation is handled for you.</p>
-      </div>
-
-      <div class="grid three">
-        <article class="card feature-card">
-          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg></span>
-          <span class="fig">01</span>
-          <h3>Oil &amp; gas</h3>
-          <p>Vital for meeting global energy demands, powering transport and industry.</p>
-        </article>
-        <article class="card feature-card">
-          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></span>
-          <span class="fig">02</span>
-          <h3>Real estate</h3>
-          <p>A tangible path to wealth, with property serving as both home and asset.</p>
-        </article>
-        <article class="card feature-card">
-          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20c4-3 7-6 7-10a7 7 0 0 0-14 0c0 4 3 7 7 10Z"/><path d="M12 8v8"/><path d="m9 11 3-3 3 3"/></svg></span>
-          <span class="fig">03</span>
-          <h3>Agro farming</h3>
-          <p>Supports food production and supplies fresh produce to communities.</p>
-        </article>
-        <article class="card feature-card">
-          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 7 5-3 12H8L5 8l7-5Z"/><path d="M5 8h14"/><path d="m12 3 3 5-3 12-3-12 3-5Z"/></svg></span>
-          <span class="fig">04</span>
-          <h3>Mining</h3>
-          <p>Demand for gemstones is rising as the world moves toward net-zero emissions.</p>
-        </article>
-        <article class="card feature-card">
-          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg></span>
-          <span class="fig">05</span>
-          <h3>Crypto trading</h3>
-          <p>A digital currency exchange for trading crypto against other assets.</p>
-        </article>
-        <article class="card feature-card">
-          <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
-          <span class="fig">06</span>
-          <h3>NFT</h3>
-          <p>A financial security of digital data stored on a blockchain ledger.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint" id="how">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">How it works</p>
-          <h2>Three steps to start</h2>
-        </div>
-        <p>No paperwork and no phone calls. The whole flow runs inside the account.</p>
-      </div>
-      <div class="grid three">
-        <article class="card step-card">
-          <span class="step-number" aria-hidden="true">1</span>
-          <h3>Register</h3>
-          <p>Fill in your details in the secure online form and confirm your email.</p>
-        </article>
-        <article class="card step-card">
-          <span class="step-number" aria-hidden="true">2</span>
-          <h3>Deposit</h3>
-          <p>Sign in and fund the account using the deposit method shown in your dashboard.</p>
-        </article>
-        <article class="card step-card">
-          <span class="step-number" aria-hidden="true">3</span>
-          <h3>Choose a plan</h3>
-          <p>Pick a plan and follow your balance, active investments and history from one place.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="referral">
-    <div class="container referral-grid">
-      <div class="referral-copy">
-        <p class="eyebrow">Referral programme</p>
-        <h2>Invite someone. Share the upside.</h2>
-        <p>Every account gets a referral link on day one. When someone you invite starts investing, the commission is credited to your balance.</p>
-        <div class="hero-actions">
-          @auth
-            <a class="btn" href="{{ route('referuser') }}">Get your link</a>
-          @else
-            <a class="btn" href="{{ route('register') }}">Get your link</a>
-          @endauth
-        </div>
-      </div>
-      <div class="card levels-card">
-        <h3>Commission levels</h3>
-        @if (count($referralLevels))
-          <dl class="levels">
-            @foreach ($referralLevels as $level => $rate)
-              <div class="level-row">
-                <dt>Level {{ $level }}</dt>
-                <dd>{{ $rate }}%</dd>
+  <!-- Banner/Slider Section -->
+  <section class="banner-section">
+    <div class="banner-slider swiper" aria-label="Hero slider">
+      <div class="swiper-wrapper">
+        <!-- Slide 1 -->
+        <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1920&auto=format&fit=crop');">
+          <div class="container">
+            <div class="banner-content">
+              <span class="subtitle">Reliable Accounting</span>
+              <h1>Transforming Ideas into <span>Financial</span> Success</h1>
+              <p>Through the utilization of these attributes, our investment platform is designed to enable you to increase your income and realize your financial goals.</p>
+              <div class="banner-buttons">
+                <a class="btn primary" href="{{ route('register') }}">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
               </div>
-            @endforeach
-          </dl>
-          <p class="levels-note">
-            Rates are read from the platform settings and shown in your account.
-          </p>
-        @else
-          <p class="levels-note">Referral commissions are not configured right now.</p>
-        @endif
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint" id="questions">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Questions</p>
-          <h2>Straight answers before you start</h2>
+            </div>
+          </div>
         </div>
-        <p>What people ask most before opening an account.</p>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>How do I open an account?</summary>
-          <p>Click "Open an account" on any page, fill in your details, and confirm your email. No paperwork required.</p>
-        </details>
-        <details>
-          <summary>Which sectors are available?</summary>
-          <p>Oil &amp; gas, real estate, agro farming, mining, crypto trading, and NFTs — all managed by the platform.</p>
-        </details>
-        <details>
-          <summary>How do I fund my account?</summary>
-          <p>Sign in and use the deposit method shown in your dashboard. Options include crypto and bank transfer.</p>
-        </details>
-        <details>
-          <summary>How do withdrawals work?</summary>
-          <p>Request a withdrawal from your dashboard. Funds are sent to the same method used for deposit where possible.</p>
-        </details>
-        <details>
-          <summary>What is the referral programme?</summary>
-          <p>Share your unique link. When someone you invite invests, you earn commission on their plan.</p>
-        </details>
-        <details>
-          <summary>Is my data secure?</summary>
-          <p>All data is encrypted at rest and in transit. We never share your information with third parties.</p>
-        </details>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="start">
-    <div class="container">
-      <div class="cta-band">
-        <p class="eyebrow">Get started</p>
-        <h2>Open your {{ $settings->site_name }} account</h2>
-        <p>Bring your portfolio, referrals and records into one clear view — and keep every movement in the same place.</p>
-        <div class="hero-actions">
-          @auth
-            <a class="btn large" href="{{ url('/dashboard') }}">Go to dashboard</a>
-          @else
-            <a class="btn large" href="{{ route('register') }}">Open an account</a>
-            <a class="btn large ghost" href="{{ route('login') }}">Sign in</a>
-          @endauth
+        <!-- Slide 2 -->
+        <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1559526324-593bc073d938?q=80&w=1920&auto=format&fit=crop');">
+          <div class="container">
+            <div class="banner-content">
+              <span class="subtitle">Strategic Solutions</span>
+              <h1>Plan Smart <span>Flourish</span> Today Succeed</h1>
+              <p>Plan strategically, take decisive action today, and flourish with sustainable growth and long-term investment success.</p>
+              <div class="banner-buttons">
+                <a class="btn primary" href="{{ route('register') }}">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              </div>
+            </div>
+          </div>
         </div>
-        <p class="small" style="color:rgba(255,255,255,.7);margin:0">Investing carries risk. Returns are not guaranteed.</p>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1920&auto=format&fit=crop');">
+          <div class="container">
+            <div class="banner-content">
+              <span class="subtitle">Focused on Goals</span>
+              <h1>Where your financial <span>dreams</span> become Reality</h1>
+              <p>Our pledge to quality and reliability is evident in every facet of our operations. With a seasoned team at the helm, we consistently achieve performance that stands out.</p>
+              <div class="banner-buttons">
+                <a class="btn primary" href="{{ route('register') }}">Register <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                <a class="btn ghost" href="{{ route('login') }}">Login <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- TradingView Widget Banner -->
+    <div class="trading-widget-banner">
+      <iframe src="https://widget.coinlib.io/widget?type=horizontal_v2&theme=light&pref_coin_id=1505&invert_hover=" width="100%" height="62" scrolling="auto" marginwidth="0" marginheight="0" frameborder="0" border="0" style="border:0;margin:0;padding:0;"></iframe>
+    </div>
+  </section>
+
+  <!-- Services/Solutions Section -->
+  <section class="services-section section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="subtitle">Our Solutions</span>
+        <h2>Expert Solutions</h2>
+      </div>
+
+      <div class="grid four">
+        <article class="card service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg>
+          </div>
+          <h3>Investment Strategy</h3>
+          <p>We create tailored investment plans to maximize returns while minimizing risk our experts analyze the goals.</p>
+        </article>
+
+        <article class="card service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>
+          </div>
+          <h3>Investment Planning</h3>
+          <p>We help you develop tailored investment strategies to meet your financial goals with minimized risk.</p>
+        </article>
+
+        <article class="card service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20c4-3 7-6 7-10a7 7 0 0 0-14 0c0 4 3 7 7 10Z"/><path d="M12 8v8"/><path d="m9 11 3-3 3 3"/></svg>
+          </div>
+          <h3>Portfolio Management</h3>
+          <p>Our experts manage diverse portfolios, ensuring balanced growth across industries like Real Estate, Oil &amp; Gas, and Agriculture.</p>
+        </article>
+
+        <article class="card service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 7 5-3 12H8L5 8l7-5Z"/><path d="M5 8h14"/><path d="m12 3 3 5-3 12-3-12 3-5Z"/></svg>
+          </div>
+          <h3>Risk Assessment</h3>
+          <p>We evaluate and mitigate investment risks to ensure your capital is protected while maximizing returns.</p>
+        </article>
       </div>
     </div>
   </section>
 
+  <!-- About Section -->
+  <section class="about-section section-padding">
+    <div class="container">
+      <div class="row al-center">
+        <div class="col-lg-6">
+          <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop" alt="Building Lasting Change in Industry">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="about-content">
+            <span class="subtitle">About Our Company</span>
+            <h2>Building Lasting Change in Industry</h2>
+            <p>We're dedicated to maximizing investors' capital. Our seasoned team employs a strategic approach, prioritizing robust, risk-adjusted returns. We deploy a meticulous investment strategy across sectors, targeting superior returns and tapping into reliable income from stock markets.</p>
+
+            <div class="about-features">
+              <div class="row">
+                <div class="col-sm-6">
+                  <ul>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Customized Advice</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Prompt Solution Delivery</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Trusted Expertise</li>
+                  </ul>
+                </div>
+                <div class="col-sm-6">
+                  <ul>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 24/7 Customer Support</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Personalized Knowledge</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> On-Demand Assistance</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-buttons">
+              <a class="btn primary" href="aerofexglobalcert.jpeg" target="_blank">Certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a class="btn ghost" href="aerofexglobal.pdf" target="_blank">Company PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              <a class="btn ghost" href="#">Validate Wallet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio/Crypto Live Prices Section -->
+  <section class="portfolio-section section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-5">
+          <div class="portfolio-left">
+            <span class="subtitle">CRYPTOCURRENCY LIVE PRICE</span>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="portfolio-right">
+            <div class="tradingview-widget">
+              <iframe src="https://widget.coinlib.io/widget?type=full_v2&theme=light&cnt=6&pref_coin_id=1505&graph=yes" width="100%" height="433" scrolling="auto" marginwidth="0" marginheight="0" frameborder="0" border="0" style="border:0;margin:0;padding:0;"></iframe>
+              <div class="widget-footer">
+                <a href="https://coinlib.io" target="_blank">Cryptocurrency Prices</a> by Coinlib
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Text Slider/Marquee Section -->
+  <section class="text-slider-section">
+    <div class="text-slider">
+      <div class="slider-track">
+        <ul class="slider-list">
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Tax Reform Guidance</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Accounting Tools</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Customized Tax</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Customer Relationships</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Financial Optimization</a></li>
+        </ul>
+        <ul class="slider-list">
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Tax Reform Guidance</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Accounting Tools</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Customized Tax</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Customer Relationships</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Financial Optimization</a></li>
+        </ul>
+        <ul class="slider-list">
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Tax Reform Guidance</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Accounting Tools</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Customized Tax</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Customer Relationships</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg> Financial Optimization</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits/Loan Section -->
+  <section class="benefits-section section-padding">
+    <div class="container">
+      <div class="row al-center">
+        <div class="col-lg-6">
+          <div class="benefits-image">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop" alt="Loan Grant Benefits">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="benefits-content">
+            <span class="subtitle">LOAN GRANT</span>
+            <h2>LOAN OFFER WITH BENEFIT FUND TRADE</h2>
+            <p>We offer our investors access to high-growth In terms of Loan offer from the company, Benefit Fund Trade grants this offer from two(2) ways "The Semi-Annual Offer" and "The Annual Offer".</p>
+            <p>You are only eligible to apply for loan from the company only when you must have been an active investor with at least three(3) active referrals under your name, and this ten referred must have invested respectively in accordance with the company.</p>
+            <p>You should also note that, while paying back your loan Installmental Payments are not allowed!!!... this condition is applied both in Semi-Annual Offer and Annual Offer.</p>
+
+            <div class="benefits-buttons">
+              <a class="btn primary" href="mailto:support@aerofexglobal.com">Contact Support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid Section (Oil & Gas, Mining, NFT, etc.) -->
+  <section class="services-grid-section section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="subtitle">Services</span>
+        <h2>Our Services</h2>
+      </div>
+
+      <div class="grid three">
+        <article class="card service-grid-card">
+          <div class="service-grid-image">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=400&auto=format&fit=crop" alt="Oil & Gas">
+          </div>
+          <div class="service-grid-content">
+            <span class="service-number">01</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg>
+            <h3><a href="#">OIL &amp; GAS</a></h3>
+            <p>The oil and gas industry is vital for meeting global energy demands, powering transportation and industry.</p>
+            <a class="btn-link" href="{{ route('register') }}">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card service-grid-card">
+          <div class="service-grid-image">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400&auto=format&fit=crop" alt="Real Estate">
+          </div>
+          <div class="service-grid-content">
+            <span class="service-number">02</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11 12 4l8 7"/></svg>
+            <h3><a href="#">REAL ESTATE</a></h3>
+            <p>A tangible path to wealth, with property serving as both home and asset.</p>
+            <a class="btn-link" href="{{ route('register') }}">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card service-grid-card">
+          <div class="service-grid-image">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400&auto=format&fit=crop" alt="Agro Farming">
+          </div>
+          <div class="service-grid-content">
+            <span class="service-number">03</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20c4-3 7-6 7-10a7 7 0 0 0-14 0c0 4 3 7 7 10Z"/></svg>
+            <h3><a href="#">AGRO FARMING</a></h3>
+            <p>Supports food production and supplies fresh produce to communities.</p>
+            <a class="btn-link" href="{{ route('register') }}">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card service-grid-card">
+          <div class="service-grid-image">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400&auto=format&fit=crop" alt="Mining">
+          </div>
+          <div class="service-grid-content">
+            <span class="service-number">04</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 7 5-3 12H8L5 8l7-5Z"/></svg>
+            <h3><a href="#">MINING</a></h3>
+            <p>The world's demand for gemstones is poised to increase significantly as we move towards achieving global net-zero emissions by 2050.</p>
+            <a class="btn-link" href="{{ route('register') }}">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card service-grid-card">
+          <div class="service-grid-image">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400&auto=format&fit=crop" alt="Crypto Trading">
+          </div>
+          <div class="service-grid-content">
+            <span class="service-number">05</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V9"/></svg>
+            <h3><a href="#">CRYPTO TRADING</a></h3>
+            <p>A digital currency exchange for trading crypto against other assets.</p>
+            <a class="btn-link" href="{{ route('register') }}">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card service-grid-card">
+          <div class="service-grid-image">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400&auto=format&fit=crop" alt="NFT">
+          </div>
+          <div class="service-grid-content">
+            <span class="service-number">06</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/></svg>
+            <h3><a href="#">NFT</a></h3>
+            <p>A non-fungible token (NFT) is a financial security consisting of digital data stored in a blockchain, a form of distributed ledger.</p>
+            <a class="btn-link" href="{{ route('register') }}">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="subtitle">Team Member</span>
+        <h2>Meet Our Experts</h2>
+      </div>
+
+      <div class="team-slider swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <article class="card team-card">
+              <div class="team-image">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop" alt="Sarah Johnson">
+              </div>
+              <div class="team-content">
+                <h4>Sarah Johnson</h4>
+                <span>Marketing Officer</span>
+              </div>
+            </article>
+          </div>
+          <div class="swiper-slide">
+            <article class="card team-card">
+              <div class="team-image">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" alt="Michael Brown">
+              </div>
+              <div class="team-content">
+                <h4>Michael Brown</h4>
+                <span>CEO &amp; Founder</span>
+              </div>
+            </article>
+          </div>
+          <div class="swiper-slide">
+            <article class="card team-card">
+              <div class="team-image">
+                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=400&auto=format&fit=crop" alt="Leslie Alexander">
+              </div>
+              <div class="team-content">
+                <h4>Leslie Alexander</h4>
+                <span>Head of Operations</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits/Advantages Section -->
+  <section class="advantages-section section-padding">
+    <div class="container">
+      <div class="row al-center">
+        <div class="col-lg-6">
+          <div class="advantages-image">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop" alt="Our Advantages">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="advantages-content">
+            <span class="subtitle">Our Advantages</span>
+            <h2>BEING FINANCIAL SECURED IS YOUR RIGHT, NOT A PRIVILEGE</h2>
+            <p>We provide our client with an opportunity to invest money into mining farms located all round the world to obtain quite a big income later, which can be done even without client's direct participation.</p>
+
+            <div class="advantages-counters">
+              <div class="row">
+                <div class="col-sm-6">
+                  <h1><span class="counter">189</span>+</h1>
+                  <p>Industry Experts</p>
+                </div>
+                <div class="col-sm-6">
+                  <h1><span class="counter">100</span>%</h1>
+                  <p>Transparency</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="advantages-buttons">
+              <a class="btn primary" href="{{ route('register') }}">Start Your Journey <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Process Section -->
+  <section class="process-section section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="subtitle">Work Process</span>
+        <h2>We Simplify Complex Processes for You</h2>
+      </div>
+
+      <div class="process-list">
+        <article class="process-item">
+          <span class="process-number">01</span>
+          <div class="process-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c3 3.5 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10Z"/></svg>
+            <h3>Register</h3>
+            <p>Fill in your personal details in our secure online application.</p>
+          </div>
+        </article>
+
+        <article class="process-item">
+          <span class="process-number">02</span>
+          <div class="process-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11 12 4l8 7"/></svg>
+            <h3>Deposit</h3>
+            <p>After signing up, login to Account and deposit funds. Fund your account via Cryptocurrency.</p>
+          </div>
+        </article>
+
+        <article class="process-item">
+          <span class="process-number">03</span>
+          <div class="process-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20c4-3 7-6 7-10a7 7 0 0 0-14 0c0 4 3 7 7 10Z"/></svg>
+            <h3>Invest and Earn</h3>
+            <p>Choose a suitable plan and invest.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Section -->
+  <section class="video-section" style="background-image: url('https://images.unsplash.com/photo-1533478784933-5fdbddc8ea7c?q=80&w=1920&auto=format&fit=crop');">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 text-center">
+          <div class="video-wrapper">
+            <a class="video-popup" href="https://aerofexglobal.org/aerofexglobal.mp4" data-fancybox>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content text-center">
+        <h2>Stay Connected — We're Ready!</h2>
+        <div class="cta-buttons">
+          <a class="btn primary" href="{{ route('register') }}">Start Today <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+@endsection
+
+@section('scripts')
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // Hero Banner Slider
+    const bannerSlider = new Swiper('.banner-slider', {
+      loop: true,
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      speed: 800,
+    });
+
+    // Team Slider
+    const teamSlider = new Swiper('.team-slider', {
+      loop: true,
+      slidesPerView: 1,
+      spaceBetween: 30,
+      autoplay: { delay: 4000, disableOnInteraction: false },
+      breakpoints: {
+        640: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 },
+      },
+    });
+
+    // Text Slider (Marquee)
+    const sliderTrack = document.querySelector('.slider-track');
+    if (sliderTrack) {
+      const lists = sliderTrack.querySelectorAll('.slider-list');
+      let position = 0;
+      const speed = 0.5;
+
+      function animate() {
+        position -= speed;
+        if (Math.abs(position) >= sliderTrack.scrollWidth / 3) {
+          position = 0;
+        }
+        sliderTrack.style.transform = `translateX(${position}px)`;
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // Counter Animation
+    const counters = document.querySelectorAll('.counter');
+    const observerOptions = { threshold: 0.5 };
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = parseInt(counter.textContent);
+          let current = 0;
+          const increment = target / 50;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              counter.textContent = target;
+              clearInterval(timer);
+            } else {
+              counter.textContent = Math.floor(current);
+            }
+          }, 30);
+          counterObserver.unobserve(counter);
+        }
+      });
+    }, observerOptions);
+    counters.forEach(c => counterObserver.observe(c));
+  </script>
 @endsection
