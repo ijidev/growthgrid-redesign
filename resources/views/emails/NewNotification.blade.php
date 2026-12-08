@@ -8,6 +8,6 @@
 {!! $body !!}
 
 Thanks,<br>
-{{ config('app.name') }}
+{{ $settings->site_name }}
 @endcomponent
 {{-- blade-formatter-disable --}}

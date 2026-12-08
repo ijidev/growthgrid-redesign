@@ -11,6 +11,6 @@ This is to inform you that your withdrawal request of {{$settings->currency.$wit
 @endif    
 @endif
 Thanks,<br>
-{{ config('app.name') }}
+{{ $settings->site_name }}
 @endcomponent
 {{-- blade-formatter-disable --}}

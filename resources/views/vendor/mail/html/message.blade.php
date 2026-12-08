@@ -2,7 +2,7 @@
 {{-- Header --}}
 @slot('header')
 @component('mail::header', ['url' => config('app.url')])
-<img src="{{ asset('storage/app/public/'. $settings->logo) }}" alt="{{ config('app.name') }}" style="width: 90px">
+<img src="{{ asset('storage/app/public/'. $settings->logo) }}" alt="{{ $settings->site_name }}" style="width: 90px">
 @endcomponent
 @endslot
 
@@ -21,7 +21,7 @@
 {{-- Footer --}}
 @slot('footer')
 @component('mail::footer')
-© {{ date('Y') }} {{ config('app.name') }}. @lang('All rights reserved.')
+© {{ date('Y') }} {{ $settings->site_name }}. @lang('All rights reserved.')
 @endcomponent
 @endslot
 @endcomponent

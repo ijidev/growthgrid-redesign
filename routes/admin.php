@@ -143,29 +143,31 @@ Route::middleware(['isadmin', '2fa'])->prefix('admin')->group(function () {
 	Route::get('dashboard/clearcache', [ClearCacheController::class, 'clearcache'])->name('clearcache');
 
 	// Update App Information
-	Route::put('dashboard/updatewebinfo', [AppSettingsController::class, 'updatewebinfo'])->name('updatewebinfo');
-	Route::put('dashboard/updatepreference', [AppSettingsController::class, 'updatepreference'])->name('updatepreference');
-	Route::put('dashboard/updateemail', [AppSettingsController::class, 'updateemail'])->name('updateemailpreference');
+	// Missing tables or columns are repaired before these settings pages load
+	// or save, so a partial install cannot stay broken.
+	Route::put('dashboard/updatewebinfo', [AppSettingsController::class, 'updatewebinfo'])->middleware('schema.repair')->name('updatewebinfo');
+	Route::put('dashboard/updatepreference', [AppSettingsController::class, 'updatepreference'])->middleware('schema.repair')->name('updatepreference');
+	Route::put('dashboard/updateemail', [AppSettingsController::class, 'updateemail'])->middleware('schema.repair')->name('updateemailpreference');
 
 	// Update referral settings info
-	Route::put('dashboard/update-bonus', [ReferralSettings::class, 'updaterefbonus'])->name('updaterefbonus');
+	Route::put('dashboard/update-bonus', [ReferralSettings::class, 'updaterefbonus'])->middleware('schema.repair')->name('updaterefbonus');
 
 	// Update other bonus settings info
-	Route::put('dashboard/other-bonus', [ReferralSettings::class, 'otherBonus'])->name('otherbonus');
+	Route::put('dashboard/other-bonus', [ReferralSettings::class, 'otherBonus'])->middleware('schema.repair')->name('otherbonus');
 
 	// update subscription
-	Route::put('dashboard/updatesubfee', [SubscriptionSettings::class, 'updatesubfee'])->name('updatesubfee');
+	Route::put('dashboard/updatesubfee', [SubscriptionSettings::class, 'updatesubfee'])->middleware('schema.repair')->name('updatesubfee');
 
 	// Payment settings
-	Route::post('dashboard/addwdmethod', [PaymentController::class, 'addpaymethod'])->name('addpaymethod');
-	Route::put('dashboard/updatewdmethod', [PaymentController::class, 'updatewdmethod']);
+	Route::post('dashboard/addwdmethod', [PaymentController::class, 'addpaymethod'])->middleware('schema.repair')->name('addpaymethod');
+	Route::put('dashboard/updatewdmethod', [PaymentController::class, 'updatewdmethod'])->middleware('schema.repair');
 	Route::get('dashboard/edit-method/{id}', [PaymentController::class, 'editmethod'])->name('editpaymethod');
 	Route::get('dashboard/delete-method/{id}', [PaymentController::class, 'deletepaymethod'])->name('deletepaymethod');
-	Route::put('dashboard/update-method', [PaymentController::class, 'updatemethod'])->name('updatemethod');
-	Route::put('dashboard/paypreference', [PaymentController::class, 'paypreference'])->name('paypreference');
-	Route::put('dashboard/updatecpd', [PaymentController::class, 'updatecpd'])->name('updatecpd');
-	Route::put('dashboard/updategateway', [PaymentController::class, 'updategateway'])->name('updategateway');
-	Route::put('dashboard/update-transfer-settings', [PaymentController::class, 'updateTransfer'])->name('updatetransfer');
+	Route::put('dashboard/update-method', [PaymentController::class, 'updatemethod'])->middleware('schema.repair')->name('updatemethod');
+	Route::put('dashboard/paypreference', [PaymentController::class, 'paypreference'])->middleware('schema.repair')->name('paypreference');
+	Route::put('dashboard/updatecpd', [PaymentController::class, 'updatecpd'])->middleware('schema.repair')->name('updatecpd');
+	Route::put('dashboard/updategateway', [PaymentController::class, 'updategateway'])->middleware('schema.repair')->name('updategateway');
+	Route::put('dashboard/update-transfer-settings', [PaymentController::class, 'updateTransfer'])->middleware('schema.repair')->name('updatetransfer');
 
 	Route::get('dashboard/delsub/{id}',  [SubscriptionController::class, 'delsub']);
 	Route::get('dashboard/confirmsub/{id}',  [SubscriptionController::class, 'confirmsub']);
@@ -232,10 +234,10 @@ Route::middleware(['isadmin', '2fa'])->prefix('admin')->group(function () {
 	Route::post('dashboard/editamount', [ManageDepositController::class, 'editamount'])->name('editamount');
 
 	// Settings Routes
-	Route::get('dashboard/settings/app-settings', [AppSettingsController::class, 'appsettingshow'])->name('appsettingshow');
-	Route::get('dashboard/settings/referral-settings', [ReferralSettings::class, 'referralview'])->name('refsetshow');
-	Route::get('dashboard/settings/payment-settings', [PaymentController::class, 'paymentview'])->name('paymentview');
-	Route::get('dashboard/settings/subscription-settings', [SubscriptionSettings::class, 'index'])->name('subview');
+	Route::get('dashboard/settings/app-settings', [AppSettingsController::class, 'appsettingshow'])->middleware('schema.repair')->name('appsettingshow');
+	Route::get('dashboard/settings/referral-settings', [ReferralSettings::class, 'referralview'])->middleware('schema.repair')->name('refsetshow');
+	Route::get('dashboard/settings/payment-settings', [PaymentController::class, 'paymentview'])->middleware('schema.repair')->name('paymentview');
+	Route::get('dashboard/settings/subscription-settings', [SubscriptionSettings::class, 'index'])->middleware('schema.repair')->name('subview');
 
 
 	// Crypto Asset

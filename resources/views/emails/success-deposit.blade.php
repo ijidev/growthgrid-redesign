@@ -12,6 +12,6 @@ This is to inform you that your deposit of {{$settings->currency.$deposit->amoun
 @endif
 Thanks,
 <br>
-{{ config('app.name') }}
+{{ $settings->site_name }}
 @endcomponent
 {{-- blade-formatter-disable --}}

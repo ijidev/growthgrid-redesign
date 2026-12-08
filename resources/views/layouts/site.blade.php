@@ -38,10 +38,11 @@
 
     // Hide Google Translate inline gadget so only the custom selector is visible
     (function () {
-      var wait = setInterval(function () {
+      var observer = new MutationObserver(function (mutations, obs) {
         var g = document.querySelector('.goog-te-gadget');
-        if (g) { g.style.display = 'none'; clearInterval(wait); }
-      }, 100);
+        if (g) { g.style.display = 'none'; }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
     })();
   </script>
 </head>

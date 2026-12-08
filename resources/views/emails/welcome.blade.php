@@ -14,6 +14,6 @@ No frustrations, no trouble.
 <br> <br>
 
 Thanks, and welcome.<br>
-{{ config('app.name') }}
+{{ $settings->site_name }}
 @endcomponent
 {{-- blade-formatter-disable --}}
