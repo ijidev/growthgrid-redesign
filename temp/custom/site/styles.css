@@ -1,4 +1,4 @@
-/* GrowthGrid front page — sections, Wayfairs design language. */
+/* Public front page — sections, Wayfairs design language. */
 
 /* ---------- header ---------- */
 /* The header is pinned to the viewport; only the page scrolls.
@@ -89,6 +89,11 @@ html {
 }
 .guest-nav .btn {
   color: #fff;
+}
+
+/* ---------- hide Google Translate inline gadget so only the custom selector shows ---------- */
+.goog-te-gadget {
+  display: none !important;
 }
 
 /* ---------- language selector (Google Translate) ---------- */
