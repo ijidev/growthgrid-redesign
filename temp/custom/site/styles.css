@@ -393,27 +393,32 @@ body {
   color: rgba(255, 255, 255, 0.72);
   text-align: right;
 }
-.hero-stat-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.hero-features {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.25rem;
   position: relative;
 }
-.hero-stat {
+.hero-feature {
+  flex: 1 1 140px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 12px;
-  padding: 0.85rem 1rem;
+  padding: 0.75rem 1rem;
 }
-.hero-stat strong {
-  display: block;
-  font-size: 1.35rem;
-  letter-spacing: -0.02em;
+.hero-feature svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--brand-2);
 }
-.hero-stat span {
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.75);
+.hero-feature span {
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 .hero-note {
   margin: 1rem 0 0;
@@ -1270,8 +1275,12 @@ body {
   .hero-card {
     padding: 1.5rem;
   }
-  .hero-stat-grid {
-    grid-template-columns: 1fr 1fr;
+  .hero-features {
+    gap: 0.5rem;
+  }
+  .hero-feature {
+    flex: 1 1 100%;
+    padding: 0.6rem 0.85rem;
   }
   .footer-bottom {
     flex-direction: column;
@@ -1279,9 +1288,6 @@ body {
   }
 }
 @media (max-width: 420px) {
-  .hero-stat-grid {
-    grid-template-columns: 1fr;
-  }
   .btn.large {
     width: 100%;
   }

@@ -46,11 +46,21 @@
 
     <div class="hero-visual">
       <div class="hero-card">
-        <div class="hero-stat-grid">
-          <div class="hero-stat"><strong>{{ number_format($total_users) }}</strong><span>Accounts opened</span></div>
-          <div class="hero-stat"><strong>{{ $plans->count() }}</strong><span>Plans published</span></div>
+        <div class="hero-features">
+          <div class="hero-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Secure</span>
+          </div>
+          <div class="hero-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <span>Always on</span>
+          </div>
+          <div class="hero-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2Z"/><path d="M12 6v6l4 2"/></svg>
+            <span>Real-time</span>
+          </div>
         </div>
-        <p class="hero-note">Figures from this platform. Illustrative sectors only; your allocation depends on the plan you choose.</p>
+        <p class="hero-note">Your portfolio lives across six real sectors — no complex setup, just pick a plan.</p>
       </div>
     </div>
   </section>
@@ -192,27 +202,30 @@
         <p>What people ask most before opening an account.</p>
       </div>
       <div class="faq">
-        @if ($faqs->count())
-          @foreach ($faqs->take(6) as $faq)
-            <details>
-              <summary>{{ $faq->question }}</summary>
-              <p>{{ $faq->answer }}</p>
-            </details>
-          @endforeach
-          @if ($faqs->count() > 6)
-            <p class="levels-note">
-              <a href="{{ route('faq') }}">Read all {{ $faqs->count() }} questions</a>
-            </p>
-          @endif
-        @else
-          <div class="empty-state">
-            <strong>No public questions are published yet.</strong>
-            <p>
-              Ask the team directly on the <a href="{{ route('contact') }}">contact page</a> or read
-              <a href="{{ route('about') }}">how the platform works</a>.
-            </p>
-          </div>
-        @endif
+        <details>
+          <summary>How do I open an account?</summary>
+          <p>Click "Open an account" on any page, fill in your details, and confirm your email. No paperwork required.</p>
+        </details>
+        <details>
+          <summary>Which sectors are available?</summary>
+          <p>Oil &amp; gas, real estate, agro farming, mining, crypto trading, and NFTs — all managed by the platform.</p>
+        </details>
+        <details>
+          <summary>How do I fund my account?</summary>
+          <p>Sign in and use the deposit method shown in your dashboard. Options include crypto and bank transfer.</p>
+        </details>
+        <details>
+          <summary>How do withdrawals work?</summary>
+          <p>Request a withdrawal from your dashboard. Funds are sent to the same method used for deposit where possible.</p>
+        </details>
+        <details>
+          <summary>What is the referral programme?</summary>
+          <p>Share your unique link. When someone you invite invests, you earn commission on their plan.</p>
+        </details>
+        <details>
+          <summary>Is my data secure?</summary>
+          <p>All data is encrypted at rest and in transit. We never share your information with third parties.</p>
+        </details>
       </div>
     </div>
   </section>
