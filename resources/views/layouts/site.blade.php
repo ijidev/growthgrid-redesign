@@ -35,6 +35,14 @@
         document.documentElement.dataset.theme = theme;
       } catch (e) {}
     })();
+
+    // Hide Google Translate inline gadget so only the custom selector is visible
+    (function () {
+      var wait = setInterval(function () {
+        var g = document.querySelector('.goog-te-gadget');
+        if (g) { g.style.display = 'none'; clearInterval(wait); }
+      }, 100);
+    })();
   </script>
 </head>
 <body>
