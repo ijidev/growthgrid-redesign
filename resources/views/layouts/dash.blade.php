@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <script type="text/javascript" src="https://js.stripe.com/v3/"></script>
@@ -41,7 +41,7 @@
           var param = new URLSearchParams(location.search).get('theme');
           var theme = param === 'dark' || param === 'light'
             ? param
-            : (saved || document.documentElement.dataset.theme || 'light');
+            : (saved || document.documentElement.dataset.theme || 'dark');
           document.documentElement.dataset.theme = theme;
         } catch (e) {}
       })();

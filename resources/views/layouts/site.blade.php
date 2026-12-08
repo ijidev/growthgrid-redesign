@@ -1,7 +1,7 @@
 @inject('content', 'App\Http\Controllers\FrontController')
 
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}">
+<html lang="{{ app()->getLocale() }}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -31,7 +31,7 @@
         var param = new URLSearchParams(location.search).get('theme');
         var theme = param === 'dark' || param === 'light'
           ? param
-          : (saved || document.documentElement.dataset.theme || 'light');
+          : (saved || document.documentElement.dataset.theme || 'dark');
         document.documentElement.dataset.theme = theme;
       } catch (e) {}
     })();
@@ -71,6 +71,16 @@
         </button>
       </nav>
 
+      @if ($settings->google_translate == 'on')
+        <label class="gg-lang notranslate">
+          <span class="visually-hidden">Translate this site</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          <select data-gg-lang aria-label="Translate this site">
+            <option value="en">English</option>
+          </select>
+        </label>
+      @endif
+
       <details class="guest-mobile-menu">
         <summary aria-label="Open menu">Menu</summary>
         <nav aria-label="Mobile">
@@ -78,20 +88,25 @@
           <a href="{{ route('home') }}#how">How it works</a>
           <a href="{{ route('home') }}#referral">Referral</a>
           <a href="{{ route('faq') }}">Questions</a>
-          @auth
-            <a class="btn" href="{{ url('/dashboard') }}">Dashboard</a>
-          @else
-            <a href="{{ route('login') }}">Sign in</a>
-            <a class="btn" href="{{ route('register') }}">Open an account</a>
-          @endauth
-          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-            <span data-theme-label>Dark mode</span>
-          </button>
+          <div class="guest-mobile-foot">
+            @auth
+              <a class="btn" href="{{ url('/dashboard') }}">Dashboard</a>
+            @else
+              <div class="guest-mobile-auth">
+                <a class="btn ghost" href="{{ route('login') }}">Sign in</a>
+                <a class="btn" href="{{ route('register') }}">Open an account</a>
+              </div>
+            @endauth
+            <button class="theme-toggle theme-toggle--icon" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light mode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            </button>
+          </div>
         </nav>
       </details>
     </div>
   </header>
+
+  <div id="google_translate_element" class="gg-translate-mount" aria-hidden="true"></div>
 
   <main id="main">
     @yield('content')
@@ -175,7 +190,11 @@
           buttons.forEach(function (b) {
             b.setAttribute('aria-pressed', dark ? 'true' : 'false');
             var label = b.querySelector('[data-theme-label]');
-            if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+            if (label) {
+              label.textContent = dark ? 'Light mode' : 'Dark mode';
+            } else {
+              b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+            }
           });
         }
         buttons.forEach(function (b) {
@@ -188,7 +207,102 @@
         });
         sync();
       })();
+
+      // Google Translate, restored from the old front page. The visible
+      // selector is ours; it drives the hidden Google combo so the header
+      // stays clean. Language options come from Google, so codes always match.
+      (function () {
+        var mount = document.getElementById('google_translate_element');
+        var select = document.querySelector('[data-gg-lang]');
+        if (!mount || !select) return;
+
+        function combo() {
+          return mount.querySelector('select.goog-te-combo');
+        }
+
+        function currentLang() {
+          var match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+          if (!match) return 'en';
+          var parts = decodeURIComponent(match[1]).split('/');
+          return parts[2] || 'en';
+        }
+
+        function fillFromCombo(c) {
+          if (select.dataset.filled === '1') return;
+          var seen = {};
+          // English is in the markup because Google's combo leaves out the
+          // page language; only add the rest from Google.
+          Array.prototype.forEach.call(select.options, function (o) {
+            if (o.value) seen[o.value] = true;
+          });
+          Array.prototype.forEach.call(c.options, function (opt) {
+            if (!opt.value || seen[opt.value]) return;
+            seen[opt.value] = true;
+            var o = document.createElement('option');
+            o.value = opt.value;
+            o.textContent = opt.text;
+            select.appendChild(o);
+          });
+          var lang = currentLang();
+          select.value = Array.prototype.some.call(select.options, function (o) {
+            return o.value === lang;
+          }) ? lang : 'en';
+          select.dataset.filled = '1';
+        }
+
+        function apply(code) {
+          var c = combo();
+          if (!c) return;
+          if (code === 'en') {
+            // Google remembers the choice in a cookie; clear it and reload so
+            // the page returns to its original language.
+            try {
+              document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+              document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + location.hostname;
+            } catch (e) {}
+            location.reload();
+            return;
+          }
+          c.value = code;
+          c.dispatchEvent(new Event('change'));
+        }
+
+        select.addEventListener('change', function () {
+          apply(select.value);
+        });
+
+        // Google injects the combo asynchronously and may add the options in a
+        // later mutation, so only stop watching once real options exist.
+        function tryFill() {
+          var c = combo();
+          if (!c) return false;
+          var hasOptions = Array.prototype.some.call(c.options, function (o) {
+            return !!o.value;
+          });
+          if (!hasOptions) return false;
+          fillFromCombo(c);
+          return select.options.length > 0;
+        }
+        if (!tryFill()) {
+          var observer = new MutationObserver(function () {
+            if (tryFill()) observer.disconnect();
+          });
+          observer.observe(mount, { childList: true, subtree: true });
+          setTimeout(function () {
+            observer.disconnect();
+          }, 30000);
+        }
+      })();
     </script>
+
+    @if ($settings->google_translate == 'on')
+      <script>
+        function googleTranslateElementInit() {
+          new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+        }
+      </script>
+      <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    @endif
   @show
 </body>
 </html>
