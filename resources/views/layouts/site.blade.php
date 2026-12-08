@@ -10,15 +10,16 @@
   <meta name="color-scheme" content="light dark">
   <title>{{ $settings->site_name }}@yield('title')</title>
   <meta name="description" content="{{ $settings->description }}">
-  <link rel="icon" href="{{ asset('storage/app/public/' . $settings->favicon) }}" type="image/png">
+  <link rel="icon" href="/storage/app/public/{{ $settings->favicon }}" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="{{ asset('temp/custom/site/tokens.css') }}">
-  <link rel="stylesheet" href="{{ asset('temp/custom/site/base.css') }}">
-  <link rel="stylesheet" href="{{ asset('temp/custom/site/styles.css') }}">
+  <!-- Use relative paths for better deployment compatibility -->
+  <link rel="stylesheet" href="/temp/custom/site/tokens.css">
+  <link rel="stylesheet" href="/temp/custom/site/base.css">
+  <link rel="stylesheet" href="/temp/custom/site/styles.css">
 
   @section('styles')
   @show
