@@ -46,15 +46,6 @@
 
     <div class="hero-visual">
       <div class="hero-card">
-        <p class="hero-panel-label">Allocation board · sample</p>
-        <dl class="allocation">
-          <div class="allocation-row"><dt>Oil &amp; gas</dt><dd>transport + industry</dd></div>
-          <div class="allocation-row"><dt>Real estate</dt><dd>property + land</dd></div>
-          <div class="allocation-row"><dt>Agro farming</dt><dd>food production</dd></div>
-          <div class="allocation-row"><dt>Mining</dt><dd>gemstones + metals</dd></div>
-          <div class="allocation-row"><dt>Crypto trading</dt><dd>digital assets</dd></div>
-          <div class="allocation-row"><dt>NFT</dt><dd>tokenised assets</dd></div>
-        </dl>
         <div class="hero-stat-grid">
           <div class="hero-stat"><strong>{{ number_format($total_users) }}</strong><span>Accounts opened</span></div>
           <div class="hero-stat"><strong>{{ $plans->count() }}</strong><span>Plans published</span></div>
