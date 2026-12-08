@@ -1,0 +1,405 @@
+/* Dashboard theme layer — orange accent, light and dark modes.
+   Loaded after dash2/css/<website_theme>.css so it overrides the base palette.
+   The toggle sets html[data-theme] and remembers the choice in gg-theme. */
+:root {
+  color-scheme: light;
+
+  --gg-brand: #ea580c;
+  --gg-brand-2: #c2410c;
+  --gg-brand-soft: #fff1e6;
+  --gg-brand-line: #fed7aa;
+  --gg-on-brand: #ffffff;
+
+  --gg-ink: #0f172a;
+  --gg-ink-2: #1e293b;
+  --gg-muted: #64748b;
+  --gg-line: #e2e8f0;
+  --gg-paper: #f8fafc;
+  --gg-card: #ffffff;
+  --gg-card-2: #f8fafc;
+  --gg-side: #111a2b;
+  --gg-side-ink: #e2e8f0;
+  --gg-side-muted: #94a3b8;
+  --gg-top: #ea580c;
+  --gg-top-ink: #fff7ed;
+  --gg-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --gg-radius: 16px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --gg-brand: #fb923c;
+  --gg-brand-2: #f97316;
+  --gg-brand-soft: #241505;
+  --gg-brand-line: #4a2a0b;
+  --gg-on-brand: #1a1005;
+
+  --gg-ink: #f1f5f9;
+  --gg-ink-2: #e2e8f0;
+  --gg-muted: #94a3b8;
+  --gg-line: #1e293b;
+  --gg-paper: #0b1120;
+  --gg-card: #111a2b;
+  --gg-card-2: #0f1728;
+  --gg-side: #0f172a;
+  --gg-side-ink: #e2e8f0;
+  --gg-side-muted: #94a3b8;
+  --gg-top: #7c2d12;
+  --gg-top-ink: #fff7ed;
+  --gg-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- base surfaces ---------- */
+body.application {
+  background-color: var(--gg-paper);
+  color: var(--gg-muted);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.main-content {
+  background-color: var(--gg-paper);
+}
+h1, h2, h3, h4, h5, h6,
+.text-heading,
+.heading {
+  color: var(--gg-ink);
+}
+.text-white {
+  color: var(--gg-ink) !important;
+}
+.text-muted,
+.text-sm {
+  color: var(--gg-muted);
+}
+
+/* ---------- top nav ---------- */
+.navbar-main.bg-primary,
+.navbar-main {
+  background-color: var(--gg-top) !important;
+}
+.navbar-main .navbar-brand-img,
+.navbar-main .navbar-brand {
+  filter: brightness(0) invert(1);
+}
+.navbar-main .nav-link,
+.navbar-main .nav-link-icon {
+  color: var(--gg-top-ink);
+}
+.navbar-main .nav-link:hover {
+  color: #fff;
+}
+
+/* ---------- sidebar ---------- */
+.sidenav {
+  background-color: var(--gg-side);
+}
+.sidenav .navbar-brand-img {
+  filter: brightness(0) invert(1);
+}
+.sidenav-user h5,
+.sidenav-user .text-white {
+  color: var(--gg-side-ink) !important;
+}
+.sidenav .nav-link,
+.sidenav .nav-heading,
+.sidenav .sidenav-user .text-sm {
+  color: var(--gg-side-muted);
+}
+.sidenav .nav-link:hover,
+.sidenav .nav-link.active {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.sidenav .nav-link.active {
+  box-shadow: inset 3px 0 0 var(--gg-brand);
+}
+.sidenav .nav-icon,
+.sidenav .nav-link-icon {
+  color: var(--gg-brand);
+}
+
+/* ---------- cards and panels ---------- */
+.card {
+  background-color: var(--gg-card);
+  border-color: var(--gg-line);
+  border-radius: var(--gg-radius);
+  box-shadow: var(--gg-shadow);
+}
+.card-header {
+  background-color: var(--gg-card-2);
+  border-color: var(--gg-line);
+  color: var(--gg-ink);
+}
+.card-title,
+.card-title h5,
+.card-title h6 {
+  color: var(--gg-ink);
+}
+.card-body {
+  color: var(--gg-muted);
+}
+.card-footer {
+  background-color: var(--gg-card-2);
+  border-color: var(--gg-line);
+}
+
+/* ---------- tables ---------- */
+.table {
+  color: var(--gg-muted);
+}
+.table th,
+.table thead th {
+  color: var(--gg-ink-2);
+  border-color: var(--gg-line);
+  background-color: var(--gg-card-2);
+}
+.table td,
+.table tbody td {
+  border-color: var(--gg-line);
+}
+.table-hover tbody tr:hover {
+  background-color: var(--gg-card-2);
+  color: var(--gg-ink);
+}
+.table thead th,
+.table th {
+  font-weight: 700;
+}
+
+/* ---------- forms ---------- */
+.form-control,
+.form-control:focus {
+  background-color: var(--gg-card);
+  border-color: var(--gg-line);
+  color: var(--gg-ink);
+}
+.form-control:focus {
+  border-color: var(--gg-brand);
+  box-shadow: 0 0 0 3px var(--gg-brand-soft);
+}
+.form-control::placeholder {
+  color: var(--gg-muted);
+}
+.custom-select,
+select.form-control {
+  background-color: var(--gg-card);
+  color: var(--gg-ink);
+}
+label,
+.form-label {
+  color: var(--gg-ink-2);
+}
+.input-group-text {
+  background-color: var(--gg-card-2);
+  border-color: var(--gg-line);
+  color: var(--gg-muted);
+}
+
+/* ---------- buttons ---------- */
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--gg-brand);
+  border-color: var(--gg-brand);
+  color: var(--gg-on-brand);
+}
+.btn-primary:hover {
+  background-color: var(--gg-brand-2);
+  border-color: var(--gg-brand-2);
+}
+.btn-outline-primary {
+  color: var(--gg-brand);
+  border-color: var(--gg-brand);
+  background-color: transparent;
+}
+.btn-outline-primary:hover {
+  background-color: var(--gg-brand);
+  color: var(--gg-on-brand);
+}
+.btn-white {
+  background-color: var(--gg-card);
+  color: var(--gg-ink);
+  border-color: var(--gg-line);
+}
+
+/* ---------- badges and pills ---------- */
+.badge-primary {
+  background-color: var(--gg-brand);
+  color: var(--gg-on-brand);
+}
+.badge-success {
+  background-color: #16a34a;
+  color: #fff;
+}
+.badge-danger {
+  background-color: #dc2626;
+  color: #fff;
+}
+.badge-warning {
+  background-color: #d97706;
+  color: #fff;
+}
+.badge-secondary,
+.badge-light {
+  background-color: var(--gg-card-2);
+  color: var(--gg-ink-2);
+}
+
+/* ---------- alerts ---------- */
+.alert-primary {
+  background-color: var(--gg-brand-soft);
+  border-color: var(--gg-brand-line);
+  color: var(--gg-brand-2);
+}
+.alert-success {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+.alert-danger {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+.alert-info {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+html[data-theme="dark"] .alert-success {
+  background-color: #0f2417;
+  border-color: #14532d;
+  color: #4ade80;
+}
+html[data-theme="dark"] .alert-danger {
+  background-color: #2a1214;
+  border-color: #7f1d1d;
+  color: #f87171;
+}
+html[data-theme="dark"] .alert-info {
+  background-color: #0f1b2e;
+  border-color: #1e3a8a;
+  color: #93c5fd;
+}
+
+/* ---------- footer ---------- */
+.footer-light,
+.footer {
+  background-color: var(--gg-card);
+  color: var(--gg-muted);
+  border-color: var(--gg-line);
+}
+
+/* ---------- misc surfaces ---------- */
+.dropdown-menu {
+  background-color: var(--gg-card);
+  border-color: var(--gg-line);
+  box-shadow: var(--gg-shadow);
+}
+.dropdown-item {
+  color: var(--gg-ink-2);
+}
+.dropdown-item:hover {
+  background-color: var(--gg-brand-soft);
+  color: var(--gg-brand-2);
+}
+.modal-content {
+  background-color: var(--gg-card);
+  color: var(--gg-ink);
+  border-color: var(--gg-line);
+}
+.modal-header,
+.modal-footer {
+  border-color: var(--gg-line);
+}
+.close {
+  color: var(--gg-muted);
+}
+.list-group-item {
+  background-color: var(--gg-card);
+  border-color: var(--gg-line);
+  color: var(--gg-muted);
+}
+.page-link {
+  background-color: var(--gg-card);
+  border-color: var(--gg-line);
+  color: var(--gg-brand);
+}
+.page-item.active .page-link {
+  background-color: var(--gg-brand);
+  border-color: var(--gg-brand);
+  color: var(--gg-on-brand);
+}
+.progress {
+  background-color: var(--gg-card-2);
+}
+.nav-tabs {
+  border-color: var(--gg-line);
+}
+.nav-tabs .nav-link.active {
+  color: var(--gg-brand);
+  border-color: var(--gg-line) var(--gg-line) var(--gg-card);
+}
+.tab-content {
+  background-color: var(--gg-card);
+}
+.timeline:before {
+  background-color: var(--gg-line);
+}
+.list-group-item-action:hover {
+  background-color: var(--gg-card-2);
+}
+.text-primary {
+  color: var(--gg-brand) !important;
+}
+.border,
+.border-top,
+.border-bottom {
+  border-color: var(--gg-line) !important;
+}
+
+/* ---------- theme toggle ---------- */
+.gg-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--gg-line);
+  border-radius: 999px;
+  background-color: var(--gg-card);
+  color: var(--gg-ink-2);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--gg-shadow);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.gg-theme-toggle:hover {
+  border-color: var(--gg-brand-line);
+  color: var(--gg-brand);
+}
+.gg-theme-toggle svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.navbar-main .gg-theme-toggle {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #fff;
+}
+.navbar-main .gg-theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .gg-theme-toggle span.gg-theme-label {
+    display: none;
+  }
+}

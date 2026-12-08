@@ -3,6 +3,18 @@
         header("Location: $settings->redirect_url", true, 301);
         exit();
     }
+
+    // Only publish referral levels that are configured in settings.
+    $referralLevels = array_filter([
+        1 => $settings->referral_commission,
+        2 => $settings->referral_commission1,
+        3 => $settings->referral_commission2,
+        4 => $settings->referral_commission3,
+        5 => $settings->referral_commission4,
+        6 => $settings->referral_commission5,
+    ], function ($value) {
+        return $value !== null && $value !== '';
+    });
 @endphp
 
 @extends('layouts.site')
@@ -44,10 +56,10 @@
           <div class="allocation-row"><dt>NFT</dt><dd>tokenised assets</dd></div>
         </dl>
         <div class="hero-stat-grid">
-          <div class="hero-stat"><strong>6</strong><span>Sectors in one account</span></div>
-          <div class="hero-stat"><strong>4</strong><span>Referral levels</span></div>
+          <div class="hero-stat"><strong>{{ number_format($total_users) }}</strong><span>Accounts opened</span></div>
+          <div class="hero-stat"><strong>{{ $plans->count() }}</strong><span>Plans published</span></div>
         </div>
-        <p class="hero-note">Illustrative only. Your allocation depends on the plan you choose.</p>
+        <p class="hero-note">Figures from this platform. Illustrative sectors only; your allocation depends on the plan you choose.</p>
       </div>
     </div>
   </section>
@@ -160,13 +172,21 @@
       </div>
       <div class="card levels-card">
         <h3>Commission levels</h3>
-        <dl class="levels">
-          <div class="level-row"><dt>Level one</dt><dd>{{ $settings->referral_commission ?: '—' }}%</dd></div>
-          <div class="level-row"><dt>Level two</dt><dd>{{ $settings->referral_commission1 ?: '—' }}%</dd></div>
-          <div class="level-row"><dt>Level three</dt><dd>{{ $settings->referral_commission2 ?: '—' }}%</dd></div>
-          <div class="level-row"><dt>Level four</dt><dd>{{ $settings->referral_commission3 ?: '—' }}%</dd></div>
-        </dl>
-        <p class="levels-note">Rates are set by the platform and shown in your account.</p>
+        @if (count($referralLevels))
+          <dl class="levels">
+            @foreach ($referralLevels as $level => $rate)
+              <div class="level-row">
+                <dt>Level {{ $level }}</dt>
+                <dd>{{ $rate }}%</dd>
+              </div>
+            @endforeach
+          </dl>
+          <p class="levels-note">
+            Rates are read from the platform settings and shown in your account.
+          </p>
+        @else
+          <p class="levels-note">Referral commissions are not configured right now.</p>
+        @endif
       </div>
     </div>
   </section>
@@ -181,29 +201,27 @@
         <p>What people ask most before opening an account.</p>
       </div>
       <div class="faq">
-        @forelse ($faqs->take(6) as $faq)
-          <details>
-            <summary>{{ $faq->question }}</summary>
-            <p>{{ $faq->answer }}</p>
-          </details>
-        @empty
-          <details open>
-            <summary>What is GrowthGrid?</summary>
-            <p>A platform that pools investor funds and allocates them across oil and gas, real estate, agro farming, mining, crypto trading and NFTs. Returns depend on the plan you pick.</p>
-          </details>
-          <details>
-            <summary>How do I start?</summary>
-            <p>Register, fund the account using the method shown in your dashboard, then choose a plan. The dashboard shows your balance, active investments and transaction history.</p>
-          </details>
-          <details>
-            <summary>How are returns paid?</summary>
-            <p>Each plan states its term and payout. The platform credits returns to your account balance, and you can withdraw from the dashboard.</p>
-          </details>
-          <details>
-            <summary>Who can open an account?</summary>
-            <p>Anyone who has reached the age of majority in their country of residence.</p>
-          </details>
-        @endforelse
+        @if ($faqs->count())
+          @foreach ($faqs->take(6) as $faq)
+            <details>
+              <summary>{{ $faq->question }}</summary>
+              <p>{{ $faq->answer }}</p>
+            </details>
+          @endforeach
+          @if ($faqs->count() > 6)
+            <p class="levels-note">
+              <a href="{{ route('faq') }}">Read all {{ $faqs->count() }} questions</a>
+            </p>
+          @endif
+        @else
+          <div class="empty-state">
+            <strong>No public questions are published yet.</strong>
+            <p>
+              Ask the team directly on the <a href="{{ route('contact') }}">contact page</a> or read
+              <a href="{{ route('about') }}">how the platform works</a>.
+            </p>
+          </div>
+        @endif
       </div>
     </div>
   </section>

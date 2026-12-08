@@ -12,6 +12,12 @@
         <div class="ml-auto navbar-user d-lg-none">
             <ul class="flex-row navbar-nav align-items-center">
                 <li class="nav-item">
+                    <button class="gg-theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                        <span class="gg-theme-label" data-theme-label>Dark mode</span>
+                    </button>
+                </li>
+                <li class="nav-item">
                     <a href="#" class="nav-link nav-link-icon sidenav-toggler" data-action="sidenav-pin"
                         data-target="#sidenav-main"><i class="far fa-bars"></i></a>
                 </li>
@@ -111,6 +117,12 @@
 
             <!-- Right menu -->
             <ul class="navbar-nav ml-lg-auto align-items-center d-none d-lg-flex">
+                <li class="nav-item">
+                    <button class="gg-theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                        <span class="gg-theme-label" data-theme-label>Dark mode</span>
+                    </button>
+                </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link nav-link-icon sidenav-toggler" data-action="sidenav-pin"
                         data-target="#sidenav-main"><i class="far fa-bars"></i></a>

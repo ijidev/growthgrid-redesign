@@ -1,115 +1,70 @@
-@extends('layouts.guest')
+@extends('layouts.auth')
 
-@section('title', 'TwoFactor Login')
+@section('title', 'Two-factor authentication')
 
-@section('styles')
-@parent
-<script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.8.1/dist/alpine.min.js" defer></script>
-@endsection
 @section('content')
-<div x-data="{ recovery: false }">
-    <section class=" auth">
-        <div class="container">
-            <div class="pb-3 row justify-content-center">
+<div class="auth-page">
+  @include('auth.partials.panel', [
+    'panelTitle' => 'Second step, same account',
+    'panelText' => 'Enter the code from your authenticator app, or use one of the recovery codes saved when you enabled two-factor authentication.',
+    'panelPoints' => [
+      'Codes change every few seconds',
+      'Recovery codes work once each',
+      'Contact support if you lose both',
+    ],
+  ])
 
-                <div class="col-12 col-md-6 col-lg-6 col-sm-10 col-xl-6">
-                    <a href="/"><img src="{{ asset('storage/app/public/photos/'.$settings->logo)}}" alt="" class="mb-3 img-fluid auth__logo"></a>
-                    
-                    <div class="bg-white shadow card login-page roundedd border-1 ">
-                        <div class="card-body">
-                            <div class="mb-4 text-center">
-                                @if ($errors->any())
-                                    <div class="alert alert-danger">
-                                        <ul>
-                                            @foreach ($errors->all() as $error)
-                                                <li>{{ $error }}</li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
-                                @endif
-                                <div class="mb-4 text-sm text-center text-dark" x-show="! recovery">
-                                    {{ __('Please confirm access to your account by entering the authentication code provided by your authenticator application.') }}
-                                </div>
-                        
-                                <div class="mb-4 text-sm text-center text-dark" x-show="recovery">
-                                    {{ __('Please confirm access to your account by entering one of your emergency recovery codes.') }}
-                                </div>
-                            </div>
-                            <form method="POST" action="{{ route('two-factor.login') }}"  class="mt-4 login-form">
-                                 @csrf
-                                <div class="row">
-                                    <div class="col-lg-12" x-show="! recovery">
-                                        <div class="form-group">
-                                            <label>{{ __('Code') }}<span class="text-danger">*</span></label>
-                                            <div class="position-relative">
-                                                <i data-feather="key" class="fea icon-sm icons"></i>
-                                                <input id="code" type="text" inputmode="numeric" class="pl-5 form-control" name="code" autofocus x-ref="code" autocomplete="one-time-code">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!--end col-->
-
-                                     <div class="col-lg-12"  x-show="recovery">
-                                        <div class="form-group">
-                                            <label>{{ __('Recovery Code') }}<span class="text-danger">*</span></label>
-                                            <div class="position-relative">
-                                                <i data-feather="key" class="fea icon-sm icons"></i>
-                                                <input id="recovery_code" class="block w-full pl-5 mt-1 form-control" type="text" name="recovery_code" x-ref="recovery_code" autocomplete="one-time-code">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!--end col-->
-                                    
-
-                                    <div class="mb-0 col-lg-12">
-                                        <button class="btn btn-primary btn-block pad" type="button"
-                                             x-show="! recovery"
-                                                    x-on:click="
-                                                        recovery = true;
-                                                        $nextTick(() => { $refs.recovery_code.focus() })
-                                                    ">
-                                        {{ __('Use a recovery code') }}
-                                        </button>
-                                    </div>
-                                    
-                                    <div class="mb-0 col-lg-12">
-                                        <button class="btn btn-primary btn-block pad" type="button"
-                                            x-show="recovery"
-                                                    x-on:click="
-                                                        recovery = false;
-                                                        $nextTick(() => { $refs.code.focus() })
-                                                    ">
-                                        {{ __('Use an authentication code') }}
-                                        </button>
-                                    </div>
-                                    <div class="mb-0 col-lg-12">
-                                        <x-jet-button class="mt-4 btn btn-primary btn-block">
-                                        {{ __('Log in') }}
-                                        </x-jet-button>
-                                    </div>
-                                    <!--end col-->
-
-                                </div>
-                                <!--end row-->
-                            </form>
-                        </div>
-                    </div>
-                    <!---->
-                </div>
-                <!--end col-->
-            </div>
-            <!--end row-->
-        </div>
-        <!--end container-->
-    </section>
-    <!--end section-->
+  <main class="auth-side">
+    <div class="auth-toolbar">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <span data-theme-label>Dark mode</span>
+      </button>
     </div>
 
+    <div class="auth-card">
+      <h1>Two-factor authentication</h1>
+      <p class="sub">Confirm the code from your authenticator app.</p>
 
+      @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+          <ul>
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
 
-@endsection
+      <form method="POST" action="{{ route('two-factor.login') }}">
+        @csrf
 
-@section('scripts')
-@parent
+        <div class="field">
+          <label for="code">Authentication code</label>
+          <div class="wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <input id="code" type="text" inputmode="numeric" name="code" placeholder="000000" autocomplete="one-time-code" autofocus>
+          </div>
+        </div>
 
+        <details class="recovery">
+          <summary>Use a recovery code instead</summary>
+          <div class="field">
+            <label for="recovery_code">Recovery code</label>
+            <div class="wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+              <input id="recovery_code" type="text" name="recovery_code" placeholder="Recovery code" autocomplete="one-time-code">
+            </div>
+          </div>
+        </details>
+
+        <button class="btn" type="submit">Verify and continue</button>
+
+        <p class="auth-switch"><a class="link-strong" href="{{ route('login') }}">Back to sign in</a></p>
+      </form>
+    </div>
+
+    <p class="auth-foot">&copy; {{ date('Y') }} {{ $settings->site_name }}. All rights reserved.</p>
+  </main>
+</div>
 @endsection

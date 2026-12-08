@@ -333,7 +333,17 @@ p {
 .alert-danger {
   background: var(--bad-soft);
   color: var(--bad);
-  border-color color-mix(in srgb, var(--bad) 30%, transparent);
+  border-color: var(--bad-soft);
+}
+.alert-success {
+  background: var(--good-soft);
+  color: var(--good);
+  border-color: var(--good-soft);
+}
+.alert-info {
+  background: var(--brand-soft);
+  color: var(--brand-2);
+  border-color: var(--brand-line);
 }
 
 /* ---------- fields ---------- */
@@ -499,6 +509,68 @@ p {
   background: var(--line);
 }
 
+/* ---------- helper blocks ---------- */
+.auth-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.auth-links form {
+  margin: 0;
+}
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--brand);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.link-button:hover {
+  text-decoration: underline;
+}
+.auth-note {
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin: 0 0 1rem;
+}
+.auth-note strong {
+  color: var(--ink-2);
+}
+.auth-code {
+  display: block;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  padding: 0.7rem;
+  margin-bottom: 1rem;
+  background: var(--brand-soft);
+  border: 1px dashed var(--brand-line);
+  border-radius: var(--radius-sm);
+  color: var(--brand-2);
+}
+details.recovery {
+  margin: 0.25rem 0 1.15rem;
+}
+details.recovery summary {
+  cursor: pointer;
+  color: var(--brand);
+  font-size: 0.88rem;
+  font-weight: 700;
+  list-style: none;
+}
+details.recovery summary::-webkit-details-marker {
+  display: none;
+}
+details.recovery[open] summary {
+  margin-bottom: 0.6rem;
+}
 /* ---------- footer ---------- */
 .auth-foot {
   text-align: center;

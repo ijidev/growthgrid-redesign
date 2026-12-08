@@ -1,138 +1,106 @@
-@extends('layouts.base')
+@php
+    if ($settings->redirect_url != null or !empty($settings->redirect_url)) {
+        header("Location: $settings->redirect_url", true, 301);
+        exit();
+    }
+    $currency = $settings->currency ?: '$';
+@endphp
 
-@section('title', 'statistics')
+@extends('layouts.site')
 
+@section('title', ' — Statistics')
 
-@inject('content', 'App\Http\Controllers\FrontController')
 @section('content')
-<article class="main-layout__content">
-            <!-- Begin page-->
-            <section class="page-intro page-intro-statistic">
-              <div class="container container-large"> 
-                <div class="page-intro__row">
-                  <div class="page-intro__content">
-                    <h1 class="page-intro__title">Our clients are already making money                    </h1>
-                    <div class="page-intro__description"> 
-                  <p><span class="color-primary">GET LIFE INCOME</span></p>
-                    </div>
-                  </div>
-                  <div class="page-intro__button"> <a class="btn btn--primary" href="login">OPEN DEPOSIT</a>
-                  </div>
-                </div>
-              </div>
-            </section>
-            <!---->
-            <section class="statisticts-section">
-			
-              <div class="container container-large">
-			  
-                <div class="counters__slider swiper-container swiper-no-swiping js-swiper-counters"style="margin-bottom: 40px;">
-                  <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                      <div class="count-item"> 
-                        <div class="count-item__icon"style="width: 100%;"> 
-                          <svg class="svg-icon">
-                            <use href="temp/custom/assets/icons/sprite.svg#icon-002-pie-chart"></use>
-                          </svg>
-                        </div>
-                        <p class="count-item__value"style="width: 100%;text-align: center;"><?php echo date('z')+2000?>                       </p>
-                        <div class="count-item__description"style="max-width: 100%;text-align: center;">
-                          <p>Days in Work</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-slide">
-                      <div class="count-item"> 
-                        <div class="count-item__icon"style="width: 100%;"> 
-                          <svg class="svg-icon">
-                            <use href="temp/custom/assets/icons/sprite.svg#icon-003-people"></use>
-                          </svg>
-                        </div>
-                        <p class="count-item__value"style="width: 100%;text-align: center;">{{$total_users+89650}}                         </p>
-                        <div class="count-item__description"style="max-width: 100%;text-align: center;">
-                          <p>Total Members</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-slide">
-                      <div class="count-item"> 
-                        <div class="count-item__icon"style="width: 100%;"> 
-                          <svg class="svg-icon">
-                            <use href="temp/custom/assets/icons/sprite.svg#icon-001-money"></use>
-                          </svg>
-                        </div>
-                        <p class="count-item__value"style="width: 100%;text-align: center;">{{$total_deposits+338400989}}  <sub>USD</sub>
-                        </p>
-                        <div class="count-item__description"style="max-width: 100%;text-align: center;">
-                          <p>Total Invested</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="swiper-slide">
-                      <div class="count-item"> 
-                        <div class="count-item__icon"style="width: 100%;"> 
-                          <svg class="svg-icon">
-                            <use href="temp/custom/assets/icons/sprite.svg#icon-004-withdraw"></use>
-                          </svg>
-                        </div>
-                        <p class="count-item__value"style="width: 100%;text-align: center;">{{$total_withdrawals+101689885}}<sub>USD</sub>
-                        </p>
-                        <div class="count-item__description"style="max-width: 100%;text-align: center;">
-                          <p>Total Paid</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-				
-                
-              </div>
-            </section>
-           
-       <div id="button-up">
-        <i class="fa fa-chevron-up"></i>	
-    </div>    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<style>
-	    #button-up{
-display: none;
-position: fixed;
-right: 20px;
-bottom: 60px;
-color: #000;
-background-color: white;
-text-align: center;
-font-size: 30px;
-padding: 3px 10px 10px 10px;
-transition: .3s;
-border-radius: 50px;
-width: 50px;
-height: 50px;
-z-index: 9999;
-    }
-     
-    #button-up:hover{
-      cursor: pointer;
-      background-color: #E8E8E8;
-      transition: .3s;
-    }
-	</style>
-	    <script>
-    $(document).ready(function() { 
-      var button = $('#button-up');	
-      $(window).scroll (function () {
-        if ($(this).scrollTop () > 300) {
-          button.fadeIn();
-        } else {
-          button.fadeOut();
-        }
-    });	 
-    button.on('click', function(){
-    $('body, html').animate({
-    scrollTop: 0
-    }, 800);
-    return false;
-    });		 
-    });
-    </script><script src="" async></script>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Statistics</p>
+      <h1>Platform totals</h1>
+      <p class="lead">
+        These figures are calculated from records stored in the platform database. Deposits and
+        withdrawals are counted only after their status becomes processed.
+      </p>
+    </div>
+  </section>
 
-  @endsection
+  <section class="page-body">
+    <div class="container">
+      <div class="stat-grid">
+        <div class="card stat-tile">
+          <strong>{{ number_format($total_users) }}</strong>
+          <span>Registered accounts</span>
+          <small>All accounts created on {{ $settings->site_name }}</small>
+        </div>
+        <div class="card stat-tile">
+          <strong>{{ $currency }}{{ number_format((float) $total_deposits, 2) }}</strong>
+          <span>Processed deposits</span>
+          <small>Total value recorded as processed</small>
+        </div>
+        <div class="card stat-tile">
+          <strong>{{ $currency }}{{ number_format((float) $total_withdrawals, 2) }}</strong>
+          <span>Processed withdrawals</span>
+          <small>Total value recorded as paid out</small>
+        </div>
+        <div class="card stat-tile">
+          <strong>{{ $plans->count() }}</strong>
+          <span>Plans available</span>
+          <small>Active plan records on the platform</small>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Plan figures</p>
+            <h2>Published plans</h2>
+          </div>
+          <p>Amounts, returns and terms are read from the plan records shown to investors.</p>
+        </div>
+        @if ($plans->count())
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th>Minimum</th>
+                <th>Maximum</th>
+                <th>Return</th>
+                <th>Term</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach ($plans as $plan)
+                <tr>
+                  <td><strong>{{ $plan->name }}</strong></td>
+                  <td>{{ $currency }}{{ number_format((float) ($plan->min_price ?: $plan->price)) }}</td>
+                  <td>
+                    @if ($plan->max_price)
+                      {{ $currency }}{{ number_format((float) $plan->max_price) }}
+                    @else
+                      —
+                    @endif
+                  </td>
+                  <td>
+                    @if ($plan->increment_amount)
+                      {{ $plan->increment_amount }}{{ $plan->increment_type === 'Percentage' ? '%' : ' ' . $currency }}
+                      {{ strtolower($plan->increment_interval ?: 'daily') }}
+                    @else
+                      —
+                    @endif
+                  </td>
+                  <td>{{ $plan->expiration ?: '—' }}</td>
+                </tr>
+              @endforeach
+            </tbody>
+          </table>
+        @else
+          <div class="empty-state">
+            <strong>No plans are published right now.</strong>
+          </div>
+        @endif
+        <p class="plan-note" style="margin-top:1rem">
+          Deposits and withdrawals are settled manually today. A request is only counted here after
+          the team marks it processed.
+        </p>
+      </div>
+    </div>
+  </section>
+@endsection

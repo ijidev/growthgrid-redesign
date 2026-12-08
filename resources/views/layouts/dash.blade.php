@@ -26,9 +26,26 @@
         <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.8.1/dist/alpine.min.js" defer></script>
         <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
 
-        <link rel="stylesheet" href="{{ asset('dash2/libs/flatpickr/dist/flatpickr.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('dash2/libs/flatpickr/dist/flatpickr.min.css') }}">
+
+    {{-- Orange theme layer, loaded last so it overrides the base palette. --}}
+    <link rel="stylesheet" href="{{ asset('temp/custom/site/dash-theme.css') }}">
     @show
     @livewireStyles
+
+    <script>
+      // Apply the stored theme before paint so there is no flash on load.
+      (function () {
+        try {
+          var saved = localStorage.getItem('gg-theme');
+          var param = new URLSearchParams(location.search).get('theme');
+          var theme = param === 'dark' || param === 'light'
+            ? param
+            : (saved || document.documentElement.dataset.theme || 'light');
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
 </head>
 
 <body class="application application-offset">
@@ -70,6 +87,32 @@
     </div>
 
     @section('scripts')
+        <script>
+            // Theme toggle: sets html[data-theme], remembers it, and keeps the
+            // label in sync across every toggle on the page.
+            (function () {
+                var root = document.documentElement;
+                var buttons = document.querySelectorAll('[data-theme-toggle]');
+                function sync() {
+                    var dark = root.dataset.theme === 'dark';
+                    buttons.forEach(function (b) {
+                        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+                        var label = b.querySelector('[data-theme-label]');
+                        if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+                    });
+                }
+                buttons.forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                        root.dataset.theme = next;
+                        try { localStorage.setItem('gg-theme', next); } catch (e) {}
+                        sync();
+                    });
+                });
+                sync();
+            })();
+        </script>
+
         <!-- Scripts -->
         <!-- Core JS - includes jquery, bootstrap, popper, in-view and sticky-kit -->
         <script src="{{ asset('dash2/js/purpose.core.js') }}"></script>

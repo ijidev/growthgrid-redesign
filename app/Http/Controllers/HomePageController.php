@@ -60,7 +60,7 @@ public function investment(){
         
         
       
-        return view('home.index')->with(array(
+        return view('home.investment')->with(array(
             'settings' => $settings,
             'total_users' => User::count(),
             'plans' => Plans::all(),
@@ -70,7 +70,7 @@ public function investment(){
             'test'=> Testimony::orderby('id', 'desc')->get(),
             'withdrawals' => Withdrawal::orderby('id','DESC')->take(7)->get(),
             'deposits' => Deposit::orderby('id','DESC')->take(7)->get(),
-            'title' => $settings->site_title,
+            'title' => 'Investments',
             'mplans' => Plans::where('type','Main')->get(),
             'pplans' => Plans::where('type','Promo')->get(),
         ));
@@ -126,6 +126,7 @@ public function statistics(){
         return view('home.terms')
         ->with(array(
             'mplans' => Plans::where('type','Main')->get(),
+            'terms' => TermsPrivacy::find(1),
             'title' => 'Terms of Service',
             'settings' => Settings::where('id', '=', '1')->first(),
         ));
@@ -134,12 +135,13 @@ public function statistics(){
     //Privacy policy route
     public function privacy(){
         $terms = TermsPrivacy::find(1);
-        if ($terms->useterms == 'no') {
+        if ($terms && $terms->useterms == 'no') {
            return redirect()->back();
         }
         return view('home.privacy')
         ->with(array(
             'mplans' => Plans::where('type','Main')->get(),
+            'terms' => $terms,
             'title' => 'Privacy Policy',
             'settings' => Settings::where('id', '=', '1')->first(),
         ));
@@ -162,7 +164,10 @@ public function statistics(){
         return view('home.about')
         ->with(array(
             'mplans' => Plans::where('type','Main')->get(),
-                
+            'plans' => Plans::all(),
+            'total_users' => User::count(),
+            'total_deposits' => Deposit::where('status','processed')->sum('amount'),
+            'total_withdrawals' => Withdrawal::where('status','processed')->sum('amount'),
             'title' => 'About',
             'settings' => Settings::where('id', '=', '1')->first(),
         ));
@@ -219,11 +224,20 @@ $captcha = "$n1$n2$n3$n4$n5$n6";
     public function sendcontact(Request $request){
 
         $settings=Settings::where('id','1')->first();
-        $message = substr(wordwrap($request['message'],70),0,350);
+        $message = substr(wordwrap((string) $request['message'], 70), 0, 350);
         $subject = "$request->subject, my email $request->email";
 
-        Mail::to($settings->contact_email)->send(new NewNotification($message, $subject, 'Admin'));
+        try {
+            Mail::to($settings->contact_email)->send(new NewNotification($message, $subject, 'Admin'));
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Your message could not be sent because email delivery is not configured. Please use the email address on this page.');
+        }
+
         return redirect()->back()
-        ->with('success', ' Your message was sent successfully!');
+        ->with('success', 'Your message was sent successfully!');
     }
 }

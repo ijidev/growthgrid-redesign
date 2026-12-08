@@ -55,7 +55,7 @@
       </a>
 
       <nav class="guest-nav" aria-label="Primary">
-        <a href="{{ route('home') }}#sectors">Sectors</a>
+        <a href="{{ route('investment') }}">Plans</a>
         <a href="{{ route('home') }}#how">How it works</a>
         <a href="{{ route('home') }}#referral">Referral</a>
         <a href="{{ route('faq') }}">Questions</a>
@@ -74,7 +74,7 @@
       <details class="guest-mobile-menu">
         <summary aria-label="Open menu">Menu</summary>
         <nav aria-label="Mobile">
-          <a href="{{ route('home') }}#sectors">Sectors</a>
+          <a href="{{ route('investment') }}">Plans</a>
           <a href="{{ route('home') }}#how">How it works</a>
           <a href="{{ route('home') }}#referral">Referral</a>
           <a href="{{ route('faq') }}">Questions</a>
@@ -111,12 +111,12 @@
             <small>Invest across real businesses</small>
           </span>
         </a>
-        <p>Funds are allocated across six sectors and managed from one account, with a clear record of every movement.</p>
+        <p>Plans, balances and transaction records live in one account, with a clear record of every movement.</p>
       </div>
       <div class="footer-column">
         <strong>Platform</strong>
         <a href="{{ route('about') }}">About</a>
-        <a href="{{ route('investment') }}">Sectors</a>
+        <a href="{{ route('investment') }}">Plans</a>
         <a href="{{ route('faq') }}">Questions</a>
         <a href="{{ route('contact') }}">Contact</a>
       </div>
@@ -151,6 +151,22 @@
 
   @section('scripts')
     <script>
+      // Keep the fixed-header offset exact when the brand, nav or text size
+      // changes the header height (mobile menu, zoom, wrapping logo).
+      (function () {
+        var header = document.querySelector('.site-header');
+        if (!header) return;
+        function measure() {
+          document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+        }
+        measure();
+        window.addEventListener('resize', measure);
+        window.addEventListener('load', measure);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(measure);
+        }
+      })();
+
       (function () {
         var root = document.documentElement;
         var buttons = document.querySelectorAll('[data-theme-toggle]');

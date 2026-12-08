@@ -3,331 +3,165 @@
         header("Location: $settings->redirect_url", true, 301);
         exit();
     }
-@endphp
-@extends('layouts.base')
-@inject('content', 'App\Http\Controllers\FrontController')
-@section('title', 'About Us')
 
+    // Only publish referral levels that are actually configured in settings.
+    $levels = array_filter([
+        1 => $settings->referral_commission,
+        2 => $settings->referral_commission1,
+        3 => $settings->referral_commission2,
+        4 => $settings->referral_commission3,
+        5 => $settings->referral_commission4,
+        6 => $settings->referral_commission5,
+    ], function ($value) {
+        return $value !== null && $value !== '';
+    });
+
+    $currency = $settings->currency ?: '$';
+@endphp
+
+@extends('layouts.site')
+
+@section('title', ' — About')
 
 @section('content')
-<article class="main-layout__content">
-           <!-- Begin page-->
-           <!---->
-           <section class="page-intro page-intro-company">
-             <div class="container container-large"> 
-               <h1 class="page-intro__title">RELIABLE INVESTMENT WITH {{$settings->site_name}}<br></h1><br><br>
-               <h1 class="page-intro__title"style="color: #69e2b0;">About us</h1>
-               <div class="page-intro__description"> 
-                 <p><span class="color-primary">GET LIFE INCOME</span></p>
-               </div>		
-               
-           <style>
-           #class {
-   max-width: 100%;
-   font-size: 20px;
-   text-align: center;
-           }
-           #classs {
-   max-width: 100%;
-   font-size: 30px;
-   text-align: center;
-           }
-           </style>
-               <div class="page-intro__text"> 
-               <h1 class="page-intro__title" id="class"style="color: #fff;">{{$settings->site_name}}- PROFESSIONAL TEAM<br>CRYPTO INDUSTRY DEVELOPERS</h1>
-                 <div class="typography"> 
-                 <p> Our company has been developing stable cryptocurrency income for 6 years. Today {{$settings->site_name}} employees are leaders in the field of IT technologies. They have created a unique robot that generates daily profit and guesses the steps of the Bitcoin value. That is why the {{$settings->site_name}}robot is able to benefit at any stage of the market: both growth and decline. This development is unique in that it is the first in the world. Today, not many people know about this. That is why they are given the chance to receive a stable income for the rest of their lives. Many people will try to fake it in fraudulent ways after the platform is known around the world. But we assure that only our company {{$settings->site_name}} is unique. </p>
-                 
-                 <p><p>  {{$content->getContent('rCTDQh','description')}}</p></p>
-                 </div>
-               </div>
-             </div>
-           </section>
-           <!---->
-           <section class="company">
-             <div class="container container-large">
-               <div class="company__block"> 
-                 <div class="company__row"> 
-                   <div class="company__col"> 
-                     {{-- <div class="certificate"> 
-                      <img src="temp/custom/assets/images/company/certt.png" alt="">
-                     </div> --}}
-                     <div class="company-info"> 
-                       <table> 
-                         <tbody> 
-                           <tr> 
-                             <td> 
-                               <p class="company-info__label">Reg name:
-                               </p>
-                             </td>
-                             <td>{{$settings->site_name}}LTD</td>
-                           </tr>
-                           <tr> 
-                             <td> 
-                               <p class="company-info__label">Number:
-                               </p>
-                             </td>
-                             <td><a href="" target="_blank">#13699699</a></td>
-                           </tr>
-                           <tr> 
-                             <td> 
-                               <p class="company-info__label">Official address:
-                               </p>
-                             </td>
-                             <td> {{$settings->address_o}}</td>
-                           </tr>
-                         </tbody>
-                       </table>
-                     </div>
-                   </div>
-                   <div class="company__col"> 
-                     <h3 class="company__title">Officially registered <strong>company</strong>
-                     </h3>
-                     <p class="company__count"><a href="" >#13699699</a>
-                     </p>
-                     <div class="typography"> 
-                       <blockquote>{{$settings->site_name}}- UK LEGAL REGISTRATION <a href="">№13699699</a></blockquote>
-                       <p>The unique development of our company has an official legal registration. You can check this information by clicking on the registration number.</p>
-                     </div>
-                   </div>
-                 </div>
-               </div>
-             </div>
-           </section>
-           <!---->
-           <section class="text-columns">
-             <div class="container">
-               <h1 class="page-intro__title" id="classs"style="color: #69e2b0;">{{$settings->site_name}} STATS</h1>
-               <div class="typography"> 
-                 <p> Here are online statistics of our company. Competent distribution of investments in the {{$settings->site_name}}robot allows you to maximize profits at all stages of the market. Gradual development is a guarantee of world recognition in the market. It is important for us to ensure the protection of our investors, as well as the stability and uninterrupted operation of the platform. The {{$settings->site_name}} robot is fully automated to operate without user intervention.</p>
-               </div>
-             </div>
-           </section>
-           <section class="counters">
-             <div class="container">
-               <div class="counters__slider swiper-container swiper-no-swiping js-swiper-counters">
-                 <div class="swiper-wrapper">
-                   <div class="swiper-slide">
-                     <div class="count-item"> 
-                       <div class="count-item__icon"style="width: 100%;"> 
-                         <svg class="svg-icon">
-                           <use href="temp/custom/assets/icons/sprite.svg#icon-002-pie-chart"></use>
-                         </svg>
-                       </div>
-                       <p class="count-item__value"style="width: 100%;text-align: center;"> 6
-                        {{-- <?php echo date('z')+2000?>   --}}                   
-                      </p> 
-                       <div class="count-item__description"style="max-width: 100%;text-align: center;">
-                         <p>Years in Work</p>
-                       </div>
-                     </div>
-                   </div>
-                   <div class="swiper-slide">
-                     <div class="count-item"> 
-                       <div class="count-item__icon"style="width: 100%;"> 
-                         <svg class="svg-icon">
-                           <use href="temp/custom/assets/icons/sprite.svg#icon-003-people"></use>
-                         </svg>
-                       </div>
-                       <p class="count-item__value"style="width: 100%;text-align: center;">{{$total_users+89650}}                       </p>
-                       <div class="count-item__description"style="max-width: 100%;text-align: center;">
-                         <p>Total Members</p>
-                       </div>
-                     </div>
-                   </div>
-                   <div class="swiper-slide">
-                     <div class="count-item"> 
-                       <div class="count-item__icon"style="width: 100%;"> 
-                         <svg class="svg-icon">
-                           <use href="temp/custom/assets/icons/sprite.svg#icon-001-money"></use>
-                         </svg>
-                       </div>
-                       <p class="count-item__value"style="width: 100%;text-align: center;">{{$total_deposits+338400989}} <sub>USD</sub>
-                       </p>
-                       <div class="count-item__description"style="max-width: 100%;text-align: center;">
-                         <p>Total Invested</p>
-                       </div>
-                     </div>
-                   </div>
-                   <div class="swiper-slide">
-                     <div class="count-item"> 
-                       <div class="count-item__icon"style="width: 100%;"> 
-                         <svg class="svg-icon">
-                           <use href="temp/custom/assets/icons/sprite.svg#icon-004-withdraw"></use>
-                         </svg>
-                       </div>
-                       <p class="count-item__value"style="width: 100%;text-align: center;">{{$total_withdrawals+101689885}}<sub>USD</sub>
-                       </p>
-                       <div class="count-item__description"style="max-width: 100%;text-align: center;">
-                         <p>Total Paid</p>
-                       </div>
-                     </div>
-                   </div>
-                 </div>
-               </div>
-             </div>
-           </section>
-           <!---->
-           <section class="investment">
-             <div class="container">
-               <div class="investment__row"> 
-                 <div class="investment__col"> 
-                   <div class="section-intro"> 
-                     <h3 class="title">REFERRAL PROGRAM                      </h3>
-                     <div class="section-intro__description"> 
-                       <p>Anyone can take part in the affiliate program. It allows you to receive generous rewards by inviting new members</p>
-                     </div>
-                   </div>
-                   <ul class="investment-stats"> 
-                     <li> 
-                       <p class="title">4 LEVELS OF REFERRAL PROGRAM                        </p>
-                       <div class="section-intro__description"> 
-                         <p>Get extra profit when people in your structure invite new investors to the company</p>
-                       </div>
-                     </li>
-                     <li>
-                       <p class="investment-stats__count gradient-text"style="font-size: 75px;">7<sup>%</sup> -  3<sup>%</sup><br>2<sup>%</sup> -  1<sup>%</sup></p>
-                     </li>
-                   </ul>
-                 </div>
-                 {{-- <div class="investment__col"> 
-                   <svg class="svg-icon">
-                     <use href="temp/custom/assets/icons/sprite.svg#icon-play"></use>
-                   </svg></span></span><img src="temp/custom/assets/images/investment/notebook.png" alt=""></a>
-                 </div> --}}
-               </div> 
-               <div class="investment__slider swiper-container swiper-no-swiping js-swiper-advantages">
-                 <div class="swiper-wrapper">
-                   <div class="swiper-slide">
-                     <div class="advantages-item">
-                       <div class="advantages-item__icon"style="width: 100%;"> 
-                         <svg class="svg-icon">
-                           <use href="temp/custom/assets/icons/sprite.svg#icon-002-24-hours"></use>
-                         </svg>
-                       </div>
-                       <div class="advantages-item__description"style="text-align: center;"> 
-                         <p>ROBOT TRADING WITHOUT WEEKENDS AND HOLIDAYS</p>
-                       </div>
-                     </div>
-                   </div>
-                   <div class="swiper-slide">
-                     <div class="advantages-item">
-                       <div class="advantages-item__icon"style="width: 100%;"> 
-                         <svg class="svg-icon">
-                           <use href="temp/custom/assets/icons/sprite.svg#icon-003-transfer"></use>
-                         </svg>
-                       </div>
-                       <div class="advantages-item__description"style="text-align: center;"> 
-                         <p>WITHDRAWAL 24/7</p>
-                       </div>
-                     </div>
-                   </div>
-                   <div class="swiper-slide">
-                     <div class="advantages-item">
-                       <div class="advantages-item__icon"style="width: 100%;"> 
-                         <svg class="svg-icon">
-                           <use href="temp/custom/assets/icons/sprite.svg#icon-001-wallet"></use>
-                         </svg>
-                       </div>
-                       <div class="advantages-item__description"style="text-align: center;"> 
-                         <p>BIG NUMBER OF PAYMENT SYSTEMS</p>
-                       </div>
-                     </div>
-                   </div>
-                   <div class="swiper-slide">
-                     <div class="advantages-item">
-                       <div class="advantages-item__icon"style="width: 100%;"> 
-                         <svg class="svg-icon">
-                           <use href="temp/custom/assets/icons/sprite.svg#icon-004-user"></use>
-                         </svg>
-                       </div>
-                       <div class="advantages-item__description"style="text-align: center;"> 
-                         <p>100% ANONYMOUS AND TRANSPARENCY OF THE WORK OF THE ROBOT</p>
-                       </div>
-                     </div>
-                   </div>
-                 </div>
-               </div>
-             </div>
-           </section>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">About</p>
+      <h1>One account for every investment you hold</h1>
+      <p class="lead">
+        {{ $settings->site_name }} brings plans, balances, referrals and transaction records into a
+        single account so you can see what you own and what has moved.
+      </p>
+    </div>
+  </section>
 
-               <div class="payments-and-footer-wrapper">
-             <div class="payments-and-footer-wrapper__inner"style="padding-top: 70px;">
-                     <section class="payments"style="margin-bottom: 20px;">
-                 <div class="container">
-                   <div class="payments__row"> 
-                     <div class="payments__col"> <img src="temp/custom/assets/images/payments/payment.png" alt="">
-                     </div>
-                     <div class="payments__col">
-                       <div class="payments__content">
-                         <div class="section-intro"> 
-                           <h3 class="title">PAYMENT SYSTEMS                            </h3>
-                           <div class="section-intro__description"> 
-                             <p>{{$settings->site_name}} supports a big number of payment systems</p>
-                           </div>
-                         </div>
-                         <div class="typography"> 
-                           <p>Our company does not charge commissions for opening a deposit, as well as withdrawing funds from the platform</p>
-                         </div>
-                         <div class="payments__buttons"> 
-              
-                     <a class="btn btn--line-primary" href="login"><span>INVEST</span></a>
-                                            </div>
-                       </div>
-                     </div>
-                   </div>
-                 </div>
-               </section>
-                 </div>
-                 </div>
+  <section class="page-body">
+    <div class="container split-layout">
+      <div class="prose">
+        <h2>What the platform does</h2>
+        <p>
+          Investors open an account, fund it using the method shown in the dashboard, and choose a
+          plan. The platform manages the plan and records every credit, debit and referral
+          commission against the account.
+        </p>
+        <p>
+          Plans currently published on {{ $settings->site_name }} are listed below with the amount
+          required, the stated return and the term. Nothing is allocated until you choose a plan.
+        </p>
 
-                    
-    
-   <div id="button-up">
-       <i class="fa fa-chevron-up"></i>	
-   </div>    <link rel="stylesheet" href="https:/cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-   <style>
-       #button-up{
-display: none;
-position: fixed;
-right: 20px;
-bottom: 60px;
-color: #000;
-background-color: white;
-text-align: center;
-font-size: 30px;
-padding: 3px 10px 10px 10px;
-transition: .3s;
-border-radius: 50px;
-width: 50px;
-height: 50px;
-z-index: 9999;
-   }
-    
-   #button-up:hover{
-     cursor: pointer;
-     background-color: #E8E8E8;
-     transition: .3s;
-   }
-   </style>
-       <script>
-   $(document).ready(function() { 
-     var button = $('#button-up');	
-     $(window).scroll (function () {
-       if ($(this).scrollTop () > 300) {
-         button.fadeIn();
-       } else {
-         button.fadeOut();
-       }
-   });	 
-   button.on('click', function(){
-   $('body,').animate({
-   scrollTop: 0
-   }, 800);
-   return false;
-   });		 
-   });
-   </script><script ></script>
+        <h2>How an account works</h2>
+        <ol>
+          <li>Register with your email address and confirm the account.</li>
+          <li>Complete any identity checks the platform requires before funding.</li>
+          <li>Fund the account using the deposit method shown in your dashboard.</li>
+          <li>Choose a plan. The plan term and rate are shown before you confirm.</li>
+          <li>Follow balances, referrals and history from the dashboard, and request withdrawals there.</li>
+        </ol>
+        <p>
+          Deposits and withdrawals are currently settled manually by the platform team, so a request
+          is recorded first and completed after the payment is confirmed. The dashboard always shows
+          the recorded state of a request.
+        </p>
 
+        <h2>Plans currently offered</h2>
+        <div class="plan-grid">
+          @forelse ($plans as $plan)
+            @include('home.partials.plan-card', ['plan' => $plan])
+          @empty
+            <div class="empty-state">
+              <strong>No plans are published right now.</strong>
+              Check back later or contact the team for the current offering.
+            </div>
+          @endforelse
+        </div>
 
+        <h2>Referral programme</h2>
+        @if (count($levels))
+          <p>
+            Accounts receive a referral link. When an invited account starts investing, the
+            commission configured for that level is credited to the referrer's balance. The current
+            levels are {{ implode('%, ', $levels) }}% across {{ count($levels) }}
+            {{ count($levels) === 1 ? 'level' : 'levels' }}.
+          </p>
+        @else
+          <p>Referral commissions are not configured on this platform right now.</p>
+        @endif
+
+        <h2>Contact</h2>
+        <p>
+          Questions about an account, a plan or a payment can be sent to
+          <a href="mailto:{{ $settings->contact_email }}">{{ $settings->contact_email }}</a>
+          or through the <a href="{{ route('contact') }}">contact page</a>.
+        </p>
+      </div>
+
+      <aside class="rail">
+        <div class="card fact-card">
+          <h3>Platform at a glance</h3>
+          <dl class="fact-list">
+            <div>
+              <dt>Registered accounts</dt>
+              <dd>{{ number_format($total_users) }}</dd>
+            </div>
+            <div>
+              <dt>Plans published</dt>
+              <dd>{{ $plans->count() }}</dd>
+            </div>
+            <div>
+              <dt>Referral levels</dt>
+              <dd>{{ count($levels) }}</dd>
+            </div>
+            <div>
+              <dt>Processed deposits</dt>
+              <dd>{{ $currency }}{{ number_format((float) $total_deposits, 2) }}</dd>
+            </div>
+            <div>
+              <dt>Processed withdrawals</dt>
+              <dd>{{ $currency }}{{ number_format((float) $total_withdrawals, 2) }}</dd>
+            </div>
+            <div>
+              <dt>Deposit method</dt>
+              <dd>{{ $settings->deposit_option ? ucfirst($settings->deposit_option) : 'Not set' }}</dd>
+            </div>
+            <div>
+              <dt>Withdrawals</dt>
+              <dd>{{ $settings->enable_with === 'true' ? 'Enabled' : 'Disabled' }}</dd>
+            </div>
+            <div>
+              <dt>Identity checks</dt>
+              <dd>{{ $settings->enable_kyc === 'yes' ? 'Required' : 'Not required' }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card fact-card">
+          <h3>Registered details</h3>
+          <dl class="fact-list">
+            @if ($settings->address_o)
+              <div>
+                <dt>Address</dt>
+                <dd>{{ $settings->address_o }}</dd>
+              </div>
+            @endif
+            <div>
+              <dt>Email</dt>
+              <dd>{{ $settings->contact_email }}</dd>
+            </div>
+            @if ($settings->whatsapp)
+              <div>
+                <dt>WhatsApp</dt>
+                <dd>{{ $settings->whatsapp }}</dd>
+              </div>
+            @endif
+            @if ($settings->site_address)
+              <div>
+                <dt>Website</dt>
+                <dd>{{ $settings->site_address }}</dd>
+              </div>
+            @endif
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
 @endsection

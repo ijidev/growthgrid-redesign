@@ -1,99 +1,69 @@
-@extends('layouts.guest')
+@extends('layouts.auth')
 
-@section('title', 'Forgot your password')
-
-@section('styles')
-@parent
-
-@endsection
+@section('title', 'Forgot password')
 
 @section('content')
-<section class=" auth">
-        <div class="container">
-            <div class="pb-3 row justify-content-center">
+<div class="auth-page">
+  @include('auth.partials.panel', [
+    'panelTitle' => 'Get back into your account',
+    'panelText' => 'Enter the email address on the account and we will send a secure link to set a new password.',
+    'panelPoints' => [
+      'The link is single-use and time limited',
+      'Your balance and history stay untouched',
+      'Support is one message away',
+    ],
+  ])
 
-                <div class="col-12 col-md-6 col-lg-6 col-sm-10 col-xl-6">
-                   
-                    @if(Session::has('message'))
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        {{ Session::get('message') }}
-                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    </div>
-                    @endif
+  <main class="auth-side">
+    <div class="auth-toolbar">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <span data-theme-label>Dark mode</span>
+      </button>
+    </div>
 
-                    @if (session('status'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        {{ session('status') }}
-                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    @endif 
-                        
-                    
-                    <div class="bg-black shadow card login-page roundedd border-1 ">
-                        <div class="card-body">
-                            <h4 class="text-center card-title">Password Reset</h4>
-                            <form method="POST" action="{{ route('password.email') }}"  class="mt-4 login-form">
-                                 @csrf
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <label>Your Email <span class="text-danger">*</span></label>
-                                            <div class="position-relative">
-                                                <i data-feather="mail" class="fea icon-sm icons"></i>
-                                                <input type="email" class="pl-5 form-control" name ="email" value="{{ old('email') }}" id="email" placeholder="name@example.com" required>
-                                            </div>
-                                            @if ($errors->has('email'))
-                                                <span class="help-block text-danger">
-                                                    <strong>{{ $errors->first('email') }}</strong>
-                                                </span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <!--end col-->
+    <div class="auth-card">
+      @if ($settings->logo)
+        <img class="brand-logo" src="{{ asset('storage/app/public/' . $settings->logo) }}" alt="">
+      @endif
 
-                                    
-                                    <div class="mb-0 col-lg-12">
-                                        <button class="btn btn-primary btn-block pad" type="submit">Email Password Reset Link</button>
-                                    </div>
-                                    <!--end col-->
+      <h1>Reset your password</h1>
+      <p class="sub">We will email a reset link to the address on your account.</p>
 
-
-                                    <div class="text-center col-12">
-                                        <p class="mt-3 mb-0"><small class="mr-2 text-white">Repeat Login
-                                                ?</small> <a href="{{route('login')}}"
-                                                class="text-white font-weight-bold">Login</a></p>
-                                    </div>
-                                    <!--end col-->
-                                    
-                                    <div class="text-center col-12">
-                                        <p class="mt-4 mb-0"><small class="mr-2 text-white">&copy; Copyright  {{date('Y')}} &nbsp; {{$settings->site_name}} &nbsp; All Rights Reserved.</small>
-                                        </p>
-                                    </div>
-                                </div>
-                                <!--end row-->
-                            </form>
-                        </div>
-                    </div>
-                    <!---->
-                </div>
-                <!--end col-->
-            </div>
-            <!--end row-->
+      @if (session('status'))
+        <div class="alert alert-success" role="status">{{ session('status') }}</div>
+      @endif
+      @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+          <ul>
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
         </div>
-        <!--end container-->
-    </section>
-    <!--end section-->
+      @endif
 
+      <form method="POST" action="{{ route('password.email') }}">
+        @csrf
 
+        <div class="field">
+          <label for="email">Email address <span class="req">*</span></label>
+          <div class="wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="name@example.com" autocomplete="email" required autofocus>
+          </div>
+          @if ($errors->has('email'))
+            <span class="err">{{ $errors->first('email') }}</span>
+          @endif
+        </div>
 
-@endsection
+        <button class="btn" type="submit">Email reset link</button>
 
-@section('scripts')
-@parent
+        <p class="auth-switch">Remembered it? <a class="link-strong" href="{{ route('login') }}">Sign in</a></p>
+      </form>
+    </div>
 
+    <p class="auth-foot">&copy; {{ date('Y') }} {{ $settings->site_name }}. All rights reserved.</p>
+  </main>
+</div>
 @endsection

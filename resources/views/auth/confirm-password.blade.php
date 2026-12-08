@@ -1,70 +1,59 @@
-@extends('layouts.guest')
+@extends('layouts.auth')
 
-@section('title', 'Confirm your password')
-
-@section('styles')
-@parent
-
-@endsection
+@section('title', 'Confirm password')
 
 @section('content')
-<section class=" auth">
-        <div class="container">
-            <div class="pb-3 row justify-content-center">
+<div class="auth-page">
+  @include('auth.partials.panel', [
+    'panelTitle' => 'One quick check',
+    'panelText' => 'This area changes account security, so confirm your password before continuing.',
+    'panelPoints' => [
+      'Confirmation lasts for this session',
+      'Your data is not changed by this step',
+      'You can close the page to cancel',
+    ],
+  ])
 
-                <div class="col-12 col-md-6 col-lg-6 col-sm-10 col-xl-6">
-                    
-                    
-                    <div class="bg-black shadow card login-page roundedd border-1 ">
-                        <div class="card-body">
-                            <p class="text-sm text-center text-white"> This is a secure area. Please confirm your password before continuing.</h4>
-                            <form method="POST" action="{{ route('password.confirm') }}"  class="mt-4 login-form">
-                                 @csrf
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <label>Enter Password <span class="text-danger">*</span></label>
-                                            <div class="position-relative">
-                                                <i data-feather="key" class="fea icon-sm icons"></i>
-                                                <input type="password" class="pl-5 form-control" name="password" required autocomplete="current-password" autofocus >
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-12">
-                                        @if ($errors->any())
-                                            <ul>
-                                                @foreach ($errors->all() as $error)
-                                                    <li class="text-danger">{{ $error }}</li>
-                                                @endforeach
-                                            </ul>
-                                        @endif
-                                    </div>
-                                    <!--end col-->
+  <main class="auth-side">
+    <div class="auth-toolbar">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <span data-theme-label>Dark mode</span>
+      </button>
+    </div>
 
-                                    <div class="mb-0 col-lg-12">
-                                        <button class="btn btn-primary btn-block pad" type="submit">Confirm</button>
-                                    </div>
-                                    
-                                </div>
-                                <!--end row-->
-                            </form>
-                        </div>
-                    </div>
-                    <!---->
-                </div>
-                <!--end col-->
-            </div>
-            <!--end row-->
+    <div class="auth-card">
+      <h1>Confirm your password</h1>
+      <p class="sub">Enter your current password to continue.</p>
+
+      @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+          <ul>
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
         </div>
-        <!--end container-->
-    </section>
-    <!--end section-->
+      @endif
 
+      <form method="POST" action="{{ route('password.confirm') }}">
+        @csrf
 
+        <div class="field">
+          <label for="password">Password <span class="req">*</span></label>
+          <div class="wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8"/><path d="m17 4 3 3"/></svg>
+            <input type="password" id="password" name="password" placeholder="Current password" autocomplete="current-password" required autofocus>
+          </div>
+        </div>
 
-@endsection
+        <button class="btn" type="submit">Confirm and continue</button>
 
-@section('scripts')
-@parent
+        <p class="auth-switch"><a class="link-strong" href="{{ route('login') }}">Back to sign in</a></p>
+      </form>
+    </div>
 
+    <p class="auth-foot">&copy; {{ date('Y') }} {{ $settings->site_name }}. All rights reserved.</p>
+  </main>
+</div>
 @endsection

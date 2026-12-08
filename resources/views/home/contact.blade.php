@@ -4,169 +4,111 @@
         exit();
     }
 @endphp
-@extends('layouts.base')
 
-@section('title', 'Contact us')
+@extends('layouts.site')
 
-@inject('content', 'App\Http\Controllers\FrontController')
+@section('title', ' — Contact')
+
 @section('content')
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1>Talk to the {{ $settings->site_name }} team</h1>
+      <p class="lead">
+        Send a message about an account, a payment or a plan. Use the details on this page to reach
+        the team directly.
+      </p>
+    </div>
+  </section>
 
+  <section class="page-body tight">
+    <div class="container contact-grid">
+      <div>
+        @if (session('success'))
+          <div class="notice" role="status">{{ session('success') }}</div>
+        @endif
+        @if (session('error'))
+          <div class="notice is-error" role="alert">{{ session('error') }}</div>
+        @endif
+        @if ($errors->any())
+          <div class="notice is-error" role="alert">
+            <span>{{ $errors->first() }}</span>
+          </div>
+        @endif
 
+        <form method="POST" action="{{ route('enquiry') }}">
+          @csrf
+          <div class="form-field">
+            <label for="contact-name">Your name</label>
+            <input id="contact-name" name="name" type="text" value="{{ old('name', auth()->user()->name ?? '') }}"
+              autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="contact-email">Email address</label>
+            <input id="contact-email" name="email" type="email" value="{{ old('email', auth()->user()->email ?? '') }}"
+              autocomplete="email" required>
+            <span class="hint">Replies go to this address.</span>
+          </div>
+          <div class="form-field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" required
+              placeholder="Tell us what you need help with.">{{ old('message') }}</textarea>
+          </div>
+          <button class="btn large" type="submit">Send message</button>
+        </form>
+      </div>
 
-            <!---->
-            <section class="page-intro page-intro-contacts">
-              <div class="container container-large"> 
-                <h1 class="page-intro__title">Our<br> contacts                </h1>
-              </div>
-            </section>
-            <section class="contacts page-section">
-              <div class="container">
-                <div class="contacts__top"> 
-                  <h3 class="contacts__title">Send Message                  </h3>
-                  <div class="contacts__description"> 
-                    <p>Send us a message and we will reply to you within 24 hours!</p>
-                  </div>
-                </div>
-                <div class="contacts__row"> 
-                  <div class="contacts__col"> 
-                    <div class="contacts-form block-form">
-					
-            <form id="formPos" action="" method="post" enctype="text/plain">
-                      <div class="field field--error">
-                        <label>Your Login</label>
-                        <input type="text" name="loginq">
-                      </div>
-                      <div class="field">
-                        <label>E-mail</label>
-                        <input type="text" name="email">
-                      </div>
-                      <div class="field">
-                        <label>Messages</label>
-                        <textarea class="js-textarea" name="text"></textarea>
-                      </div>
-                      <button type="button"id="button" class="btn btn--primary btn--large">Send                      </button>
-                  </form>
-                    </div>
-                  </div>
-                  <div class="contacts__col"> 
-                    <ul class="social-links"> 
-                      
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
+      <aside class="rail">
+        <div class="card fact-card">
+          <h3>Direct details</h3>
+          <ul class="contact-list">
+            <li>
+              <strong>Email</strong>
+              <a href="mailto:{{ $settings->contact_email }}">{{ $settings->contact_email }}</a>
+            </li>
+            @if ($settings->whatsapp)
+              <li>
+                <strong>WhatsApp</strong>
+                <span>{{ $settings->whatsapp }}</span>
+              </li>
+            @endif
+            @if ($settings->address_o)
+              <li>
+                <strong>Address</strong>
+                <span>{{ $settings->address_o }}</span>
+              </li>
+            @endif
+            @if ($settings->site_address)
+              <li>
+                <strong>Website</strong>
+                <span>{{ $settings->site_address }}</span>
+              </li>
+            @endif
+          </ul>
+        </div>
 
-   
-    <script src="temp/custom/js/jquery.min.js"></script>
-	<script type="text/javascript">
-$(document).ready(function(){
-	
-function butt(){
-loginq = $("input[name=loginq]").val().trim();
-email = $("input[name=email]").val().trim();
-message = $("textarea[name=text]").val().trim();
-		
-		 if(!email){
-			$("#inf").text("Email entered incorrectly");
-	window.Modal.openModal('error');
-			return;
-		}else if(!message){
-			$("#inf").text("The message field is empty, please fill it in and repeat the procedure");
-	window.Modal.openModal('error');
-			return;
-		}
-			
-			$.ajax({
-				url:'/ajax/php/support.php',
-				type:'POST',
-				cache:false,
-				data:{'loginq':loginq,'email':email,'message':message},
-				dataType: ',
-				beforeSend:function(){ 
-				$("#button").prop("disabled", true);
-				},
-				success:function(data){					
-				$("#button").prop("disabled", false);
-				//$("#formPos").trigger("reset");
-            dat = data.substr(1);
-				if(data[0]==0){			
-		    $("#inf").text(dat);
-	window.Modal.openModal('error');
-				}else if(data[0]==1){
-					$("#formPos").trigger("reset");
-			$("#infs").text(dat);
-	window.Modal.openModal('success');
-				}
-				}			
-				
-			});
-	}
-	
-   
-   
-   $("#button").click(function(){
-		butt();
-	});
-	
-	  $('input[name=loginq],input[name=email],textarea[name=text]').keydown(function(e) {
-		 if(e.keyCode === 13) {
-			 butt();		 
- }
- 
-  });
-  
-	});
-</script>
-       <div id="button-up">
-        <i class="fa fa-chevron-up"></i>	
-    </div>    <link rel="stylesheet" href="https:/cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<style>
-	    #button-up{
-display: none;
-position: fixed;
-right: 20px;
-bottom: 60px;
-color: #000;
-background-color: white;
-text-align: center;
-font-size: 30px;
-padding: 3px 10px 10px 10px;
-transition: .3s;
-border-radius: 50px;
-width: 50px;
-height: 50px;
-z-index: 9999;
-    }
-     
-    #button-up:hover{
-      cursor: pointer;
-      background-color: #E8E8E8;
-      transition: .3s;
-    }
-	</style>
-	    <script>
-    $(document).ready(function() { 
-      var button = $('#button-up');	
-      $(window).scroll (function () {
-        if ($(this).scrollTop () > 300) {
-          button.fadeIn();
-        } else {
-          button.fadeOut();
-        }
-    });	 
-    button.on('click', function(){
-    $('body,').animate({
-    scrollTop: 0
-    }, 800);
-    return false;
-    });		 
-    });
-    </script><script ></script>
-
-    
-
-
-
+        <div class="card fact-card">
+          <h3>Before you write</h3>
+          <dl class="fact-list">
+            <div>
+              <dt>Deposits</dt>
+              <dd>{{ $settings->deposit_option ? ucfirst($settings->deposit_option) : 'Not set' }}</dd>
+            </div>
+            <div>
+              <dt>Withdrawals</dt>
+              <dd>{{ $settings->enable_with === 'true' ? 'Enabled' : 'Disabled' }}</dd>
+            </div>
+            <div>
+              <dt>Identity checks</dt>
+              <dd>{{ $settings->enable_kyc === 'yes' ? 'Required' : 'Not required' }}</dd>
+            </div>
+          </dl>
+          <p class="plan-note" style="margin-top:0.75rem">
+            Include your account email and any reference shown in your dashboard so the team can
+            find the record.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
 @endsection

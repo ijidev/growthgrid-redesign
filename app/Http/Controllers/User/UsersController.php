@@ -38,14 +38,27 @@ class UsersController extends Controller
 
     $settings = Settings::where('id', '1')->first();
 
-    $message = "$request->message";
-    $subject = "Inquiry from $request->name with email $request->email";
+    $data = $request->validate([
+      'name' => 'required|string|max:120',
+      'email' => 'required|email|max:180',
+      'message' => 'required|string|max:3000',
+    ]);
 
+    $message = $data['message'];
+    $subject = "Inquiry from {$data['name']} with email {$data['email']}";
 
-    Mail::to($settings->contact_email)->send(new NewNotification($message, $subject, 'Admin'));
+    try {
+      Mail::to($settings->contact_email)->send(new NewNotification($message, $subject, 'Admin'));
+    } catch (\Throwable $e) {
+      report($e);
+
+      return redirect()->back()
+        ->withInput()
+        ->with('error', 'Your message could not be sent because email delivery is not configured. Please use the email address on this page.');
+    }
 
     return redirect()->back()
-      ->with('success', ' Your message was sent successfully!');
+      ->with('success', 'Your message was sent successfully.');
   }
 
 

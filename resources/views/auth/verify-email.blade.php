@@ -1,97 +1,65 @@
-@extends('layouts.guest')
+@extends('layouts.auth')
 
-@section('title', 'User Login')
-
-@section('styles')
-    @parent
-
-@endsection
+@section('title', 'Verify your email')
 
 @section('content')
-    <section class=" auth">
-        <div class="container">
-            <div class="pb-3 row justify-content-center">
+<div class="auth-page">
+  @include('auth.partials.panel', [
+    'panelTitle' => 'Confirm your email address',
+    'panelText' => 'We sent a verification link to the address on your account. Open it to unlock deposits, withdrawals and account changes.',
+    'panelPoints' => [
+      'The link is tied to your account',
+      'Check spam if it has not arrived',
+      'You can request a new link below',
+    ],
+  ])
 
-                <div class="col-12 col-md-6 col-lg-6 col-sm-10 col-xl-6">
+  <main class="auth-side">
+    <div class="auth-toolbar">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <span data-theme-label>Dark mode</span>
+      </button>
+    </div>
 
-                    @if (Session::has('message'))
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            {{ Session::get('message') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @else
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            Your registration is successful. A verification link has been sent to your email address, please
-                            click on the link to verify your email address.
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @endif
+    <div class="auth-card">
+      <h1>Verify your email</h1>
+      <p class="sub">
+        Before continuing, confirm the email address on your account using the link we sent.
+        If it did not arrive, request another one.
+      </p>
 
-                    {{-- @if (session('success'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            Your registration is successful. A verification link has been sent to the email address, please
-                            click on the link to verify your email address.
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @endif --}}
-
-                    @if (session('status'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            A verification link has been sent to the email address, please click on the link to verify your
-                            email address.
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @endif
-
-
-                    <div class="bg-black shadow card login-page roundedd border-1 ">
-                        <div class="card-body">
-
-                            <form method="POST" action="{{ route('verification.send') }}" class="mt-4 login-form">
-                                @csrf
-
-                                <div class="mb-0 col-lg-12">
-                                    <button class="btn btn-success btn-block pad" type="submit">
-                                        {{ __('Resend Verification Email') }}</button>
-                                </div>
-                                <!--end col-->
-                        </div>
-                        <!--end row-->
-                        </form>
-
-                        <form method="POST" action="{{ route('logout') }}" class="mt-4 login-form">
-                            @csrf
-                            <button type="submit" class="btn btn-primary btn-block pad">
-                                {{ __('Log Out') }}
-                            </button>
-                        </form>
-
-
-                    </div>
-                </div>
-                <!---->
-            </div>
-            <!--end col-->
+      @if (session('status'))
+        <div class="alert alert-success" role="status">{{ session('status') }}</div>
+      @endif
+      @if (session('message'))
+        <div class="alert alert-info" role="status">{{ session('message') }}</div>
+      @endif
+      @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+          <ul>
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
         </div>
-        <!--end row-->
-        </div>
-        <!--end container-->
-    </section>
-    <!--end section-->
+      @endif
 
+      <form method="POST" action="{{ route('verification.send') }}">
+        @csrf
+        <button class="btn" type="submit">Resend verification link</button>
+      </form>
 
+      <div class="auth-links">
+        <a class="link-strong" href="{{ url('/dashboard') }}">Go to dashboard</a>
+        <form method="POST" action="{{ route('logout') }}">
+          @csrf
+          <button class="link-button" type="submit">Sign out</button>
+        </form>
+      </div>
+    </div>
 
-@endsection
-
-@section('scripts')
-    @parent
-
+    <p class="auth-foot">&copy; {{ date('Y') }} {{ $settings->site_name }}. All rights reserved.</p>
+  </main>
+</div>
 @endsection
