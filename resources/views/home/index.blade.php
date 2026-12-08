@@ -498,6 +498,8 @@
       loop: true,
       effect: 'fade',
       fadeEffect: { crossFade: true },
+      cssMode: true,
+      slidesPerView: 1,
       autoplay: { delay: 5000, disableOnInteraction: false },
       pagination: { el: '.swiper-pagination', clickable: true },
       speed: 800,

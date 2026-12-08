@@ -1507,8 +1507,16 @@ body {
 .banner-slider {
   position: relative;
   min-height: 600px;
+  height: 600px;
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   overflow: hidden;
+}
+.banner-slider .swiper-wrapper {
+  height: 600px;
+}
+.banner-slider .swiper-slide {
+  min-height: 600px;
+  height: 600px;
 }
 .banner-slider .swiper-slide {
   position: relative;
