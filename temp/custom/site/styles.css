@@ -69,16 +69,13 @@ html {
   font-size: 0.72rem;
 }
 .brand-logo {
-  max-height: 56px;
+  max-height: 62px;
   width: auto;
 }
 
-/* Hide site name when logo is present (JS will handle based on load success) */
-.brand-logo-loaded + .brand-copy {
+/* Hide site name when logo image is present */
+.brand:has(.brand-logo) .brand-copy {
   display: none;
-}
-.brand-logo-failed .brand-copy {
-  display: grid;
 }
 .guest-nav {
   display: flex;
@@ -1919,44 +1916,6 @@ body {
 .btn-link svg {
   width: 18px;
   height: 18px;
-}
-
-/* ---------- Team Section ---------- */
-.team-section {
-  background: var(--surface);
-}
-.team-slider {
-  padding-bottom: 3rem;
-}
-.team-card {
-  text-align: center;
-  overflow: hidden;
-}
-.team-image {
-  overflow: hidden;
-}
-.team-image img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-.team-card:hover .team-image img {
-  transform: scale(1.05);
-}
-.team-content {
-  padding: 1.5rem 1rem;
-}
-.team-content h4 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin: 0 0 0.25rem;
-}
-.team-content span {
-  font-size: 0.9rem;
-  color: var(--brand);
-  font-weight: 500;
 }
 
 /* ---------- Advantages Section ---------- */

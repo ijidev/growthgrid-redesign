@@ -157,11 +157,8 @@
               </div>
             </div>
 
-            <div class="about-buttons">
-              <a class="btn primary" href="aerofexglobalcert.jpeg" target="_blank">Certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-              <a class="btn ghost" href="aerofexglobal.pdf" target="_blank">Company PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-              <a class="btn ghost" href="#">Validate Wallet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -336,54 +333,6 @@
     </div>
   </section>
 
-  <!-- Team Section -->
-  <section class="team-section section-padding">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="subtitle">Team Member</span>
-        <h2>Meet Our Experts</h2>
-      </div>
-
-      <div class="team-slider swiper">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide">
-            <article class="card team-card">
-              <div class="team-image">
-                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop" alt="Sarah Johnson">
-              </div>
-              <div class="team-content">
-                <h4>Sarah Johnson</h4>
-                <span>Marketing Officer</span>
-              </div>
-            </article>
-          </div>
-          <div class="swiper-slide">
-            <article class="card team-card">
-              <div class="team-image">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" alt="Michael Brown">
-              </div>
-              <div class="team-content">
-                <h4>Michael Brown</h4>
-                <span>CEO &amp; Founder</span>
-              </div>
-            </article>
-          </div>
-          <div class="swiper-slide">
-            <article class="card team-card">
-              <div class="team-image">
-                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=400&auto=format&fit=crop" alt="Leslie Alexander">
-              </div>
-              <div class="team-content">
-                <h4>Leslie Alexander</h4>
-                <span>Head of Operations</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Benefits/Advantages Section -->
   <section class="advantages-section section-padding">
     <div class="container">
@@ -488,18 +437,6 @@
       autoplay: { delay: 5000, disableOnInteraction: false },
       pagination: { el: '.swiper-pagination', clickable: true },
       speed: 500,
-    });
-
-    // Team Slider
-    const teamSlider = new Swiper('.team-slider', {
-      loop: true,
-      slidesPerView: 1,
-      spaceBetween: 30,
-      autoplay: { delay: 4000, disableOnInteraction: false },
-      breakpoints: {
-        640: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 },
-      },
     });
 
     // Text Slider (Marquee)

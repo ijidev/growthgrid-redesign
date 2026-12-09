@@ -54,7 +54,7 @@
     <div class="guest-top">
       <a class="brand" href="{{ route('home') }}" aria-label="{{ $settings->site_name }} home">
         @if ($settings->logo)
-          <img class="brand-logo" src="{{ asset('storage/app/public/' . $settings->logo) }}" alt="" onload="this.parentElement.classList.add('brand-logo-loaded')" onerror="this.parentElement.classList.add('brand-logo-failed')">
+          <img class="brand-logo" src="{{ asset('storage/app/public/' . $settings->logo) }}" alt="">
         @else
           <span class="mark" aria-hidden="true">{{ mb_substr($settings->site_name ?? 'G', 0, 1) }}</span>
         @endif
