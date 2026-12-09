@@ -460,21 +460,6 @@
     </div>
   </section>
 
-  <!-- Video Section -->
-  <section class="video-section" style="background-image: url('https://images.unsplash.com/photo-1533478784933-5fdbddc8ea7c?q=80&w=1920&auto=format&fit=crop');">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12 text-center">
-          <div class="video-wrapper">
-            <a class="video-popup" href="https://aerofexglobal.org/aerofexglobal.mp4" data-fancybox>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- CTA Section -->
   <section class="cta-section">
     <div class="container">

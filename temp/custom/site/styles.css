@@ -69,7 +69,7 @@ html {
   font-size: 0.72rem;
 }
 .brand-logo {
-  max-height: 38px;
+  max-height: 56px;
   width: auto;
 }
 
@@ -2063,52 +2063,6 @@ body {
   color: var(--ink-2);
   line-height: 1.7;
   margin: 0;
-}
-
-/* ---------- Video Section ---------- */
-.video-section {
-  position: relative;
-  min-height: 500px;
-  display: flex;
-  align-items: center;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-.video-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
-}
-.video-wrapper {
-  position: relative;
-  z-index: 2;
-}
-.video-popup {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background: var(--brand);
-  color: #fff;
-  box-shadow: 0 20px 50px rgba(234, 88, 12, 0.4);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 20px 50px rgba(234, 88, 12, 0.4); }
-  50% { box-shadow: 0 20px 60px rgba(234, 88, 12, 0.6); }
-}
-.video-popup:hover {
-  transform: scale(1.1);
-}
-.video-popup svg {
-  width: 32px;
-  height: 32px;
-  margin-left: 4px;
 }
 
 /* ---------- CTA Section ---------- */
