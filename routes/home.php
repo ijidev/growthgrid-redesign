@@ -20,6 +20,5 @@ Route::get('about', [HomePageController::class, 'about'])->name('about');
 Route::get('contact', [HomePageController::class, 'contact'])->name('contact');
 Route::get('faq', [HomePageController::class, 'faq'])->name('faq');
 Route::get('statistic', [HomePageController::class, 'statistics'])->name('statistics');
-Route::get('investments', [HomePageController::class, 'investment'])->name('investment');
 Route::get('verify',[HomePageController::class,'verify']);
 Route::post('codeverify', [HomePageController::class, 'codeverify'])->name('codeverify');

@@ -62,12 +62,6 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('dashboard')->group(func
 		Route::get('accounthistory', [ViewsController::class, 'accounthistory'])->name('accounthistory');
 		Route::get('withdrawals', [ViewsController::class, 'withdrawals'])->name('withdrawalsdeposits')->middleware(['password.confirm']);
 		Route::get('subtrade', [ViewsController::class, 'subtrade'])->name('subtrade');
-		Route::get('buy-plan', [ViewsController::class, 'mplans'])->name('mplans');
-		Route::get('myplans/{sort}', [ViewsController::class, 'myplans'])->name('myplans');
-		Route::get('sort-plans/{sorttype}', [ViewsController::class, 'sortPlans'])->name('sortplans');
-
-		Route::get('plan-details/{id}', [ViewsController::class, 'planDetails'])->name('plandetails');
-		Route::get('cancel-plan/{id}', [UserInvPlanController::class, 'cancelPlan'])->name('cancelplan');
 
 		Route::get('referuser', [ViewsController::class, 'referuser'])->name('referuser');
 
@@ -132,8 +126,6 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('dashboard')->group(func
 		Route::get('purchase-signal/{id}', [ViewsController::class, 'purchaseSignal'])->name('user.signal.purchase');
 		Route::post('submit-signal-purchase', [ViewsController::class, 'submitSignalPurchase'])->name('user.signal.purchase.submit');
 		Route::post('wallet-signal-purchase', [ViewsController::class, 'purchaseSignalWithWallet'])->name('user.signal.purchase.wallet');
-		Route::get('plan-payment', [ViewsController::class, 'planPayment'])->name('user.plan.payment');
-		Route::post('submit-plan-purchase', [ViewsController::class, 'submitPlanPurchase'])->name('user.plan.purchase.submit');
 		Route::get('active-subscriptions', [ViewsController::class, 'activeSubscriptions'])->name('user.subscriptions');
 
 		// USer to User transfer

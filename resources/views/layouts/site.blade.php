@@ -65,7 +65,6 @@
       </a>
 
       <nav class="guest-nav" aria-label="Primary">
-        <a href="{{ route('investment') }}">Plans</a>
         <a href="{{ route('home') }}#how">How it works</a>
         <a href="{{ route('home') }}#referral">Referral</a>
         <a href="{{ route('faq') }}">Questions</a>
@@ -94,7 +93,6 @@
       <details class="guest-mobile-menu">
         <summary aria-label="Open menu">Menu</summary>
         <nav aria-label="Mobile">
-          <a href="{{ route('investment') }}">Plans</a>
           <a href="{{ route('home') }}#how">How it works</a>
           <a href="{{ route('home') }}#referral">Referral</a>
           <a href="{{ route('faq') }}">Questions</a>
@@ -136,12 +134,11 @@
             <small>Invest across real businesses</small>
           </span>
         </a>
-        <p>Plans, balances and transaction records live in one account, with a clear record of every movement.</p>
+        <p>Balances and transaction records live in one account, with a clear record of every movement.</p>
       </div>
       <div class="footer-column">
         <strong>Platform</strong>
         <a href="{{ route('about') }}">About</a>
-        <a href="{{ route('investment') }}">Plans</a>
         <a href="{{ route('faq') }}">Questions</a>
         <a href="{{ route('contact') }}">Contact</a>
       </div>

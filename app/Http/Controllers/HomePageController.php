@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Settings;
-use App\Models\Plans;
 use App\Models\Faq;
 use App\Models\Testimony;
 use App\Models\Deposit;
@@ -33,7 +32,6 @@ class HomePageController extends Controller
         return view('home.index')->with(array(
             'settings' => $settings,
             'total_users' => User::count(),
-            'plans' => Plans::all(),
             'total_deposits' => $total_deposits,
             'total_withdrawals' => $total_withdrawals,
             'faqs'=> Faq::orderby('id', 'desc')->get(),
@@ -41,42 +39,8 @@ class HomePageController extends Controller
             'withdrawals' => Withdrawal::orderby('id','DESC')->take(7)->get(),
             'deposits' => Deposit::orderby('id','DESC')->take(7)->get(),
             'title' => $settings->site_title,
-            'mplans' => Plans::where('type','Main')->get(),
-            'pplans' => Plans::where('type','Promo')->get(),
         ));
     }
-
-
-public function investment(){
-        $settings=Settings::where('id', '=', '1')->first();
-        //sum total deposited
-        $total_deposits = Deposit::where('status','processed')->sum('amount');
-        
-        
-        
-        //sum total withdrawals
-        $total_withdrawals = Withdrawal::where('status','processed')->sum('amount');
-        
-        
-        
-      
-        return view('home.investment')->with(array(
-            'settings' => $settings,
-            'total_users' => User::count(),
-            'plans' => Plans::all(),
-            'total_deposits' => $total_deposits,
-            'total_withdrawals' => $total_withdrawals,
-            'faqs'=> Faq::orderby('id', 'desc')->get(),
-            'test'=> Testimony::orderby('id', 'desc')->get(),
-            'withdrawals' => Withdrawal::orderby('id','DESC')->take(7)->get(),
-            'deposits' => Deposit::orderby('id','DESC')->take(7)->get(),
-            'title' => 'Investments',
-            'mplans' => Plans::where('type','Main')->get(),
-            'pplans' => Plans::where('type','Promo')->get(),
-        ));
-    }
-
-
 public function statistics(){
         $settings=Settings::where('id', '=', '1')->first();
         //sum total deposited
