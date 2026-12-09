@@ -254,7 +254,7 @@
       <div class="grid three">
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22220%22%20viewBox=%220%200%20400%20220%22%3E%3Crect%20width=%22400%22%20height=%22220%22%20fill=%22%23ea580c%22/%3E%3Ccircle%20cx=%22200%22%20cy=%22110%22%20r=%2260%22%20fill=%22none%22%20stroke=%22white%22%20stroke-width=%223%22/%3E%3Ctext%20x=%22200%22%20y=%22120%22%20font-size=%2220%22%20text-anchor=%22middle%22%20fill=%22white%22%20font-weight=%22bold%22%3EOIL%3C/text%3E%3Ctext%20x=%22200%22%20y=%27145%22%20font-size=%2216%22%20text-anchor=%22middle%22%20fill=%22white%22%3EGAS%3C/text%3E%3C/svg%3E" alt="Oil & Gas">
+            <svg class="service-grid-image-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#ea580c"/><circle cx="200" cy="110" r="60" fill="none" stroke="white" stroke-width="3"/><text x="200" y="120" font-size="20" text-anchor="middle" fill="white" font-weight="bold">OIL</text><text x="200" y="145" font-size="16" text-anchor="middle" fill="white">GAS</text></svg>
           </div>
           <div class="service-grid-content">
             <span class="service-number">01</span>
