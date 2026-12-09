@@ -314,7 +314,8 @@ p {
 .auth-card .brand-logo {
   max-height: 46px;
   width: auto;
-  margin-bottom: 1.1rem;
+  margin: 0 auto 1.1rem;
+  display: block;
 }
 
 /* ---------- alerts ---------- */

@@ -72,6 +72,11 @@ html {
   max-height: 38px;
   width: auto;
 }
+
+/* Hide site name when logo is present */
+.brand:has(.brand-logo) .brand-copy {
+  display: none;
+}
 .guest-nav {
   display: flex;
   align-items: center;
