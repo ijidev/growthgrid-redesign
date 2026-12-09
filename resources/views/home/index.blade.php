@@ -254,7 +254,7 @@
       <div class="grid three">
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%22 height=%27220%27 viewBox=%270 0 400 220%27%3E%3Crect width=%27400%22 height=%27220%27 fill=%27%23ea580c%27/%3E%3Ccircle cx=%27200%27 cy=%27110%27 r=%2760%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3Ctext x=%27200%27 y=%27120%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27white%27 font-weight=%27bold%27%3EOIL%3C/text%3E%3Ctext x=%27200%27 y=%27145%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27%3EGAS%3C/text%3E%3C/svg%3E" alt="Oil & Gas">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22220%22%20viewBox=%220%200%20400%20220%22%3E%3Crect%20width=%22400%22%20height=%22220%22%20fill=%22%23ea580c%22/%3E%3Ccircle%20cx=%22200%22%20cy=%22110%22%20r=%2260%22%20fill=%22none%22%20stroke=%22white%22%20stroke-width=%223%22/%3E%3Ctext%20x=%22200%22%20y=%22120%22%20font-size=%2220%22%20text-anchor=%22middle%22%20fill=%22white%22%20font-weight=%22bold%22%3EOIL%3C/text%3E%3Ctext%20x=%22200%22%20y=%27145%22%20font-size=%2216%22%20text-anchor=%22middle%22%20fill=%22white%22%3EGAS%3C/text%3E%3C/svg%3E" alt="Oil & Gas">
           </div>
           <div class="service-grid-content">
             <span class="service-number">01</span>
@@ -267,7 +267,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=400&auto=format&fit=crop" alt="Real Estate">
+            <svg class="service-grid-image-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#ea580c"/><rect x="150" y="60" width="100" height="140" fill="none" stroke="white" stroke-width="3"/><path d="M200,60 L150,140 L250,140 Z" fill="none" stroke="white" stroke-width="2"/><text x="200" y="190" font-size="16" text-anchor="middle" fill="white" font-weight="bold">REAL ESTATE</text></svg>
           </div>
           <div class="service-grid-content">
             <span class="service-number">02</span>
@@ -280,7 +280,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=400&auto=format&fit=crop" alt="Agro Farming">
+            <svg class="service-grid-image-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#ea580c"/><path d="M100,200 L200,40 L300,200 Z" fill="none" stroke="white" stroke-width="3"/><circle cx="100" cy="200" r="20" fill="none" stroke="white" stroke-width="2"/><circle cx="300" cy="200" r="20" fill="none" stroke="white" stroke-width="2"/><text x="200" y="180" font-size="16" text-anchor="middle" fill="white" font-weight="bold">FARMING</text></svg>
           </div>
           <div class="service-grid-content">
             <span class="service-number">03</span>
@@ -293,7 +293,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%22 height=%27220%27 viewBox=%270 0 400 220%27%3E%3Crect width=%27400%22 height=%27220%27 fill=%27%23ea580c%27/%3E%3Ccircle cx=%27200%27 cy=%2780%27 r=%2740%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3Ccircle cx=%27200%27 cy=%27160%27 r=%2730%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ccircle cx=%27140%27 cy=%27160%27 r=%2715%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ccircle cx=%27260%27 cy=%27160%27 r=%2715%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ctext x=%27200%27 y=%27200%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27 font-weight=%27bold%27%3EMINING%3C/text%3E%3C/svg%3E" alt="Mining">
+            <svg class="service-grid-image-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#ea580c"/><circle cx="200" cy="80" r="40" fill="none" stroke="white" stroke-width="3"/><circle cx="200" cy="160" r="30" fill="none" stroke="white" stroke-width="2"/><circle cx="140" cy="160" r="15" fill="none" stroke="white" stroke-width="2"/><circle cx="260" cy="160" r="15" fill="none" stroke="white" stroke-width="2"/><text x="200" y="200" font-size="16" text-anchor="middle" fill="white" font-weight="bold">MINING</text></svg>
           </div>
           <div class="service-grid-content">
             <span class="service-number">04</span>
@@ -306,7 +306,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%22 height=%27220%27 viewBox=%270 0 400 220%27%3E%3Crect width=%27400%22 height=%27220%27 fill=%27%23ea580c%27/%3E%3Ccircle cx=%27200%27 cy=%27110%27 r=%2750%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3Cpath d=%27M170 90 L230 90 L200 130 Z%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ctext x=%27200%27 y=%27180%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27 font-weight=%27bold%27%3ECRYPTO%3C/text%3E%3C/svg%3E" alt="Crypto Trading">
+            <svg class="service-grid-image-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#ea580c"/><circle cx="200" cy="110" r="50" fill="none" stroke="white" stroke-width="3"/><path d="M170,90 L230,90 L200,130 Z" fill="none" stroke="white" stroke-width="2"/><text x="200" y="180" font-size="16" text-anchor="middle" fill="white" font-weight="bold">CRYPTO</text></svg>
           </div>
           <div class="service-grid-content">
             <span class="service-number">05</span>
@@ -319,7 +319,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%22 height=%27220%27 viewBox=%270 0 400 220%27%3E%3Crect width=%27400%22 height=%27220%27 fill=%27%23ea580c%27/%3E%3Crect x=%27150%27 y=%2750%27 width=%27100%27 height=%27120%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ccircle cx=%27175%27 cy=%2775%27 r=%2715%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ccircle cx=%27225%27 cy=%2775%27 r=%2715%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Cpath d=%27M150 170 L200 130 L250 170%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ctext x=%27200%27 y=%27200%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27 font-weight=%27bold%27%3ENFT%3C/text%3E%3C/svg%3E" alt="NFT">
+            <svg class="service-grid-image-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#ea580c"/><rect x="150" y="50" width="100" height="120" fill="none" stroke="white" stroke-width="2"/><circle cx="175" cy="75" r="15" fill="none" stroke="white" stroke-width="2"/><circle cx="225" cy="75" r="15" fill="none" stroke="white" stroke-width="2"/><path d="M150,170 L200,130 L250,170" fill="none" stroke="white" stroke-width="2"/><text x="200" y="200" font-size="16" text-anchor="middle" fill="white" font-weight="bold">NFT</text></svg>
           </div>
           <div class="service-grid-content">
             <span class="service-number">06</span>

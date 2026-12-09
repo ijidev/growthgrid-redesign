@@ -1856,13 +1856,16 @@ body {
   position: relative;
   overflow: hidden;
 }
-.service-grid-image img {
+.service-grid-image img,
+.service-grid-image-svg {
   width: 100%;
   height: 220px;
   object-fit: cover;
   transition: transform 0.5s ease;
+  display: block;
 }
-.service-grid-card:hover .service-grid-image img {
+.service-grid-card:hover .service-grid-image img,
+.service-grid-card:hover .service-grid-image-svg {
   transform: scale(1.05);
 }
 .service-grid-content {
@@ -2100,7 +2103,8 @@ body {
   .banner-content h1 {
     font-size: 2rem;
   }
-  .service-grid-image img {
+  .service-grid-image img,
+  .service-grid-image-svg {
     height: 180px;
   }
   .process-item {
