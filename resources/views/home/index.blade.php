@@ -254,7 +254,7 @@
       <div class="grid three">
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1474968326437-ff390a552967?q=80&w=400&auto=format&fit=crop" alt="Oil & Gas">
+            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%22 height=%27220%27 viewBox=%270 0 400 220%27%3E%3Crect width=%27400%22 height=%27220%27 fill=%27%23ea580c%27/%3E%3Ccircle cx=%27200%27 cy=%27110%27 r=%2760%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3Ctext x=%27200%27 y=%27120%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27white%27 font-weight=%27bold%27%3EOIL%3C/text%3E%3Ctext x=%27200%27 y=%27145%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27%3EGAS%3C/text%3E%3C/svg%3E" alt="Oil & Gas">
           </div>
           <div class="service-grid-content">
             <span class="service-number">01</span>
@@ -293,7 +293,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1527937571028-2bb8f87d0429?q=80&w=400&auto=format&fit=crop" alt="Mining">
+            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%22 height=%27220%27 viewBox=%270 0 400 220%27%3E%3Crect width=%27400%22 height=%27220%27 fill=%27%23ea580c%27/%3E%3Ccircle cx=%27200%27 cy=%2780%27 r=%2740%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3Ccircle cx=%27200%27 cy=%27160%27 r=%2730%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ccircle cx=%27140%27 cy=%27160%27 r=%2715%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ccircle cx=%27260%27 cy=%27160%27 r=%2715%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ctext x=%27200%27 y=%27200%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27 font-weight=%27bold%27%3EMINING%3C/text%3E%3C/svg%3E" alt="Mining">
           </div>
           <div class="service-grid-content">
             <span class="service-number">04</span>
@@ -306,7 +306,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1517317731986-f727bfa12003?q=80&w=400&auto=format&fit=crop" alt="Crypto Trading">
+            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%22 height=%27220%27 viewBox=%270 0 400 220%27%3E%3Crect width=%27400%22 height=%27220%27 fill=%27%23ea580c%27/%3E%3Ccircle cx=%27200%27 cy=%27110%27 r=%2750%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3Cpath d=%27M170 90 L230 90 L200 130 Z%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ctext x=%27200%27 y=%27180%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27 font-weight=%27bold%27%3ECRYPTO%3C/text%3E%3C/svg%3E" alt="Crypto Trading">
           </div>
           <div class="service-grid-content">
             <span class="service-number">05</span>
@@ -319,7 +319,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1628470820737-3f5eced9a31d?q=80&w=400&auto=format&fit=crop" alt="NFT">
+            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%22 height=%27220%27 viewBox=%270 0 400 220%27%3E%3Crect width=%27400%22 height=%27220%27 fill=%27%23ea580c%27/%3E%3Crect x=%27150%27 y=%2750%27 width=%27100%27 height=%27120%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ccircle cx=%27175%27 cy=%2775%27 r=%2715%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ccircle cx=%27225%27 cy=%2775%27 r=%2715%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Cpath d=%27M150 170 L200 130 L250 170%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3Ctext x=%27200%27 y=%27200%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27 font-weight=%27bold%27%3ENFT%3C/text%3E%3C/svg%3E" alt="NFT">
           </div>
           <div class="service-grid-content">
             <span class="service-number">06</span>
