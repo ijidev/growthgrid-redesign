@@ -254,7 +254,7 @@
       <div class="grid three">
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=400&auto=format&fit=crop" alt="Oil & Gas">
+            <img src="https://images.unsplash.com/photo-1474968326437-ff390a552967?q=80&w=400&auto=format&fit=crop" alt="Oil & Gas">
           </div>
           <div class="service-grid-content">
             <span class="service-number">01</span>
@@ -267,7 +267,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400&auto=format&fit=crop" alt="Real Estate">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=400&auto=format&fit=crop" alt="Real Estate">
           </div>
           <div class="service-grid-content">
             <span class="service-number">02</span>
@@ -280,7 +280,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400&auto=format&fit=crop" alt="Agro Farming">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=400&auto=format&fit=crop" alt="Agro Farming">
           </div>
           <div class="service-grid-content">
             <span class="service-number">03</span>
@@ -293,7 +293,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400&auto=format&fit=crop" alt="Mining">
+            <img src="https://images.unsplash.com/photo-1527937571028-2bb8f87d0429?q=80&w=400&auto=format&fit=crop" alt="Mining">
           </div>
           <div class="service-grid-content">
             <span class="service-number">04</span>
@@ -306,7 +306,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400&auto=format&fit=crop" alt="Crypto Trading">
+            <img src="https://images.unsplash.com/photo-1517317731986-f727bfa12003?q=80&w=400&auto=format&fit=crop" alt="Crypto Trading">
           </div>
           <div class="service-grid-content">
             <span class="service-number">05</span>
@@ -319,7 +319,7 @@
 
         <article class="card service-grid-card">
           <div class="service-grid-image">
-            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400&auto=format&fit=crop" alt="NFT">
+            <img src="https://images.unsplash.com/photo-1628470820737-3f5eced9a31d?q=80&w=400&auto=format&fit=crop" alt="NFT">
           </div>
           <div class="service-grid-content">
             <span class="service-number">06</span>
