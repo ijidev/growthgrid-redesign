@@ -73,9 +73,12 @@ html {
   width: auto;
 }
 
-/* Hide site name when logo is present */
-.brand:has(.brand-logo) .brand-copy {
+/* Hide site name when logo is present (JS will handle based on load success) */
+.brand-logo-loaded + .brand-copy {
   display: none;
+}
+.brand-logo-failed .brand-copy {
+  display: grid;
 }
 .guest-nav {
   display: flex;
