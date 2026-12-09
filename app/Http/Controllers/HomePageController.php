@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Settings;
+use App\Models\Plans;
 use App\Models\Faq;
 use App\Models\Testimony;
 use App\Models\Deposit;
@@ -39,6 +40,8 @@ class HomePageController extends Controller
             'withdrawals' => Withdrawal::orderby('id','DESC')->take(7)->get(),
             'deposits' => Deposit::orderby('id','DESC')->take(7)->get(),
             'title' => $settings->site_title,
+            'mplans' => Plans::where('type','Main')->get(),
+            'pplans' => Plans::where('type','Promo')->get(),
         ));
     }
 public function statistics(){
