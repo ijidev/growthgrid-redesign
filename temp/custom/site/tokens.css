@@ -32,6 +32,9 @@
   --panel-from: #ea580c;
   --panel-to: #9a3412;
 
+  /* Solid panel behind the hero copy, before the photo begins. */
+  --hero-panel: #7c2d12;
+
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
   --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
@@ -86,6 +89,8 @@ html[data-theme="dark"] {
 
   --panel-from: #7c2d12;
   --panel-to: #431407;
+
+  --hero-panel: #2a1408;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.45);

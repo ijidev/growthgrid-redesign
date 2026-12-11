@@ -1,5 +1,12 @@
 @inject('content', 'App\Http\Controllers\FrontController')
 
+@php
+  // Only reference media that actually exists on disk, so a missing upload
+  // does not render a broken image or log a 404 on every page view.
+  $hasLogo = $settings->logo && file_exists(storage_path('app/public/' . $settings->logo));
+  $hasFavicon = $settings->favicon && file_exists(storage_path('app/public/' . $settings->favicon));
+@endphp
+
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" data-theme="light">
 <head>
@@ -10,7 +17,9 @@
   <meta name="color-scheme" content="light dark">
   <title>{{ $settings->site_name }}@yield('title')</title>
   <meta name="description" content="{{ $settings->description }}">
+  @if ($hasFavicon)
   <link rel="icon" href="/storage/app/public/{{ $settings->favicon }}" type="image/png">
+  @endif
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +28,9 @@
   <!-- Use relative paths for better deployment compatibility -->
   <link rel="stylesheet" href="/temp/custom/site/tokens.css">
   <link rel="stylesheet" href="/temp/custom/site/base.css">
+  <!-- Swiper's own stylesheet: without it the slides stack vertically and the
+       hero carousel never renders a slide. Was only loading the JS before. -->
+  <link rel="stylesheet" href="/temp/custom/site/swiper.css">
   <link rel="stylesheet" href="/temp/custom/site/styles.css">
 
   @section('styles')
@@ -43,7 +55,7 @@
         var g = document.querySelector('.goog-te-gadget');
         if (g) { g.style.display = 'none'; }
       });
-      observer.observe(document.body, { childList: true, subtree: true });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
     })();
   </script>
 </head>
@@ -53,7 +65,7 @@
   <header class="site-header">
     <div class="guest-top">
       <a class="brand" href="{{ route('home') }}" aria-label="{{ $settings->site_name }} home">
-        @if ($settings->logo)
+        @if ($hasLogo)
           <img class="brand-logo" src="{{ asset('storage/app/public/' . $settings->logo) }}" alt="">
         @else
           <span class="mark" aria-hidden="true">{{ mb_substr($settings->site_name ?? 'G', 0, 1) }}</span>
@@ -124,7 +136,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="{{ route('home') }}">
-          @if ($settings->logo)
+          @if ($hasLogo)
             <img class="brand-logo" src="{{ asset('storage/app/public/' . $settings->logo) }}" alt="">
           @else
             <span class="mark" aria-hidden="true">{{ mb_substr($settings->site_name ?? 'G', 0, 1) }}</span>
@@ -171,8 +183,12 @@
     {!! $settings->tawk_to !!}
   @endif
 
-  @section('scripts')
-    <script>
+  {{-- Page-specific scripts first. Using @yield (not @section) here means a
+       page that defines its own "scripts" section adds to the layout instead
+       of replacing the theme toggle, menu and translate wiring below. --}}
+  @yield('scripts')
+
+  <script>
       // Keep the fixed-header offset exact when the brand, nav or text size
       // changes the header height (mobile menu, zoom, wrapping logo).
       (function () {
@@ -310,6 +326,5 @@
       </script>
       <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
     @endif
-  @show
 </body>
 </html>
