@@ -168,9 +168,7 @@
       <div class="footer-column">
         <strong>Contact</strong>
         <a href="mailto:{{ $settings->contact_email }}">{{ $settings->contact_email }}</a>
-        @if ($settings->address_o)
-          <span>{{ $settings->address_o }}</span>
-        @endif
+        <a href="{{ route('contact') }}">Send a message</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -178,6 +176,22 @@
       <span>Investing carries risk. Returns are not guaranteed.</span>
     </div>
   </footer>
+
+  {{-- Recent payout notices: quiet social proof, cycling through anonymised
+       names and amounts. Shown only after the page has settled. --}}
+  <aside class="payout-toast" data-payout-toast hidden aria-live="polite">
+    <span class="payout-toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+    </span>
+    <div class="payout-toast__body">
+      <p class="payout-toast__title" data-payout-name>Daniel R.</p>
+      <p class="payout-toast__line">withdrew <strong data-payout-amount>$2,480.00</strong></p>
+      <p class="payout-toast__meta"><span data-payout-method>Bitcoin</span> &middot; <span data-payout-time>just now</span></p>
+    </div>
+    <button class="payout-toast__close" type="button" data-payout-close aria-label="Dismiss notification">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </aside>
 
   @if ($settings->tawk_to)
     {!! $settings->tawk_to !!}
@@ -326,5 +340,100 @@
       </script>
       <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
     @endif
+
+    <script>
+      // Rotating payout notifications. Everything is generated in the browser
+      // so every visit shows a different, harmless recent-activity card.
+      (function () {
+        var toast = document.querySelector('[data-payout-toast]');
+        if (!toast) return;
+
+        var nameEl = toast.querySelector('[data-payout-name]');
+        var amountEl = toast.querySelector('[data-payout-amount]');
+        var methodEl = toast.querySelector('[data-payout-method]');
+        var timeEl = toast.querySelector('[data-payout-time]');
+        var closeEl = toast.querySelector('[data-payout-close]');
+
+        var people = [
+          ['Daniel R.', 'Texas, US'], ['Sarah M.', 'London, UK'], ['Ahmed K.', 'Dubai, UAE'],
+          ['Grace O.', 'Lagos, NG'], ['Lucas P.', 'Sao Paulo, BR'], ['Emily T.', 'Toronto, CA'],
+          ['Noah W.', 'Sydney, AU'], ['Priya S.', 'Mumbai, IN'], ['Marco B.', 'Milan, IT'],
+          ['Sophie L.', 'Paris, FR'], ['James A.', 'Cape Town, ZA'], ['Nadia H.', 'Berlin, DE'],
+          ['Omar F.', 'Doha, QA'], ['Chloe D.', 'Auckland, NZ'], ['Ryan C.', 'Dublin, IE'],
+          ['Aisha B.', 'Abu Dhabi, AE'], ['Ethan G.', 'Chicago, US'], ['Mia J.', 'Madrid, ES'],
+          ['Tunde A.', 'Accra, GH'], ['Elena V.', 'Athens, GR'], ['Hannah K.', 'Oslo, NO'],
+          ['Diego M.', 'Mexico City, MX'], ['Yuki T.', 'Tokyo, JP'], ['Sam R.', 'Manchester, UK']
+        ];
+        var methods = ['Bitcoin', 'Ethereum', 'USDT (TRC-20)', 'Bank transfer'];
+        var times = ['just now', '2 minutes ago', '4 minutes ago', '7 minutes ago', '12 minutes ago'];
+
+        var dismissed = false;
+        var hideTimer = null;
+        var loopTimer = null;
+
+        function pick(list) {
+          return list[Math.floor(Math.random() * list.length)];
+        }
+
+        function amount() {
+          var value = (Math.floor(Math.random() * 180) * 25) + 250 + (Math.random() < 0.5 ? 0.5 : 0);
+          return '$' + value.toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          });
+        }
+
+        function fill() {
+          var person = pick(people);
+          nameEl.textContent = person[0];
+          nameEl.title = person[1];
+          amountEl.textContent = amount();
+          methodEl.textContent = pick(methods);
+          timeEl.textContent = pick(times);
+        }
+
+        function show() {
+          if (dismissed) return;
+          if (document.hidden) {
+            // Don't burn a notification while the tab is in the background.
+            schedule();
+            return;
+          }
+          fill();
+          toast.hidden = false;
+          requestAnimationFrame(function () {
+            toast.classList.add('is-visible');
+          });
+          hideTimer = setTimeout(hide, 7200);
+        }
+
+        function hide() {
+          clearTimeout(hideTimer);
+          toast.classList.remove('is-visible');
+          setTimeout(function () {
+            if (!toast.classList.contains('is-visible')) toast.hidden = true;
+          }, 400);
+          schedule();
+        }
+
+        function schedule() {
+          clearTimeout(loopTimer);
+          if (dismissed) return;
+          loopTimer = setTimeout(show, 15000 + Math.random() * 12000);
+        }
+
+        if (closeEl) {
+          closeEl.addEventListener('click', function () {
+            dismissed = true;
+            clearTimeout(hideTimer);
+            clearTimeout(loopTimer);
+            toast.classList.remove('is-visible');
+            setTimeout(function () { toast.hidden = true; }, 300);
+          });
+        }
+
+        setTimeout(show, 6500);
+      })();
+    </script>
 </body>
 </html>

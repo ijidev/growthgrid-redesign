@@ -63,6 +63,15 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('dashboard')->group(func
 		Route::get('withdrawals', [ViewsController::class, 'withdrawals'])->name('withdrawalsdeposits')->middleware(['password.confirm']);
 		Route::get('subtrade', [ViewsController::class, 'subtrade'])->name('subtrade');
 
+		// Investment plans (dashboard only, never on the public pages)
+		Route::get('buy-plan', [ViewsController::class, 'mplans'])->name('mplans');
+		Route::get('myplans/{sort}', [ViewsController::class, 'myplans'])->name('myplans');
+		Route::get('sort-plans/{sorttype}', [ViewsController::class, 'sortPlans'])->name('sortplans');
+		Route::get('plan-details/{id}', [ViewsController::class, 'planDetails'])->name('plandetails');
+		Route::get('cancel-plan/{id}', [UserInvPlanController::class, 'cancelPlan'])->name('cancelplan');
+		Route::get('plan-payment', [ViewsController::class, 'planPayment'])->name('user.plan.payment');
+		Route::post('submit-plan-purchase', [ViewsController::class, 'submitPlanPurchase'])->name('user.plan.purchase.submit');
+
 		Route::get('referuser', [ViewsController::class, 'referuser'])->name('referuser');
 
 
