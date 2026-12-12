@@ -1,1 +1,0 @@
-<?php /**PATH C:\xampp\htdocs\remedy\resources\views\admin\Settings\SubscriptionSettings\subscription.blade.php ENDPATH**/ ?>

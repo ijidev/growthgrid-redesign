@@ -1,1 +1,0 @@
-<?php /**PATH C:\xampp\htdocs\remedy\resources\views\user\verify-email.blade.php ENDPATH**/ ?>
