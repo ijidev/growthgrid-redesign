@@ -1762,24 +1762,33 @@ body {
   padding: 0.75rem 1.5rem;
 }
 
-/* ---------- Portfolio/Crypto Section ---------- */
-.portfolio-section {
-  background: var(--surface);
+/* ---------- Markets: live price table ---------- */
+.market-price {
+  margin-top: 1.5rem;
 }
-.portfolio-left .subtitle {
-  display: inline-block;
+.market-price-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.market-price-title {
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--brand);
-  margin-bottom: 1rem;
+}
+.market-price-meta {
+  font-size: 0.8rem;
+  color: var(--muted-2);
 }
 .tradingview-widget {
   background: #fff;
-  border: 1px solid #56667F;
-  border-radius: 4px;
-  box-shadow: inset 0 -20px 0 0 #56667F;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 .tradingview-widget iframe {
@@ -1788,16 +1797,16 @@ body {
   border: none;
 }
 .widget-footer {
-  background: #56667F;
-  color: #fff;
-  padding: 2px 6px;
-  font-size: 11px;
-  font-family: Verdana, Tahoma, Arial, sans-serif;
+  background: #f6f7f8;
+  border-top: 1px solid var(--line);
+  color: var(--muted-2);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.72rem;
   text-align: right;
 }
 .widget-footer a {
-  color: #fff;
-  font-weight: 500;
+  color: var(--muted);
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -2213,10 +2222,6 @@ body {
 /* ---------- Markets / TradingView Section ---------- */
 .markets-section {
   background: var(--paper);
-  padding: 4.5rem 0;
-}
-.markets-section .section-header {
-  margin-bottom: 2.25rem;
 }
 .markets-section .section-header p {
   margin: 0.9rem auto 0;
@@ -2228,9 +2233,10 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 .market-mini {
-  height: 168px;
+  height: 150px;
   overflow: hidden;
   background: #fff;
   border: 1px solid var(--line);
@@ -2243,25 +2249,78 @@ body {
   width: 100% !important;
   height: 100% !important;
 }
+.tv-panel {
+  height: 100%;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.tv-panel .tradingview-widget-container,
+.tv-panel .tradingview-widget-container__widget,
+.tv-panel iframe {
+  width: 100%;
+}
+/* TradingView rewrites its container with an inline height, so the panel
+   height has to be stated strongly to win. */
+.tv-panel--chart .tradingview-widget-container,
+.tv-panel--overview .tradingview-widget-container {
+  height: 470px !important;
+}
+.tv-panel--chart .tradingview-widget-container__widget,
+.tv-panel--chart iframe,
+.tv-panel--overview .tradingview-widget-container__widget,
+.tv-panel--overview iframe {
+  height: 100% !important;
+}
+.tv-panel iframe {
+  display: block;
+  border: 0;
+}
 .markets-note {
-  margin: 1.25rem 0 0;
+  margin: 1.5rem 0 0;
   font-size: 0.8rem;
   color: var(--muted-2);
   text-align: center;
 }
 @media (max-width: 900px) {
-  .markets-section {
-    padding: 3rem 0;
+  .tv-panel + .tv-panel {
+    margin-top: 1rem;
   }
-  .markets-section .section-header {
-    margin-bottom: 1.75rem;
+  .tv-panel--chart .tradingview-widget-container,
+  .tv-panel--overview .tradingview-widget-container {
+    height: 380px !important;
   }
+}
+/* Keep the three quote cards in one row on tablets and small laptop windows;
+   they only stack on phones. */
+@media (max-width: 640px) {
   .market-mini-grid {
     grid-template-columns: 1fr;
-    gap: 0.9rem;
   }
   .market-mini {
-    height: 132px;
+    height: 130px;
+  }
+  .market-price-head {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .market-price-meta {
+    display: none;
+  }
+}
+
+/* Text-brand fallback on small phones: let the site name ellipsis instead of
+   colliding with the translate control. */
+@media (max-width: 560px) {
+  .brand,
+  .brand-copy {
+    min-width: 0;
+  }
+  .brand-copy strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
@@ -2383,17 +2442,5 @@ body {
   }
   .brand-copy small {
     display: none;
-  }
-}
-/* Text-brand fallback on small phones: allow the site name to ellipsis
-   instead of colliding with the translate control. */
-@media (max-width: 560px) {
-  .brand,
-  .brand-copy {
-    min-width: 0;
-  }
-  .brand-copy strong {
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 }

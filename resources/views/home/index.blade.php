@@ -332,57 +332,13 @@
 
 
 
-  <!-- Portfolio/Crypto Live Prices Section -->
-
-  <section class="portfolio-section section-padding">
-
-    <div class="container">
-
-      <div class="row">
-
-        <div class="col-lg-5">
-
-          <div class="portfolio-left">
-
-            <span class="subtitle">CRYPTOCURRENCY LIVE PRICE</span>
-
-          </div>
-
-        </div>
-
-        <div class="col-lg-7">
-
-          <div class="portfolio-right">
-
-            <div class="tradingview-widget">
-
-              <iframe src="https://widget.coinlib.io/widget?type=full_v2&theme=light&cnt=6&pref_coin_id=1505&graph=yes" width="100%" height="433" scrolling="auto" marginwidth="0" marginheight="0" frameborder="0" border="0" style="border:0;margin:0;padding:0;"></iframe>
-
-              <div class="widget-footer">
-
-                <a href="https://coinlib.io" target="_blank">Cryptocurrency Prices</a> by Coinlib
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Live markets: a compact strip of three quotes, no full chart viewer. -->
+  <!-- Live TradingView markets: chart plus a tabbed overview, refreshed in place. -->
   <section class="markets-section section-padding">
     <div class="container">
       <div class="section-header text-center">
         <span class="subtitle">Live Markets</span>
         <h2>Markets at a Glance</h2>
-        <p>Live quotes for crypto, gold and major pairs, powered by TradingView.</p>
+        <p>Streaming quotes, charts and cross-asset moves powered by TradingView.</p>
       </div>
 
       <div class="market-mini-grid">
@@ -406,7 +362,39 @@
         </div>
       </div>
 
-      <p class="markets-note">Market data is provided by TradingView for information only and is not investment advice.</p>
+      <div class="row">
+        <div class="col-lg-7">
+          <div class="tv-panel tv-panel--chart">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"BINANCE:BTCUSDT","interval":"60","timezone":"Etc/UTC","theme":"light","style":"1","locale":"en","enable_publishing":false,"withdateranges":true,"hide_side_toolbar":false,"allow_symbol_change":true,"details":true,"hotlist":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="tv-panel tv-panel--overview">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>{"colorTheme":"light","dateRange":"12M","showChart":true,"locale":"en","width":"100%","height":"100%","largeChartUrl":"","isTransparent":false,"showSymbolLogo":true,"showAddSymbols":false,"tabs":[{"title":"Crypto","symbols":[{"s":"BINANCE:BTCUSDT","d":"Bitcoin"},{"s":"BINANCE:ETHUSDT","d":"Ethereum"},{"s":"BINANCE:SOLUSDT","d":"Solana"},{"s":"BINANCE:XRPUSDT","d":"XRP"}],"originalTitle":"Crypto"},{"title":"Forex","symbols":[{"s":"FX:EURUSD","d":"EUR/USD"},{"s":"FX:GBPUSD","d":"GBP/USD"},{"s":"FX:USDJPY","d":"USD/JPY"},{"s":"OANDA:XAUUSD","d":"Gold"}],"originalTitle":"Forex"}]}</script>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="market-price">
+        <div class="market-price-head">
+          <span class="market-price-title">Cryptocurrency live price</span>
+          <span class="market-price-meta">Top six coins by market cap</span>
+        </div>
+        <div class="tradingview-widget">
+          <iframe src="https://widget.coinlib.io/widget?type=full_v2&theme=light&cnt=6&pref_coin_id=1505&graph=yes" width="100%" height="320" scrolling="auto" marginwidth="0" marginheight="0" frameborder="0" border="0" style="border:0;margin:0;padding:0;" title="Cryptocurrency live prices"></iframe>
+          <div class="widget-footer">
+            <a href="https://coinlib.io" target="_blank" rel="noopener">Cryptocurrency Prices</a> by Coinlib
+          </div>
+        </div>
+      </div>
+
+      <p class="markets-note">Market data is provided by TradingView and Coinlib for information only and is not investment advice.</p>
     </div>
   </section>
 

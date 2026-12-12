@@ -25,13 +25,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  @php
+    // Cache-buster: the live host serves these files with a one-week max-age,
+    // so without a versioned URL a returning browser keeps the old stylesheet
+    // and the new markup renders unstyled (full-width cards, etc.).
+    $assetVersion = function ($file) {
+        foreach ([base_path('temp/custom/site/' . $file), public_path('temp/custom/site/' . $file)] as $path) {
+            if (file_exists($path)) {
+                return filemtime($path);
+            }
+        }
+        return '1';
+    };
+  @endphp
+
   <!-- Use relative paths for better deployment compatibility -->
-  <link rel="stylesheet" href="/temp/custom/site/tokens.css">
-  <link rel="stylesheet" href="/temp/custom/site/base.css">
+  <link rel="stylesheet" href="/temp/custom/site/tokens.css?v={{ $assetVersion('tokens.css') }}">
+  <link rel="stylesheet" href="/temp/custom/site/base.css?v={{ $assetVersion('base.css') }}">
   <!-- Swiper's own stylesheet: without it the slides stack vertically and the
        hero carousel never renders a slide. Was only loading the JS before. -->
-  <link rel="stylesheet" href="/temp/custom/site/swiper.css">
-  <link rel="stylesheet" href="/temp/custom/site/styles.css">
+  <link rel="stylesheet" href="/temp/custom/site/swiper.css?v={{ $assetVersion('swiper.css') }}">
+  <link rel="stylesheet" href="/temp/custom/site/styles.css?v={{ $assetVersion('styles.css') }}">
 
   @section('styles')
   @show
