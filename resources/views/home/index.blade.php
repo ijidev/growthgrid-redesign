@@ -376,13 +376,13 @@
 
   </section>
 
-  <!-- Live TradingView markets: chart plus a tabbed overview, refreshed in place. -->
+  <!-- Live markets: a compact strip of three quotes, no full chart viewer. -->
   <section class="markets-section section-padding">
     <div class="container">
       <div class="section-header text-center">
         <span class="subtitle">Live Markets</span>
         <h2>Markets at a Glance</h2>
-        <p>Streaming quotes, charts and cross-asset moves powered by TradingView.</p>
+        <p>Live quotes for crypto, gold and major pairs, powered by TradingView.</p>
       </div>
 
       <div class="market-mini-grid">
@@ -402,25 +402,6 @@
           <div class="tradingview-widget-container">
             <div class="tradingview-widget-container__widget"></div>
             <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>{"symbol":"OANDA:XAUUSD","width":"100%","height":"100%","locale":"en","dateRange":"1D","colorTheme":"light","isTransparent":true,"autosize":true,"largeChartUrl":""}</script>
-          </div>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="col-lg-7">
-          <div class="tv-panel tv-panel--chart">
-            <div class="tradingview-widget-container">
-              <div class="tradingview-widget-container__widget"></div>
-              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"BINANCE:BTCUSDT","interval":"60","timezone":"Etc/UTC","theme":"light","style":"1","locale":"en","enable_publishing":false,"withdateranges":true,"hide_side_toolbar":false,"allow_symbol_change":true,"details":true,"hotlist":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-5">
-          <div class="tv-panel tv-panel--overview">
-            <div class="tradingview-widget-container">
-              <div class="tradingview-widget-container__widget"></div>
-              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>{"colorTheme":"light","dateRange":"12M","showChart":true,"locale":"en","width":"100%","height":"100%","largeChartUrl":"","isTransparent":false,"showSymbolLogo":true,"showAddSymbols":false,"tabs":[{"title":"Crypto","symbols":[{"s":"BINANCE:BTCUSDT","d":"Bitcoin"},{"s":"BINANCE:ETHUSDT","d":"Ethereum"},{"s":"BINANCE:SOLUSDT","d":"Solana"},{"s":"BINANCE:XRPUSDT","d":"XRP"}],"originalTitle":"Crypto"},{"title":"Forex","symbols":[{"s":"FX:EURUSD","d":"EUR/USD"},{"s":"FX:GBPUSD","d":"GBP/USD"},{"s":"FX:USDJPY","d":"USD/JPY"},{"s":"OANDA:XAUUSD","d":"Gold"}],"originalTitle":"Forex"}]}</script>
-            </div>
           </div>
         </div>
       </div>

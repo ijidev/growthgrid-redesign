@@ -19,3 +19,4 @@ storage/framework/views/*.php
 serve_local.php
 storage/framework/views/.DS_Store
 .DS_Store
+_local_admin_credentials.txt
