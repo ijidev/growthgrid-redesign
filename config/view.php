@@ -26,11 +26,16 @@ return [
     | stored for your application. Typically, this is within the storage
     | directory. However, as usual, you are free to change this value.
     |
+    |
+    | Do not wrap this in realpath(): on a fresh deployment the directory may
+    | not exist yet, realpath() returns false and Laravel aborts with
+    | "Please provide a valid cache path" before it can create anything.
+    | Blade creates the directory itself when it first compiles a view.
     */
 
     'compiled' => env(
         'VIEW_COMPILED_PATH',
-        realpath(storage_path('framework/views'))
+        storage_path('framework/views')
     ),
 
 ];
