@@ -245,6 +245,26 @@ body {
   color: var(--brand);
   text-decoration: none;
 }
+/* Language row inside the phone menu; the header control is hidden there. */
+.guest-mobile-lang {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.35rem;
+  padding: 0.75rem 0.65rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.guest-mobile-lang .gg-lang {
+  min-height: 36px;
+  padding: 0.25rem 0.4rem 0.25rem 0.55rem;
+}
+.guest-mobile-lang .gg-lang select {
+  max-width: 8rem;
+}
 .guest-mobile-foot {
   display: grid;
   min-width: 0;
@@ -1251,6 +1271,11 @@ body {
   }
   .guest-mobile-menu {
     display: block;
+    margin-left: auto;
+  }
+  /* The language picker lives in the menu on this width, not the header. */
+  .guest-top > .gg-lang {
+    display: none;
   }
   .hero {
     padding: 2.5rem 0 2rem;
@@ -1260,13 +1285,6 @@ body {
   }
   .footer-grid {
     grid-template-columns: 1fr;
-  }
-  .gg-lang {
-    margin-left: auto;
-    padding: 0.3rem 0.4rem 0.3rem 0.5rem;
-  }
-  .gg-lang select {
-    max-width: 6.5rem;
   }
 }
 @media (max-width: 640px) {

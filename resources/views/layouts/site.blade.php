@@ -122,6 +122,18 @@
           <a href="{{ route('home') }}#how">How it works</a>
           <a href="{{ route('home') }}#referral">Referral</a>
           <a href="{{ route('faq') }}">Questions</a>
+          @if ($settings->google_translate == 'on')
+            <div class="guest-mobile-lang notranslate">
+              <span>Language</span>
+              <label class="gg-lang">
+                <span class="visually-hidden">Translate this site</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                <select data-gg-lang aria-label="Translate this site">
+                  <option value="en">English</option>
+                </select>
+              </label>
+            </div>
+          @endif
           <div class="guest-mobile-foot">
             @auth
               <a class="btn" href="{{ url('/dashboard') }}">Dashboard</a>
@@ -259,13 +271,14 @@
         sync();
       })();
 
-      // Google Translate, restored from the old front page. The visible
-      // selector is ours; it drives the hidden Google combo so the header
-      // stays clean. Language options come from Google, so codes always match.
+      // Google Translate, restored from the old front page. Our selectors drive
+      // the hidden Google combo so the header stays clean. There is one in the
+      // header and one inside the mobile menu; they stay in sync because they
+      // share the same option list and the same change handler.
       (function () {
         var mount = document.getElementById('google_translate_element');
-        var select = document.querySelector('[data-gg-lang]');
-        if (!mount || !select) return;
+        var selects = Array.prototype.slice.call(document.querySelectorAll('[data-gg-lang]'));
+        if (!mount || !selects.length) return;
 
         function combo() {
           return mount.querySelector('select.goog-te-combo');
@@ -278,27 +291,36 @@
           return parts[2] || 'en';
         }
 
+        function setValue(lang) {
+          selects.forEach(function (s) {
+            s.value = Array.prototype.some.call(s.options, function (o) {
+              return o.value === lang;
+            }) ? lang : 'en';
+          });
+        }
+
         function fillFromCombo(c) {
-          if (select.dataset.filled === '1') return;
+          if (selects[0].dataset.filled === '1') return;
           var seen = {};
           // English is in the markup because Google's combo leaves out the
           // page language; only add the rest from Google.
-          Array.prototype.forEach.call(select.options, function (o) {
+          Array.prototype.forEach.call(selects[0].options, function (o) {
             if (o.value) seen[o.value] = true;
           });
           Array.prototype.forEach.call(c.options, function (opt) {
             if (!opt.value || seen[opt.value]) return;
             seen[opt.value] = true;
-            var o = document.createElement('option');
-            o.value = opt.value;
-            o.textContent = opt.text;
-            select.appendChild(o);
+            selects.forEach(function (s) {
+              var o = document.createElement('option');
+              o.value = opt.value;
+              o.textContent = opt.text;
+              s.appendChild(o);
+            });
           });
-          var lang = currentLang();
-          select.value = Array.prototype.some.call(select.options, function (o) {
-            return o.value === lang;
-          }) ? lang : 'en';
-          select.dataset.filled = '1';
+          setValue(currentLang());
+          selects.forEach(function (s) {
+            s.dataset.filled = '1';
+          });
         }
 
         function apply(code) {
@@ -318,8 +340,11 @@
           c.dispatchEvent(new Event('change'));
         }
 
-        select.addEventListener('change', function () {
-          apply(select.value);
+        selects.forEach(function (s) {
+          s.addEventListener('change', function () {
+            setValue(s.value);
+            apply(s.value);
+          });
         });
 
         // Google injects the combo asynchronously and may add the options in a
@@ -332,7 +357,7 @@
           });
           if (!hasOptions) return false;
           fillFromCombo(c);
-          return select.options.length > 0;
+          return selects[0].options.length > 0;
         }
         if (!tryFill()) {
           var observer = new MutationObserver(function () {

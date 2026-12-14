@@ -40,13 +40,9 @@
       <div class="prose">
         <h2>What the platform does</h2>
         <p>
-          Investors open an account, fund it using the method shown in the dashboard, and choose a
-          plan. The platform manages the plan and records every credit, debit and referral
-          commission against the account.
-        </p>
-        <p>
-          Plans currently published on {{ $settings->site_name }} are listed below with the amount
-          required, the stated return and the term. Nothing is allocated until you choose a plan.
+          Investors open an account, fund it using the method shown in the dashboard, and follow
+          balances, referrals and history from there. The platform records every credit, debit and
+          referral commission against the account.
         </p>
 
         <h2>How an account works</h2>
@@ -62,18 +58,6 @@
           is recorded first and completed after the payment is confirmed. The dashboard always shows
           the recorded state of a request.
         </p>
-
-        <h2>Plans currently offered</h2>
-        <div class="plan-grid">
-          @forelse ($plans as $plan)
-            @include('home.partials.plan-card', ['plan' => $plan])
-          @empty
-            <div class="empty-state">
-              <strong>No plans are published right now.</strong>
-              Check back later or contact the team for the current offering.
-            </div>
-          @endforelse
-        </div>
 
         <h2>Referral programme</h2>
         @if (count($levels))
@@ -96,44 +80,6 @@
       </div>
 
       <aside class="rail">
-        <div class="card fact-card">
-          <h3>Platform at a glance</h3>
-          <dl class="fact-list">
-            <div>
-              <dt>Registered accounts</dt>
-              <dd>{{ number_format($total_users) }}</dd>
-            </div>
-            <div>
-              <dt>Plans published</dt>
-              <dd>{{ $plans->count() }}</dd>
-            </div>
-            <div>
-              <dt>Referral levels</dt>
-              <dd>{{ count($levels) }}</dd>
-            </div>
-            <div>
-              <dt>Processed deposits</dt>
-              <dd>{{ $currency }}{{ number_format((float) $total_deposits, 2) }}</dd>
-            </div>
-            <div>
-              <dt>Processed withdrawals</dt>
-              <dd>{{ $currency }}{{ number_format((float) $total_withdrawals, 2) }}</dd>
-            </div>
-            <div>
-              <dt>Deposit method</dt>
-              <dd>{{ $settings->deposit_option ? ucfirst($settings->deposit_option) : 'Not set' }}</dd>
-            </div>
-            <div>
-              <dt>Withdrawals</dt>
-              <dd>{{ $settings->enable_with === 'true' ? 'Enabled' : 'Disabled' }}</dd>
-            </div>
-            <div>
-              <dt>Identity checks</dt>
-              <dd>{{ $settings->enable_kyc === 'yes' ? 'Required' : 'Not required' }}</dd>
-            </div>
-          </dl>
-        </div>
-
         <div class="card fact-card">
           <h3>Registered details</h3>
           <dl class="fact-list">
