@@ -59,7 +59,8 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
                                                             data-percentage="{{ $signal->percentage }}"
                                                             data-status="{{ $signal->status }}">Edit</button>
                                                         <a class="btn btn-sm btn-danger"
-                                                            href="{{ url('admin/dashboard/delete-signal') }}/{{ $signal->id }}">Delete</a>
+                                                            href="{{ route('delete.signal', ['id' => $signal->id]) }}"
+                                                            onclick="return confirm('Delete this signal? Users subscribed to it will lose access.')">Delete</a>
                                                     </td>
                                                 </tr>
                                             @empty
@@ -158,14 +159,28 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
             </div>
         </div>
     </div>
+    @endsection
+
+@section('scripts')
+    @parent
     <script>
-        $('#editSignalModal').on('show.bs.modal', function(event) {
-            var button = $(event.relatedTarget);
-            $('#edit_signal_id').val(button.data('id'));
-            $('#edit_signal_name').val(button.data('name'));
-            $('#edit_signal_price').val(button.data('price'));
-            $('#edit_signal_percentage').val(button.data('percentage'));
-            $('#edit_signal_status').val(button.data('status'));
+        // This must run after the layout's own jQuery/Bootstrap tags: the layout
+        // loads jQuery twice (head and footer), and handlers bound to the first
+        // copy never fire on the second copy's Bootstrap events.
+        $(function() {
+            $('#editSignalModal').on('show.bs.modal', function(event) {
+                var button = $(event.relatedTarget);
+                $('#edit_signal_id').val(button.data('id'));
+                $('#edit_signal_name').val(button.data('name'));
+                $('#edit_signal_price').val(button.data('price'));
+                $('#edit_signal_percentage').val(button.data('percentage'));
+                $('#edit_signal_status').val(button.data('status'));
+            });
+
+            // A freshly opened modal should never show the previous row's values.
+            $('#editSignalModal').on('hidden.bs.modal', function() {
+                $(this).find('form')[0].reset();
+            });
         });
     </script>
 @endsection

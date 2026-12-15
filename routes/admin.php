@@ -295,7 +295,10 @@ Route::middleware(['isadmin', '2fa'])->prefix('admin')->group(function () {
 	Route::post('/post-signals', [SignalProvderController::class, 'addSignals'])->name('postsignals');
 	Route::get('/publish-signals/{signal}', [SignalProvderController::class, 'publishSignals'])->name('pubsignals');
 	Route::put('update-result', [SignalProvderController::class, 'updateResult'])->name('updt.result');
-	Route::get('delete-signal/{signal}', [SignalProvderController::class, 'deleteSignal'])->name('delete.signal');
+	// Provider signals live upstream, so their delete route needs its own name;
+	// it shared both the URI and the "delete.signal" name with the local signal
+	// module below, and only the last one registered was ever reachable.
+	Route::get('provider-delete-signal/{signal}', [SignalProvderController::class, 'deleteSignal'])->name('delete.provider.signal');
 	//signal fees 
 	Route::get('signal-settings', [SignalProvderController::class, 'settings'])->name('signal.settings');
 	Route::put('save-signal-settings', [SignalProvderController::class, 'saveSettings'])->name('save.settings');

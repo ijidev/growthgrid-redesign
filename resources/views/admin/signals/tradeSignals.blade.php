@@ -166,7 +166,7 @@
                                                             </a>
                                                         @endif
 
-                                                        <a href="{{ route('delete.signal', ['signal' => $signal->id]) }}"
+                                                        <a href="{{ route('delete.provider.signal', ['signal' => $signal->id]) }}"
                                                             class="btn btn-danger btn-sm m-1">
                                                             Delete
                                                         </a>
