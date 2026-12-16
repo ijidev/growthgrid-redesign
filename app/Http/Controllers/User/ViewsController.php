@@ -115,16 +115,36 @@ class ViewsController extends Controller
             abort(404);
         }
 
+        $cryptoOnly = $this->signalCryptoOnly();
+
         $methods = Wdmethod::where(function ($query) {
             $query->where('type', '=', 'deposit')
                 ->orWhere('type', '=', 'both');
-        })->where('status', 'enabled')->orderByDesc('id')->get();
+        })->where('status', 'enabled')
+            ->when($cryptoOnly, function ($query) {
+                // Fresh crypto deposit only: no bank transfer or other currency methods.
+                $query->where('methodtype', 'crypto');
+            })
+            ->orderByDesc('id')->get();
 
         return view('user.signals.payment', [
             'title' => 'Purchase ' . $signal->name,
             'signal' => $signal,
             'methods' => $methods,
+            'cryptoOnly' => $cryptoOnly,
         ]);
+    }
+
+    /**
+     * Signal purchases are paid by a fresh deposit to an enabled crypto
+     * wallet when the admin setting is on. Defaults to on for older databases
+     * that do not have the signal_crypto_only column yet.
+     */
+    private function signalCryptoOnly(): bool
+    {
+        $settings = Settings::where('id', '1')->first();
+
+        return ($settings->signal_crypto_only ?? 'on') !== 'off';
     }
 
     //Submit signal purchase payment proof (goes to pending until admin confirms)
@@ -136,7 +156,20 @@ class ViewsController extends Controller
             'proof' => 'required|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
-        $method = Wdmethod::where('id', $request->method_id)->first();
+        $method = Wdmethod::where('id', $request->method_id)
+            ->where('status', 'enabled')
+            ->where(function ($query) {
+                $query->where('type', 'deposit')->orWhere('type', 'both');
+            })
+            ->when($this->signalCryptoOnly(), function ($query) {
+                $query->where('methodtype', 'crypto');
+            })
+            ->first();
+
+        if (!$method) {
+            return redirect()->back()->with('error', 'Choose an available crypto wallet to pay with.');
+        }
+
         $path = $request->file('proof')->store('uploads', 'public');
 
         $userSignal = UserSignal::firstOrNew([
@@ -157,6 +190,10 @@ class ViewsController extends Controller
     //Pay for a signal instantly using wallet balance
     public function purchaseSignalWithWallet(Request $request)
     {
+        if ($this->signalCryptoOnly()) {
+            return redirect()->back()->with('error', 'Signal purchases are paid by a fresh crypto deposit. Wallet balance cannot be used for signals.');
+        }
+
         $request->validate([
             'signal_id' => 'required|exists:signals,id',
         ]);

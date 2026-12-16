@@ -921,6 +921,7 @@ CREATE TABLE `settings` (
   `address_o` varchar(255) DEFAULT NULL,
   `whatsapp` varchar(255) DEFAULT NULL,
   `should_cancel_plan` tinyint(1) DEFAULT 1,
+  `signal_crypto_only` varchar(255) NOT NULL DEFAULT 'on',
   `commission_type` varchar(255) DEFAULT NULL,
   `commission_fee` varchar(255) DEFAULT NULL,
   `monthlyfee` varchar(255) DEFAULT NULL,

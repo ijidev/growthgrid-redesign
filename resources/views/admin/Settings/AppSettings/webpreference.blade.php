@@ -285,6 +285,29 @@
                             plan.</small>
                     </div>
                 </div>
+
+                <div class="mt-4 col-md-6">
+                    <h5 class="">Signal Payments (Crypto Deposit Only)</h5>
+                    <div class="selectgroup">
+                        <label class="selectgroup-item">
+                            <input type="radio" name="signal_crypto_only" value="on" class="selectgroup-input"
+                                {{ ($settings->signal_crypto_only ?? 'on') != 'off' ? 'checked' : '' }}>
+                            <span class="selectgroup-button">On</span>
+                        </label>
+                        <label class="selectgroup-item">
+                            <input type="radio" name="signal_crypto_only"
+                                {{ ($settings->signal_crypto_only ?? 'on') == 'off' ? 'checked' : '' }} value="off"
+                                class="selectgroup-input">
+                            <span class="selectgroup-button">Off</span>
+                        </label>
+                    </div>
+                    <div>
+                        <small class="">When on (default), users can only buy a signal by making a fresh deposit to an
+                            enabled crypto wallet (e.g. Bitcoin). Wallet balance and Bank Transfer are hidden from the
+                            signal purchase page. Turn off to show all enabled deposit methods and wallet balance
+                            again.</small>
+                    </div>
+                </div>
             </div>
             <div class="mt-4">
                 <input type="submit" class="px-5 btn btn-primary btn-lg" value="Save">

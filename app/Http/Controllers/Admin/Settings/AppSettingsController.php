@@ -121,6 +121,12 @@ class AppSettingsController extends Controller
             'enable_annoc' => $request['annouc'],
             'redirect_url' => $request->redirect_url,
             'should_cancel_plan' => $request->should_cancel_plan,
+            // Radio on the same preferences form. Missing post value keeps the
+            // current choice (default on) instead of silently switching it off.
+            'signal_crypto_only' => $request->input(
+                'signal_crypto_only',
+                Settings::where('id', 1)->value('signal_crypto_only') ?? 'on'
+            ),
         ]);
         return response()->json(['status' => 200, 'success' => 'Settings Saved successfully']);
     }

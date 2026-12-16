@@ -1,5 +1,11 @@
 @php
-    $hasWallet = !empty($method->wallet);
+    // The admin saves crypto wallet details in wallet_address (older rows
+    // used wallet); both are shown when present.
+    $walletAddress = $method->wallet_address ?? null;
+    if (empty($walletAddress) && !empty($method->wallet)) {
+        $walletAddress = $method->wallet;
+    }
+    $hasWallet = !empty($walletAddress);
     $barcodeFile = !empty($method->barcode) && file_exists(public_path('storage/' . $method->barcode));
     $barcodeAsText = !empty($method->barcode) && !$barcodeFile;
 @endphp
@@ -13,7 +19,7 @@
     @if ($hasWallet)
         <div class="mb-3">
             <label>Wallet Address</label>
-            <input type="text" class="form-control readonly" value="{{ $method->wallet }}" readonly>
+            <input type="text" class="form-control readonly" value="{{ $walletAddress }}" readonly>
         </div>
     @endif
 
