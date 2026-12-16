@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\Wdmethod;
 use App\Traits\BinanceApi;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 
@@ -18,6 +19,7 @@ class CryptoWithdaw extends Component
     public $payment_mode;
     public $otpCode;
     public $amount;
+    public $transactionPin;
 
     public function render()
     {
@@ -45,6 +47,18 @@ class CryptoWithdaw extends Component
         $method = Wdmethod::where('name', $this->payment_mode)->first();
         //get user
         $user = User::where('id', Auth::user()->id)->first();
+
+        if (($settings->enable_transaction_pin ?? 'no') == 'on') {
+            if (empty($user->withdrawal_password)) {
+                session()->flash('error', 'A transaction PIN has not been set for your account. Please contact support.');
+                return;
+            }
+
+            if ((string) $this->transactionPin === '' || !Hash::check((string) $this->transactionPin, $user->withdrawal_password)) {
+                session()->flash('error', 'Incorrect transaction PIN, please try again.');
+                return;
+            }
+        }
 
         if ($method->charges_type == 'percentage') {
             $charges = $this->amount * $method->charges_amount / 100;

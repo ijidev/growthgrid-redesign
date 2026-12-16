@@ -51,6 +51,14 @@
                 <small class="">OTP will be sent to your email when you request</small>
             </div>
         @endif
+        @if (($settings->enable_transaction_pin ?? 'no') == 'on')
+            <div class="form-group">
+                <label class="">Transaction PIN</label>
+                <input class="form-control" placeholder="Enter your transaction PIN" wire:model='transactionPin'
+                    type="password" inputmode="numeric" autocomplete="off" required>
+                <small class="">Enter the transaction PIN set for your account by support.</small>
+            </div>
+        @endif
         <div class="form-group">
             <button class="btn btn-primary" wire:loading.attr='disabled' wire:target='withdraw' type='submit'>Complete
                 Request</button>

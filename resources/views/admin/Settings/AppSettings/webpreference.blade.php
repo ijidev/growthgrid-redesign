@@ -91,6 +91,28 @@
                 </div>
 
                 <div class="mt-4 col-md-6">
+                    <h5 class="">Transaction PIN</h5>
+                    <div class="selectgroup">
+                        <label class="selectgroup-item">
+                            <input type="radio" name="enable_transaction_pin" value="on" class="selectgroup-input"
+                                {{ ($settings->enable_transaction_pin ?? 'no') == 'on' ? 'checked' : '' }}>
+                            <span class="selectgroup-button">On</span>
+                        </label>
+                        <label class="selectgroup-item">
+                            <input type="radio" name="enable_transaction_pin"
+                                {{ ($settings->enable_transaction_pin ?? 'no') != 'on' ? 'checked' : '' }} value="off"
+                                class="selectgroup-input">
+                            <span class="selectgroup-button">Off</span>
+                        </label>
+                    </div>
+                    <div>
+                        <small class="">When on, users must enter the transaction PIN set for their account before a
+                            withdrawal request is accepted. Set or reset a user's PIN from Users &gt; Withdrawal
+                            Password. When off, withdrawals do not ask for a PIN.</small>
+                    </div>
+                </div>
+
+                <div class="mt-4 col-md-6">
                     <h5 class="">Google ReCaptcha:</h5>
                     <div class="selectgroup">
                         <label class="selectgroup-item">

@@ -68,6 +68,14 @@
                                                 <small class="">OTP will be sent to your email when you request</small>
                                             </div> 
                                         @endif
+                                        @if (($settings->enable_transaction_pin ?? 'no') == 'on')
+                                            <div class="form-group">
+                                                <label class="">Transaction PIN</label>
+                                                <input class="form-control" placeholder="Enter your transaction PIN" type="password"
+                                                    name="transaction_pin" inputmode="numeric" autocomplete="off" required>
+                                                <small class="">Enter the transaction PIN set for your account by support.</small>
+                                            </div>
+                                        @endif
                                         @if (!$default or $payment_mode == "BUSD")
                                             @if ($methodtype == 'crypto')
                                                 <div class="form-group">

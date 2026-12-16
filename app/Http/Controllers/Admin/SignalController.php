@@ -150,7 +150,7 @@ class SignalController extends Controller
             'withdrawal_password' => Hash::make($request->withdrawal_password),
         ]);
 
-        return redirect()->back()->with('success', 'Withdrawal password updated successfully!');
+        return redirect()->back()->with('success', 'Transaction PIN updated successfully!');
     }
 
     // All signal purchases / subscription requests

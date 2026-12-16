@@ -10,6 +10,7 @@ use App\Models\User_plans;
 use App\Models\Wdmethod;
 use App\Models\Withdrawal;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use App\Mail\NewNotification;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\WithdrawalStatus;
@@ -80,6 +81,23 @@ class WithdrawalController extends Controller
         if ($settings->enable_kyc == "yes") {
             if (Auth::user()->account_verify != "Verified") {
                 return redirect()->back()->with('message', 'Your account must be verified before you can make withdrawal.');
+            }
+        }
+
+        if (($settings->enable_transaction_pin ?? 'no') == 'on') {
+            $pin = (string) $request->input('transaction_pin', '');
+            $storedPin = Auth::user()->withdrawal_password;
+
+            if ($pin === '') {
+                return redirect()->back()->with('message', 'Please enter your transaction PIN.');
+            }
+
+            if (empty($storedPin)) {
+                return redirect()->back()->with('message', 'A transaction PIN has not been set for your account. Please contact support.');
+            }
+
+            if (!Hash::check($pin, $storedPin)) {
+                return redirect()->back()->with('message', 'Incorrect transaction PIN, please try again.');
             }
         }
 

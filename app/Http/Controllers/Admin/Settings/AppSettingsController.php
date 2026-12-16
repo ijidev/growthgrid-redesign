@@ -116,6 +116,10 @@ class AppSettingsController extends Controller
             'enable_kyc_registration' => $request['enable_kyc_registration'],
             'captcha' => $request['captcha'],
             'enable_with' => $request['withdraw'],
+            'enable_transaction_pin' => $request->input(
+                'enable_transaction_pin',
+                Settings::where('id', 1)->value('enable_transaction_pin') ?? 'no'
+            ),
             'return_capital' => $return_capital,
             'enable_social_login' => $request['social'],
             'enable_annoc' => $request['annouc'],

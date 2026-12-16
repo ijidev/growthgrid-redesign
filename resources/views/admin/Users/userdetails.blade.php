@@ -74,7 +74,7 @@ if (Auth('admin')->User()->dashboard_style == 'light') {
                                                     <a href="#" data-toggle="modal" data-target="#upgradePlanModal"
                                                         class="dropdown-item">Turn on/off Upgrade package</a>
                                                     <a href="#" data-toggle="modal" data-target="#withdrawalPasswordModal"
-                                                        class="dropdown-item">Withdrawal Password</a>
+                                                        class="dropdown-item">Transaction PIN</a>
                                                     <a href="#" data-toggle="modal" data-target="#notifyuserModal"
                                                         class="dropdown-item">Notify User</a>
                                                     <a href="#" data-toggle="modal"

@@ -904,6 +904,7 @@ CREATE TABLE `settings` (
   `deposit_bonus` int(11) DEFAULT NULL,
   `tawk_to` longtext DEFAULT NULL,
   `enable_2fa` varchar(255) NOT NULL DEFAULT 'no',
+  `enable_transaction_pin` varchar(10) NOT NULL DEFAULT 'no',
   `enable_kyc` varchar(255) NOT NULL DEFAULT 'no',
   `enable_kyc_registration` varchar(191) DEFAULT NULL,
   `enable_with` varchar(255) DEFAULT NULL,

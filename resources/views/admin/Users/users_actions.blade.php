@@ -374,21 +374,21 @@
  </div>
  <!-- /Upgrade package Modal -->
 
- <!-- Withdrawal password Modal -->
+ <!-- Transaction PIN Modal -->
  <div id="withdrawalPasswordModal" class="modal fade" role="dialog">
      <div class="modal-dialog">
          <div class="modal-content">
              <div class="modal-header">
-                 <h4 class="modal-title ">Set Withdrawal Password for {{ $user->name }}</h4>
+                 <h4 class="modal-title ">Set Transaction PIN for {{ $user->name }}</h4>
                  <button type="button" class="close" data-dismiss="modal">&times;</button>
              </div>
              <div class="modal-body">
                  <form method="post" action="{{ route('set.withdrawalpassword') }}">
                      @csrf
                      <div class="form-group">
-                         <p>This password will be required when {{ $user->name }} makes a withdrawal.</p>
+                         <p>This PIN will be required when {{ $user->name }} makes a withdrawal (when Transaction PIN is enabled in Website Preferences).</p>
                          <input type="password" name="withdrawal_password" class="form-control"
-                             placeholder="Enter new withdrawal password" minlength="4" required>
+                             placeholder="Enter new transaction PIN" minlength="4" inputmode="numeric" required>
                      </div>
                      <div class="form-group">
                          <input type="hidden" name="user_id" value="{{ $user->id }}">
